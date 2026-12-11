@@ -10,6 +10,7 @@ project:
   type: default
   render:
     - "parte_*/*/slides/*.qmd"
+    - "material_complementario/*/slides/*.qmd"
 
 # Los mazos convertidos de Impress no parten las lineas largas de codigo: su
 # contenido lo encaja el ajuste automatico, y mantienen la numeracion de

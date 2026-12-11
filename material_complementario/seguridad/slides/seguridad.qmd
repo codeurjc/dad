@@ -1,6 +1,6 @@
 ---
 title: "Seguridad en aplicaciones distribuidas"
-subtitle: "Tema 2.7 · Desarrollo de Aplicaciones Distribuidas"
+subtitle: "Material complementario · Desarrollo de Aplicaciones Distribuidas"
 institute: "ETSII · Universidad Rey Juan Carlos"
 lang: es
 # Trae su propia diapositiva de contenidos: sin indice automatico.
@@ -27,7 +27,7 @@ format:
 9. Autorización a nivel de objeto · Ejercicio
 
 ::: {.ejemplo}
-**Código de los ejemplos**: carpeta [`parte_2/tema_2.7_seguridad`](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.7_seguridad)
+**Código de los ejemplos**: carpeta [`material_complementario/seguridad`](https://github.com/codeurjc/dad/tree/main/material_complementario/seguridad)
 :::
 
 # Seguridad en sistemas distribuidos
@@ -111,7 +111,7 @@ Si hay que guardarlas (mejor delegar en un servidor de identidades):
 * En Spring: `PasswordEncoderFactories.createDelegatingPasswordEncoder()` (guarda `{bcrypt}$2a$10$...`, lo que permite cambiar de algoritmo)
 
 ::: {.ejemplo}
-**[seg-ejem1](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.7_seguridad/seg-ejem1)**: `PasswordHasher` con PBKDF2 hecho a mano (solo para entender la idea)
+**[seg-ejem1](https://github.com/codeurjc/dad/tree/main/material_complementario/seguridad/seg-ejem1)**: `PasswordHasher` con PBKDF2 hecho a mano (solo para entender la idea)
 :::
 
 ```text
@@ -158,7 +158,7 @@ Al validar un token hay que comprobar **siempre**:
 ## Ejemplo 1: un JWT hecho a mano
 
 ::: {.ejemplo}
-**[seg-ejem1](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.7_seguridad/seg-ejem1)**: firma y verificación HS256 en Java puro. **Solo para entenderlo**: en una aplicación se usa Spring Security (Nimbus).
+**[seg-ejem1](https://github.com/codeurjc/dad/tree/main/material_complementario/seguridad/seg-ejem1)**: firma y verificación HS256 en Java puro. **Solo para entenderlo**: en una aplicación se usa Spring Security (Nimbus).
 :::
 
 ```java
@@ -256,7 +256,7 @@ Token manipulado: firma incorrecta
 ## Ejemplo 2: un *resource server*
 
 ::: {.ejemplo}
-**[seg-ejem2](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.7_seguridad/seg-ejem2)**: API de productos que valida los JWT de Keycloak. Lectura pública, escritura solo para `admin`.
+**[seg-ejem2](https://github.com/codeurjc/dad/tree/main/material_complementario/seguridad/seg-ejem2)**: API de productos que valida los JWT de Keycloak. Lectura pública, escritura solo para `admin`.
 :::
 
 ```xml
@@ -398,7 +398,7 @@ Cuando `pedidos` llama a `inventario`, ¿qué token envía?
 ![](images/client-credentials.svg){fig-align="center" width="46%"}
 
 ::: {.ejemplo}
-**[seg-ejem3](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.7_seguridad/seg-ejem3)**: `pedidos` consulta el stock en `inventario`, que solo acepta tokens con el rol `inventario-lector`.
+**[seg-ejem3](https://github.com/codeurjc/dad/tree/main/material_complementario/seguridad/seg-ejem3)**: `pedidos` consulta el stock en `inventario`, que solo acepta tokens con el rol `inventario-lector`.
 :::
 
 ```properties
@@ -511,10 +511,10 @@ Comprobar la propiedad en **todas** las operaciones (leer, listar, modificar, bo
 
 | Proyecto | Contenido |
 |---|---|
-| [seg-ejem1](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.7_seguridad/seg-ejem1) | JWT HS256 y hash de contraseñas con PBKDF2 hechos a mano, en Java puro, para entender cómo funcionan |
-| [seg-ejem2](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.7_seguridad/seg-ejem2) | API REST como *resource server* OAuth 2, con Keycloak, roles y tests con `jwt()` |
-| [seg-ejem3](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.7_seguridad/seg-ejem3) | Comunicación entre servicios con *client credentials* (`pedidos` → `inventario`) |
-| [seg-ejer1](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.7_seguridad/seg-ejer1) | Solución del ejercicio 1: autorización a nivel de objeto |
+| [seg-ejem1](https://github.com/codeurjc/dad/tree/main/material_complementario/seguridad/seg-ejem1) | JWT HS256 y hash de contraseñas con PBKDF2 hechos a mano, en Java puro, para entender cómo funcionan |
+| [seg-ejem2](https://github.com/codeurjc/dad/tree/main/material_complementario/seguridad/seg-ejem2) | API REST como *resource server* OAuth 2, con Keycloak, roles y tests con `jwt()` |
+| [seg-ejem3](https://github.com/codeurjc/dad/tree/main/material_complementario/seguridad/seg-ejem3) | Comunicación entre servicios con *client credentials* (`pedidos` → `inventario`) |
+| [seg-ejer1](https://github.com/codeurjc/dad/tree/main/material_complementario/seguridad/seg-ejer1) | Solución del ejercicio 1: autorización a nivel de objeto |
 
 : {tbl-colwidths="[20,80]"}
 
@@ -532,7 +532,7 @@ docker compose up --build    # Keycloak en :8180 (admin/admin) y la API en :8080
 Una tienda tiene una API de pedidos protegida con Keycloak. Todos los usuarios tienen el rol `user` y los empleados de atención al cliente, además, `soporte`. Una auditoría ha encontrado que **cualquier usuario puede ver y cancelar los pedidos de los demás** cambiando el id de la URL.
 :::
 
-Implementa la API con Spring Boot como *resource server* (puedes partir de [seg-ejem2](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.7_seguridad/seg-ejem2)):
+Implementa la API con Spring Boot como *resource server* (puedes partir de [seg-ejem2](https://github.com/codeurjc/dad/tree/main/material_complementario/seguridad/seg-ejem2)):
 
 * `GET /api/pedidos`: los pedidos **del usuario**; `soporte` ve todos
 * `GET /api/pedidos/{id}`: el pedido, si es suyo (o es `soporte`)
@@ -553,7 +553,7 @@ Requisitos:
 Para pensar: ¿bastaría con usar UUIDs en lugar de ids numéricos? ¿Dónde pondrías esta comprobación si los pedidos estuvieran en una base de datos con millones de filas?
 
 ::: {.ejemplo}
-**Solución**: [seg-ejer1](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.7_seguridad/seg-ejer1) (inténtalo antes de mirarla)
+**Solución**: [seg-ejer1](https://github.com/codeurjc/dad/tree/main/material_complementario/seguridad/seg-ejer1) (inténtalo antes de mirarla)
 :::
 
 ## Referencias

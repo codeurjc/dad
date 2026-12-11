@@ -17,10 +17,6 @@
    "fichero": "parte_1/tema_1.4_microservicios/slides/microservicios.qmd"
   },
   {
-   "tema": "1.5",
-   "fichero": "parte_1/tema_1.5_fundamentos/slides/fundamentos.qmd"
-  },
-  {
    "tema": "2.1",
    "fichero": "parte_2/tema_2.1_spring/slides/spring.qmd"
   },
@@ -51,10 +47,6 @@
   {
    "tema": "2.6",
    "fichero": "parte_2/tema_2.6_despliegue/slides/despliegue.qmd"
-  },
-  {
-   "tema": "2.7",
-   "fichero": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd"
   },
   {
    "tema": "3.2",
@@ -103,33 +95,13 @@
   {
    "tema": "5.8",
    "fichero": "parte_5/tema_5.8_observabilidad/slides/observabilidad.qmd"
+  },
+  {
+   "tema": "Material complementario",
+   "fichero": "material_complementario/seguridad/slides/seguridad.qmd"
   }
  ],
  "enlaces": [
-  {
-   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
-   "destino": "parte_1/tema_1.2_patrones/slides/patrones.qmd",
-   "concepto": "Proxy",
-   "diapositiva": 31
-  },
-  {
-   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
-   "destino": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
-   "concepto": "Caché",
-   "diapositiva": 31
-  },
-  {
-   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
-   "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
-   "concepto": "REST",
-   "diapositiva": 34
-  },
-  {
-   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
-   "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
-   "concepto": "JSON",
-   "diapositiva": 34
-  },
   {
    "origen": "parte_1/tema_1.2_patrones/slides/patrones.qmd",
    "destino": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
@@ -342,7 +314,7 @@
   },
   {
    "origen": "parte_1/tema_1.4_microservicios/slides/microservicios.qmd",
-   "destino": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd",
+   "destino": "material_complementario/seguridad/slides/seguridad.qmd",
    "concepto": "Autenticación JWT / OAuth2",
    "diapositiva": 20
   },
@@ -401,46 +373,46 @@
    "diapositiva": 36
   },
   {
-   "origen": "parte_1/tema_1.5_fundamentos/slides/fundamentos.qmd",
+   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "destino": "parte_5/tema_5.3_bd_distribuidas/slides/bd-distribuidas.qmd",
    "concepto": "ACID",
-   "diapositiva": 16
+   "diapositiva": 47
   },
   {
-   "origen": "parte_1/tema_1.5_fundamentos/slides/fundamentos.qmd",
+   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "destino": "parte_2/tema_2.5_db/slides/bd-spring.qmd",
    "concepto": "Transacción",
-   "diapositiva": 16
+   "diapositiva": 47
   },
   {
-   "origen": "parte_1/tema_1.5_fundamentos/slides/fundamentos.qmd",
+   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "destino": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
    "concepto": "etcd",
-   "diapositiva": 18
+   "diapositiva": 49
   },
   {
-   "origen": "parte_1/tema_1.5_fundamentos/slides/fundamentos.qmd",
+   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "destino": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
    "concepto": "Hash consistente",
-   "diapositiva": 24
+   "diapositiva": 57
   },
   {
-   "origen": "parte_1/tema_1.5_fundamentos/slides/fundamentos.qmd",
+   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "destino": "parte_1/tema_1.4_microservicios/slides/microservicios.qmd",
    "concepto": "Kubernetes",
-   "diapositiva": 26
+   "diapositiva": 61
   },
   {
-   "origen": "parte_1/tema_1.5_fundamentos/slides/fundamentos.qmd",
+   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "destino": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
    "concepto": "Control plane de Kubernetes",
-   "diapositiva": 31
+   "diapositiva": 66
   },
   {
-   "origen": "parte_1/tema_1.5_fundamentos/slides/fundamentos.qmd",
+   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "destino": "parte_2/tema_2.1_spring/slides/spring.qmd",
    "concepto": "Maven",
-   "diapositiva": 33
+   "diapositiva": 68
   },
   {
    "origen": "parte_2/tema_2.1_spring/slides/spring.qmd",
@@ -791,67 +763,67 @@
    "diapositiva": 13
   },
   {
-   "origen": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd",
+   "origen": "material_complementario/seguridad/slides/seguridad.qmd",
    "destino": "parte_1/tema_1.2_patrones/slides/patrones.qmd",
    "concepto": "Monolito",
    "diapositiva": 4
   },
   {
-   "origen": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd",
+   "origen": "material_complementario/seguridad/slides/seguridad.qmd",
    "destino": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "concepto": "Falacias de la computación distribuida",
    "diapositiva": 4
   },
   {
-   "origen": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd",
+   "origen": "material_complementario/seguridad/slides/seguridad.qmd",
    "destino": "parte_1/tema_1.4_microservicios/slides/microservicios.qmd",
    "concepto": "Gateway",
    "diapositiva": 4
   },
   {
-   "origen": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd",
+   "origen": "material_complementario/seguridad/slides/seguridad.qmd",
    "destino": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
    "concepto": "TLS / HTTPS",
    "diapositiva": 5
   },
   {
-   "origen": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd",
+   "origen": "material_complementario/seguridad/slides/seguridad.qmd",
    "destino": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
    "concepto": "Sticky sessions",
    "diapositiva": 10
   },
   {
-   "origen": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd",
+   "origen": "material_complementario/seguridad/slides/seguridad.qmd",
    "destino": "parte_4/tema_4.4_compose/slides/compose.qmd",
    "concepto": "Docker Compose",
    "diapositiva": 22
   },
   {
-   "origen": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd",
+   "origen": "material_complementario/seguridad/slides/seguridad.qmd",
    "destino": "parte_2/tema_2.2_web/slides/web.qmd",
    "concepto": "@Configuration y @Bean",
    "diapositiva": 23
   },
   {
-   "origen": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd",
+   "origen": "material_complementario/seguridad/slides/seguridad.qmd",
    "destino": "parte_2/tema_2.3_rest/slides/clientes-rest.qmd",
    "concepto": "RestClient de Spring",
    "diapositiva": 29
   },
   {
-   "origen": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd",
+   "origen": "material_complementario/seguridad/slides/seguridad.qmd",
    "destino": "parte_1/tema_1.4_microservicios/slides/microservicios.qmd",
    "concepto": "Kubernetes (Secrets)",
    "diapositiva": 32
   },
   {
-   "origen": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd",
+   "origen": "material_complementario/seguridad/slides/seguridad.qmd",
    "destino": "parte_2/tema_2.4_bd/slides/bd.qmd",
    "concepto": "Inyección SQL y consultas parametrizadas",
    "diapositiva": 33
   },
   {
-   "origen": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd",
+   "origen": "material_complementario/seguridad/slides/seguridad.qmd",
    "destino": "parte_2/tema_2.3_rest/slides/json.qmd",
    "concepto": "DTO",
    "diapositiva": 33
@@ -1248,7 +1220,7 @@
   },
   {
    "origen": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
-   "destino": "parte_1/tema_1.5_fundamentos/slides/fundamentos.qmd",
+   "destino": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "concepto": "Sharding",
    "diapositiva": 11
   },
@@ -1296,7 +1268,7 @@
   },
   {
    "origen": "parte_5/tema_5.3_bd_distribuidas/slides/bd-distribuidas.qmd",
-   "destino": "parte_1/tema_1.5_fundamentos/slides/fundamentos.qmd",
+   "destino": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "concepto": "Base de datos replicada / réplica / nodo",
    "diapositiva": 6
   },

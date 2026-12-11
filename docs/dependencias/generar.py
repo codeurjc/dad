@@ -59,7 +59,10 @@ def main():
     ent = Counter(e["destino"] for e in enlaces)
 
     def titulo(m):
-        return "Tema %s · %s" % (m["tema"], Path(m["fichero"]).name)
+        # Los mazos del temario llevan numero de tema; el material
+        # complementario, su nombre tal cual.
+        tema = m["tema"] if not m["tema"][0].isdigit() else "Tema %s" % m["tema"]
+        return "%s · %s" % (tema, Path(m["fichero"]).name)
 
     def etiqueta(e):
         return "%s · diap. %s" % (corto(e["concepto"]), e["diapositiva"])
@@ -104,7 +107,7 @@ def main():
     for p, ms in sorted(partes.items()):
         if GRUPOS:
             dot.append('  subgraph cluster_%s {' % p)
-            dot.append('    label="%s"; fontsize=16; style="rounded,dashed"; color="#999999";' % nombres[p])
+            dot.append('    label="%s"; fontsize=16; style="rounded,dashed"; color="#999999";' % nombres.get(p, p))
         for m in ms:
             f = m["fichero"]
             dot.append('    %s [label=<<b>%s</b><br/>salientes: %d · entrantes: %d>, fillcolor="%s"];'
