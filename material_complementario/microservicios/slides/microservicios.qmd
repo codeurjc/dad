@@ -219,9 +219,9 @@ public record ProductInfo(Long id, String name, BigDecimal price, int stock) { }
 
 - **Consultas**: "pedidos con el nombre actual del cliente y el estado del envío"
   - **Composición de APIs**: un servicio (o el gateway) llama a varios y combina
-  - **CQRS / réplicas de lectura**: mantener una vista combinada alimentada por **eventos** (tema 3.3)
+  - **CQRS / réplicas de lectura**: mantener una vista combinada alimentada por **eventos** (tema 3.2)
 - **Transacciones**: "crear el pedido **y** reservar el stock **y** cobrar"
-  - Sin transacciones distribuidas (2PC): **sagas** con compensaciones (tema 3.3)
+  - Sin transacciones distribuidas (2PC): **sagas** con compensaciones (tema 3.2)
   - Mientras dura, el sistema es **eventualmente consistente**
 
 ::: callout-note
@@ -243,7 +243,7 @@ Si dos servicios necesitan una transacción ACID común **muy a menudo**, quizá
 :::
 
 - **REST/JSON**: universal y sencillo. **gRPC/Protobuf**: contratos tipados, binario, *streaming*
-- **Eventos** entre servicios: ver tema 3.3 (RabbitMQ, *outbox*, sagas)
+- **Eventos** entre servicios: ver tema 3.2 (RabbitMQ, *outbox*, sagas)
 
 ::: callout-tip
 Regla práctica: **consultas síncronas, cambios de estado asíncronos**. Y cuidado con las **cadenas** de llamadas síncronas: A → B → C → D.

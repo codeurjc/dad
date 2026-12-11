@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 /**
  * Préstamo = cambio en DOS servicios (libros: un ejemplar menos; préstamos:
  * un préstamo más). No hay transacción común: si el segundo paso falla,
- * COMPENSAMOS el primero (es una saga muy pequeña; ver tema 3.3).
+ * COMPENSAMOS el primero (es una saga muy pequeña; ver tema 3.2).
  */
 @Service
 public class LoanService {

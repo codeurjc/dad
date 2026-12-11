@@ -13,8 +13,8 @@ digraph dependencias {
     m8 [label=<<b>Tema 2.4 · bd.qmd</b><br/>salientes: 3 · entrantes: 10>, fillcolor="#7f0a31"];
     m9 [label=<<b>Tema 2.5 · bd-spring.qmd</b><br/>salientes: 27 · entrantes: 16>, fillcolor="#14618e"];
     m10 [label=<<b>Tema 2.6 · despliegue.qmd</b><br/>salientes: 6 · entrantes: 0>, fillcolor="#99a328"];
-    m11 [label=<<b>Tema 3.2 · mensajes.qmd</b><br/>salientes: 12 · entrantes: 5>, fillcolor="#660a7f"];
-    m12 [label=<<b>Tema 3.3 · eventos.qmd</b><br/>salientes: 18 · entrantes: 10>, fillcolor="#148e51"];
+    m11 [label=<<b>Tema 3.1 · mensajes.qmd</b><br/>salientes: 12 · entrantes: 5>, fillcolor="#660a7f"];
+    m12 [label=<<b>Tema 3.2 · eventos.qmd</b><br/>salientes: 18 · entrantes: 10>, fillcolor="#148e51"];
     m13 [label=<<b>Tema 4.1 · introduccion.qmd</b><br/>salientes: 7 · entrantes: 7>, fillcolor="#a34228"];
     m14 [label=<<b>Tema 4.2 · docker.qmd</b><br/>salientes: 8 · entrantes: 13>, fillcolor="#0a147f"];
     m15 [label=<<b>Tema 4.3 · imagenes-docker.qmd</b><br/>salientes: 8 · entrantes: 0>, fillcolor="#428e14"];

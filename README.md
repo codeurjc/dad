@@ -27,12 +27,12 @@ Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 2](https://
 
 ### Tema 3. Comunicación de aplicaciones distribuidas
 
-* Tema 1: Comunicación de aplicaciones: Mensajes
-* Tema 3: Arquitecturas dirigidas por eventos
+* Tema 3.1: Comunicación de aplicaciones: Mensajes
+* Tema 3.2: Arquitecturas dirigidas por eventos
 
 Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 3](https://github.com/codeurjc/dad2425/tree/main/parte_3)
 
-Las transparencias, ejemplos y ejercicios del tema de arquitecturas dirigidas por eventos están en [parte_3/tema_3.3_eventos](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.3_eventos)
+Las transparencias, ejemplos y ejercicios del tema de arquitecturas dirigidas por eventos están en [parte_3/tema_3.2_eventos](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_eventos)
 
 ### Tema 4. Despliegue y actualización de aplicaciones
 
@@ -108,13 +108,13 @@ En los `.qmd`:
 
 Revisión de las presentaciones, hecha el 24 de noviembre de 2026, buscando los conceptos que una diapositiva usa como si el alumno ya los conociera, pero que no se han explicado antes.
 
-Actualizada el 11 de diciembre de 2026 al quitar el tema 2.8 (pruebas de carga con Artillery), que se sustituye por el 5.1: quedan 26 presentaciones. Los casos del 2.8 salen del informe, y los conceptos que otros temas tomaban de él (latencia, percentiles y JMeter) se definen ahora en el 5.1. Para 3.2 y 3.3 eso es un tema posterior.
+Actualizada el 11 de diciembre de 2026 al quitar el tema 2.8 (pruebas de carga con Artillery), que se sustituye por el 5.1: quedan 26 presentaciones. Los casos del 2.8 salen del informe, y los conceptos que otros temas tomaban de él (latencia, percentiles y JMeter) se definen ahora en el 5.1. Para 3.1 y 3.2 eso es un tema posterior.
 
 El mismo día, el tema 2.7 de seguridad pasó a [material complementario](material_complementario/seguridad). Su tabla sigue en el informe, en un apartado propio al final, y los demás temas lo citan como material complementario en vez de como 2.7.
 
 También ese día, el contenido del tema 1.5 (fundamentos: fallos, relojes, consistencia, replicación y consenso), con sus ejemplos y su ejercicio, pasó al 1.1, detrás de «Qué son las aplicaciones distribuidas», en lugar de la sección sobre las falacias, que el 1.5 ya trataba. Quedan 25 presentaciones. Sus casos se han unido en la tabla del 1.1: los que solo aparecían en la sección borrada salen del informe, y lo que el 1.5 tomaba del 1.4 (Kubernetes) ahora es de un tema posterior. Los números de diapositiva del diagrama de dependencias para ese contenido son los del mazo fusionado.
 
-Después, el tema 1.4 (microservicios) también pasó a [material complementario](material_complementario/microservicios): quedan 24 presentaciones en el temario. Su tabla va al apartado del material complementario. Los dos conceptos que 1.1 y 1.2 tomaban de él como tema posterior (Kubernetes y CI/CD) constan ahora como del material complementario; Kubernetes, además, se explica en el 4.4. Otros temas lo usaban como tema anterior: Idempotencia (3.2), Proyecciones CQRS (3.3), Kubernetes (4.1), Contenedor (4.3), Clúster y operador de Kubernetes y pipeline CI/CD (4.4), Métricas (5.2), y Service mesh, Kubernetes y HPA y réplicas de lectura (5.5). Parte de esos conceptos se explica también en otro tema del temario (Kubernetes en 4.4, los contenedores en 4.2 y la idempotencia en 3.3); el resto queda solo en el material complementario. El informe no se ha rehecho para esos casos, pero el diagrama de dependencias conserva los enlaces.
+Después, el tema 1.4 (microservicios) también pasó a [material complementario](material_complementario/microservicios): quedan 24 presentaciones en el temario. Su tabla va al apartado del material complementario. Los dos conceptos que 1.1 y 1.2 tomaban de él como tema posterior (Kubernetes y CI/CD) constan ahora como del material complementario; Kubernetes, además, se explica en el 4.4. Otros temas lo usaban como tema anterior: Idempotencia (3.1), Proyecciones CQRS (3.2), Kubernetes (4.1), Contenedor (4.3), Clúster y operador de Kubernetes y pipeline CI/CD (4.4), Métricas (5.2), y Service mesh, Kubernetes y HPA y réplicas de lectura (5.5). Parte de esos conceptos se explica también en otro tema del temario (Kubernetes en 4.4, los contenedores en 4.2 y la idempotencia en 3.2); el resto queda solo en el material complementario. El informe no se ha rehecho para esos casos, pero el diagrama de dependencias conserva los enlaces.
 
 ### Cómo se ha hecho
 
@@ -127,20 +127,20 @@ En total hay **272 casos**: **148** conceptos que no se definen en ningún tema,
 
 ### Lo más importante
 
-1. **El tema 1 adelanta tecnología de las partes 2 a 5.** El mazo de DDD (1.3), la parte de fundamentos del 1.1 y el material complementario de microservicios tienen ejemplos con Spring, JPA, Maven, H2, REST, JSON y códigos HTTP, y hablan de Docker Compose, imágenes de contenedor, Kubernetes, transacciones, ACID, consistencia eventual, sagas, balanceadores y caché. Todo eso no se presenta hasta los temas 2.1–2.5, 3.3, 4.2–4.4, 5.2–5.3 y 5.5. Las soluciones posibles son impartirlos después de la parte 2 o añadir al principio de cada uno una diapositiva con lo que se da por sabido y el tema donde se explica.
+1. **El tema 1 adelanta tecnología de las partes 2 a 5.** El mazo de DDD (1.3), la parte de fundamentos del 1.1 y el material complementario de microservicios tienen ejemplos con Spring, JPA, Maven, H2, REST, JSON y códigos HTTP, y hablan de Docker Compose, imágenes de contenedor, Kubernetes, transacciones, ACID, consistencia eventual, sagas, balanceadores y caché. Todo eso no se presenta hasta los temas 2.1–2.5, 3.2, 4.2–4.4, 5.2–5.3 y 5.5. Las soluciones posibles son impartirlos después de la parte 2 o añadir al principio de cada uno una diapositiva con lo que se da por sabido y el tema donde se explica.
 2. **El protocolo HTTP no se explica en ningún tema.** El 2.3.1 define los métodos y los códigos de estado, pero ya se usan antes, en 1.3 y 2.2, y en el material de microservicios. Las cabeceras, `Content-Type` y los tipos MIME, el cuerpo de la petición y de la respuesta y las cookies no se definen nunca, aunque aparecen en 1.3, 1.4, 2.2, 2.3.1 y 2.5, y en el material complementario de seguridad.
-3. **Faltan piezas básicas de Spring Boot.** `application.properties` se usa en 2.2, 2.5 y 2.6, y en el material complementario (microservicios y seguridad), sin presentarse nunca. Tampoco se explican `@SpringBootApplication`, `@RestController` (que aparece desde 2.3.1), `@RequestMapping`, `ResponseEntity` (2.2, 2.3.1 y 2.5) ni `@Scheduled` (1.1 y 3.3).
+3. **Faltan piezas básicas de Spring Boot.** `application.properties` se usa en 2.2, 2.5 y 2.6, y en el material complementario (microservicios y seguridad), sin presentarse nunca. Tampoco se explican `@SpringBootApplication`, `@RestController` (que aparece desde 2.3.1), `@RequestMapping`, `ResponseEntity` (2.2, 2.3.1 y 2.5) ni `@Scheduled` (1.1 y 3.2).
 4. **YAML no se presenta nunca.** Sin embargo, es el formato de la configuración de Spring Cloud Gateway (material de microservicios), de Docker Compose (4.4) y de los manifiestos de Kubernetes (4.4).
-5. **Docker aparece antes de la parte 4.** Hay `docker run`, imágenes o Docker Compose en 2.5, 2.6, 3.2 y 3.3, y en el material complementario (microservicios y seguridad). Docker se explica en 4.2 y Compose en 4.4.
+5. **Docker aparece antes de la parte 4.** Hay `docker run`, imágenes o Docker Compose en 2.5, 2.6, 3.1 y 3.2, y en el material complementario (microservicios y seguridad). Docker se explica en 4.2 y Compose en 4.4.
 6. **El material complementario de seguridad da por sabida la criptografía y la seguridad web.** TLS/HTTPS y los certificados, el cifrado, las funciones hash, la criptografía asimétrica, HMAC, Base64, los atributos de las cookies, CORS, CSRF, XSS, SSO y LDAP se usan sin explicar. De TLS, solo la terminación se explica después, en 5.5.
 7. **Las pruebas automáticas no se presentan.** JUnit, MockMvc y los dobles de prueba aparecen en 1.1, 1.3, 2.1 y 2.5, y en el material de seguridad. El material de microservicios enumera los tipos de prueba, pero no explica las herramientas.
-8. **La mensajería va por delante de su tema.** Las colas y la publicación/suscripción se usan en 1.2 y 2.4 (y en el material de microservicios), antes del 3.2. Dentro del propio 3.2, la publicación/suscripción, los consumidores competidores y los *topics* se nombran, pero solo se explican en 3.3. Los WebSockets aparecen de pasada en 2.1, 3.2 y 3.3 y no se explican en ningún mazo. El tema de WebSockets ya no forma parte del temario.
+8. **La mensajería va por delante de su tema.** Las colas y la publicación/suscripción se usan en 1.2 y 2.4 (y en el material de microservicios), antes del 3.1. Dentro del propio 3.1, la publicación/suscripción, los consumidores competidores y los *topics* se nombran, pero solo se explican en 3.2. Los WebSockets aparecen de pasada en 2.1, 3.1 y 3.2 y no se explican en ningún mazo. El tema de WebSockets ya no forma parte del temario.
 9. **La parte de cliente web no tiene base.** HTML, JavaScript, AJAX, SPA, `fetch` y jQuery se usan en 2.2, 2.3.1 y 2.3.3, y en el material de seguridad, sin explicarse.
 10. **Otros huecos que se repiten en varios temas:**
     * *endpoint* (2.3.1 y el material de microservicios);
     * clave primaria y clave ajena (2.5);
     * clúster (1.1 y 4.1);
-    * transacción distribuida y 2PC (1.1 y 3.3, y el material de microservicios);
+    * transacción distribuida y 2PC (1.1 y 3.2, y el material de microservicios);
     * Redis (5.2 y 5.5);
     * punto único de fallo (5.5).
 
@@ -163,7 +163,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Cerrojo distribuido | Linealizabilidad: un ejemplo | en ningún tema |
 | Clúster | Linealizabilidad: un ejemplo | en ningún tema |
 | Entrega diferida a réplicas caídas (hinted handoff) | Ejemplo 2: un almacén sin líder | en ningún tema |
-| Transacción distribuida | El problema del consenso | en ningún tema (3.3 nombra el 2PC sin explicarlo) |
+| Transacción distribuida | El problema del consenso | en ningún tema (3.2 nombra el 2PC sin explicarlo) |
 | Latido (heartbeat) | Raft: elección de líder | en ningún tema |
 | JUnit (@ParameterizedTest, @ValueSource) | Raft en el código | en ningún tema |
 | @Scheduled (Spring) | ¿Y yo para qué necesito esto? | en ningún tema |
@@ -190,8 +190,8 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | API | Broker | en ningún tema |
 | Marshalling | Broker | en ningún tema |
 | Llamada a procedimiento remoto (RPC) | Broker | en ningún tema |
-| Colas de mensajes | Broker | en un tema posterior: 3.2 |
-| Publish/subscribe | Broker | en un tema posterior: 3.3 |
+| Colas de mensajes | Broker | en un tema posterior: 3.1 |
+| Publish/subscribe | Broker | en un tema posterior: 3.2 |
 | Escalado horizontal | Microservicios | en un tema posterior: 5.5 (Escalado horizontal (scale out)) |
 | Entrega y despliegue continuo (CI/CD) | Microservicios - Ventajas | en el material complementario: microservicios (Pipeline de CI/CD) |
 | Aplicación monolítica / monolito | Broker | más adelante en el mismo tema: Beneficios y problemas del monolito |
@@ -205,7 +205,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | CRUD | Tipos de subdominio | en un tema posterior: 2.3.1 (Operaciones CRUD) |
 | SaaS | Tipos de subdominio | en un tema posterior: 4.1 (SaaS) |
 | Transacción | Reglas de diseño de agregados | en un tema posterior: 2.5 (Transacción) |
-| Consistencia eventual | Reglas de diseño de agregados | en un tema posterior: 3.3 (Consistencia eventual) |
+| Consistencia eventual | Reglas de diseño de agregados | en un tema posterior: 3.2 (Consistencia eventual) |
 | JPA | Ejemplo 2: el agregado Order | en un tema posterior: 2.5 (JPA (Java Persistence API)) |
 | API REST | Ejemplo 2: el agregado Order | en un tema posterior: 2.3.1 (API REST) |
 | Spring / Spring Data (@Repository) | Repositorios | en un tema posterior: 2.1 (Spring (framework)) |
@@ -213,7 +213,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | @Service y @Transactional (Spring) | Servicios | en un tema posterior: 2.1 (Spring (framework)) |
 | H2 | Ejemplo 2: estructura del proyecto | en un tema posterior: 2.5 (Base de datos en memoria (H2)) |
 | HTTP (métodos, cabecera Content-Type) y curl | Ejemplo 2: estructura del proyecto | en un tema posterior: 2.3.1 (solo métodos y códigos de estado; cabeceras y curl, en ninguno) |
-| Broker de mensajes (RabbitMQ) | Del monolito modular a servicios | en un tema posterior: 3.2 (RabbitMQ) |
+| Broker de mensajes (RabbitMQ) | Del monolito modular a servicios | en un tema posterior: 3.1 (RabbitMQ) |
 | Maven y Spring Boot | Ejemplos del tema | en un tema posterior: 2.1 (Spring (framework)) |
 | Inyección de dependencias | Ejercicio 1: préstamos de una biblioteca (II) | en un tema posterior: 2.2 (Inyección de dependencias) |
 | Monolito modular | Ejemplo 3: contextos y ACL | más adelante en el mismo tema: Bounded contexts y microservicios |
@@ -311,7 +311,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Concepto | Primera diapositiva que lo usa | Dónde se define |
 |---|---|---|
 | Bases de datos documentales (tipos de NoSQL) | Bases de datos NoSQL | en ningún tema |
-| Colas de mensajes | Bases de datos NoSQL | en un tema posterior: 3.2 |
+| Colas de mensajes | Bases de datos NoSQL | en un tema posterior: 3.1 |
 
 
 #### Tema 2.5 · [`bd-spring.qmd`](parte_2/tema_2.5_db/slides/bd-spring.qmd)
@@ -351,7 +351,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 <details>
 <summary><strong>Tema 3: Comunicación</strong> (31 casos)</summary>
 
-#### Tema 3.2 · [`mensajes.qmd`](parte_3/tema_3.2_colas/slides/mensajes.qmd)
+#### Tema 3.1 · [`mensajes.qmd`](parte_3/tema_3.1_colas/slides/mensajes.qmd)
 
 | Concepto | Primera diapositiva que lo usa | Dónde se define |
 |---|---|---|
@@ -360,18 +360,18 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Persistencia y durabilidad de mensajes | Patrón de mensajes asíncronos | en ningún tema |
 | WebSockets | AMQP | en ningún tema |
 | Streaming / eventos | — | en ningún tema |
-| Publicación/Suscripción | Patrón de mensajes asíncronos | en un tema posterior: 3.3 (Llamadas síncronas vs publicación/suscripción) |
-| Publicación/respuestas asíncronas | Patrón de mensajes asíncronos | en un tema posterior: 3.3 (Llamadas síncronas vs publicación/suscripción) |
-| Consumidores competidores (competing consumers) | Patrón de mensajes asíncronos | en un tema posterior: 3.3 (Publicación/suscripción vs consumidores competidores) |
-| Canal de mensajes / topic | Patrón de mensajes asíncronos | en un tema posterior: 3.3 (Tipos de exchange (direct, fanout, topic, headers)) |
-| Productor/consumidor de mensajes | AMQP | en un tema posterior: 3.3 (Productor, consumidor y broker de eventos) |
+| Publicación/Suscripción | Patrón de mensajes asíncronos | en un tema posterior: 3.2 (Llamadas síncronas vs publicación/suscripción) |
+| Publicación/respuestas asíncronas | Patrón de mensajes asíncronos | en un tema posterior: 3.2 (Llamadas síncronas vs publicación/suscripción) |
+| Consumidores competidores (competing consumers) | Patrón de mensajes asíncronos | en un tema posterior: 3.2 (Publicación/suscripción vs consumidores competidores) |
+| Canal de mensajes / topic | Patrón de mensajes asíncronos | en un tema posterior: 3.2 (Tipos de exchange (direct, fanout, topic, headers)) |
+| Productor/consumidor de mensajes | AMQP | en un tema posterior: 3.2 (Productor, consumidor y broker de eventos) |
 | Latencia | Patrón de mensajes asíncronos | en un tema posterior: 5.1 (Introducción a pruebas de carga) |
 | Especificación de API asíncrona (AsyncAPI) | Petición/Respuesta asíncrona | más adelante en el mismo tema: AMQP |
 | AMQP | Patrón de mensajes asíncronos | más adelante en el mismo tema: AMQP |
 | STOMP | Patrón de mensajes asíncronos | más adelante en el mismo tema: AMQP |
 
 
-#### Tema 3.3 · [`eventos.qmd`](parte_3/tema_3.3_eventos/slides/eventos.qmd)
+#### Tema 3.2 · [`eventos.qmd`](parte_3/tema_3.2_eventos/slides/eventos.qmd)
 
 | Concepto | Primera diapositiva que lo usa | Dónde se define |
 |---|---|---|
@@ -536,7 +536,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Configuración de pruebas en Spring (@TestConfiguration, @Bean, @Primary) y doble de prueba | Pruebas | en ningún tema |
 | HTTP | ¿Qué es un microservicio? | en un tema posterior: 2.3.1 (Métodos HTTP (GET, DELETE, POST, PUT, PATCH)) |
 | Transacción | Ventajas y costes | en un tema posterior: 2.5 (Transacción) |
-| Consistencia eventual | Ventajas y costes | en un tema posterior: 3.3 (Consistencia eventual) |
+| Consistencia eventual | Ventajas y costes | en un tema posterior: 3.2 (Consistencia eventual) |
 | Esquema de BD, JOIN y tipos de BD (SQL, documentos, grafos) | Una base de datos por servicio | en un tema posterior: 2.4 (SQL) |
 | H2 | Ejemplo 1: dos servicios, dos bases de datos | en un tema posterior: 2.5 (Base de datos en memoria (H2)) |
 | REST | Ejemplo 1: dos servicios, dos bases de datos | en un tema posterior: 2.3.1 (API REST) |
@@ -544,9 +544,9 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Códigos de estado HTTP (404, 409, 503, 4xx/5xx) | Ejemplo 1: dos servicios, dos bases de datos | en un tema posterior: 2.3.1 (Códigos de estado HTTP) |
 | Anotaciones JPA (@Entity, @Table, @Id, @GeneratedValue) | Copias locales de datos de otros servicios | en un tema posterior: 2.5 (JPA (Java Persistence API)) |
 | JSON y Jackson (@JsonIgnoreProperties) | Copias locales de datos de otros servicios | en un tema posterior: 2.3.1 (JSON) |
-| Saga y compensación | Consultas y transacciones que cruzan servicios | en un tema posterior: 3.3 (Saga) |
+| Saga y compensación | Consultas y transacciones que cruzan servicios | en un tema posterior: 3.2 (Saga) |
 | ACID | Consultas y transacciones que cruzan servicios | en un tema posterior: 5.3 (Propiedades ACID) |
-| Broker de mensajes | Síncrona vs asíncrona | en un tema posterior: 3.2 |
+| Broker de mensajes | Síncrona vs asíncrona | en un tema posterior: 3.1 |
 | Autenticación JWT / OAuth2 | API Gateway | en el material complementario: seguridad (Autenticación) |
 | Dependencias Maven / starters de Spring Boot | Ejemplo 2: Spring Cloud Gateway | en un tema posterior: 2.1 (Spring (framework)) |
 | Publicar un puerto (contenedores) | Ejemplo 2: Spring Cloud Gateway | en un tema posterior: 4.2 |
@@ -555,7 +555,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Imagen (de contenedor) | Configuración externalizada | en un tema posterior: 4.2 |
 | ConfigMaps y Secrets de Kubernetes | Configuración externalizada | en un tema posterior: 4.4 (Kubernetes) |
 | Caché | Patrones de resiliencia | en un tema posterior: 5.2 |
-| Operación idempotente | Reintentos: con cuidado | en un tema posterior: 3.3 (en el propio mazo solo se da la clave de idempotencia) |
+| Operación idempotente | Reintentos: con cuidado | en un tema posterior: 3.2 (en el propio mazo solo se da la clave de idempotencia) |
 | Rolling update, blue/green, canary | Despliegue | en un tema posterior: 4.4 (Rolling update (maxSurge, maxUnavailable)) |
 | Observabilidad | Ventajas y costes | más adelante en el mismo tema: Despliegue |
 | CI/CD | ¿Cuándo tiene sentido? | más adelante en el mismo tema: Despliegue |
@@ -643,8 +643,8 @@ digraph dependencias {
     m8 [label=<<b>Tema 2.4 · bd.qmd</b><br/>salientes: 3 · entrantes: 10>, fillcolor="#7f0a31"];
     m9 [label=<<b>Tema 2.5 · bd-spring.qmd</b><br/>salientes: 27 · entrantes: 16>, fillcolor="#14618e"];
     m10 [label=<<b>Tema 2.6 · despliegue.qmd</b><br/>salientes: 6 · entrantes: 0>, fillcolor="#99a328"];
-    m11 [label=<<b>Tema 3.2 · mensajes.qmd</b><br/>salientes: 12 · entrantes: 5>, fillcolor="#660a7f"];
-    m12 [label=<<b>Tema 3.3 · eventos.qmd</b><br/>salientes: 18 · entrantes: 10>, fillcolor="#148e51"];
+    m11 [label=<<b>Tema 3.1 · mensajes.qmd</b><br/>salientes: 12 · entrantes: 5>, fillcolor="#660a7f"];
+    m12 [label=<<b>Tema 3.2 · eventos.qmd</b><br/>salientes: 18 · entrantes: 10>, fillcolor="#148e51"];
     m13 [label=<<b>Tema 4.1 · introduccion.qmd</b><br/>salientes: 7 · entrantes: 7>, fillcolor="#a34228"];
     m14 [label=<<b>Tema 4.2 · docker.qmd</b><br/>salientes: 8 · entrantes: 13>, fillcolor="#0a147f"];
     m15 [label=<<b>Tema 4.3 · imagenes-docker.qmd</b><br/>salientes: 8 · entrantes: 0>, fillcolor="#428e14"];
@@ -889,8 +889,8 @@ flowchart LR
     m8["<b>Tema 2.4 · bd.qmd</b><br/>salientes: 3 · entrantes: 10"]
     m9["<b>Tema 2.5 · bd-spring.qmd</b><br/>salientes: 27 · entrantes: 16"]
     m10["<b>Tema 2.6 · despliegue.qmd</b><br/>salientes: 6 · entrantes: 0"]
-    m11["<b>Tema 3.2 · mensajes.qmd</b><br/>salientes: 12 · entrantes: 5"]
-    m12["<b>Tema 3.3 · eventos.qmd</b><br/>salientes: 18 · entrantes: 10"]
+    m11["<b>Tema 3.1 · mensajes.qmd</b><br/>salientes: 12 · entrantes: 5"]
+    m12["<b>Tema 3.2 · eventos.qmd</b><br/>salientes: 18 · entrantes: 10"]
     m13["<b>Tema 4.1 · introduccion.qmd</b><br/>salientes: 7 · entrantes: 7"]
     m14["<b>Tema 4.2 · docker.qmd</b><br/>salientes: 8 · entrantes: 13"]
     m15["<b>Tema 4.3 · imagenes-docker.qmd</b><br/>salientes: 8 · entrantes: 0"]
