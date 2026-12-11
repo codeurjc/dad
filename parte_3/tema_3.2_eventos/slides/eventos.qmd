@@ -1,6 +1,6 @@
 ---
 title: "Arquitecturas dirigidas por eventos"
-subtitle: "Tema 3.3 · Desarrollo de Aplicaciones Distribuidas"
+subtitle: "Tema 3.2 · Desarrollo de Aplicaciones Distribuidas"
 institute: "ETSII · Universidad Rey Juan Carlos"
 lang: es
 # Trae su propia diapositiva de contenidos: sin indice automatico.
@@ -28,7 +28,7 @@ format:
 10. Ejercicio
 
 ::: {.ejemplo}
-**Código de los ejemplos**: carpeta [`parte_3/tema_3.3_eventos`](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.3_eventos) del repositorio de la asignatura.
+**Código de los ejemplos**: carpeta [`parte_3/tema_3.2_eventos`](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_eventos) del repositorio de la asignatura.
 :::
 
 # ¿Por qué eventos?
@@ -126,7 +126,7 @@ Martin Fowler distingue cuatro cosas que solemos llamar "dirigido por eventos":
 ## Eventos en memoria con Spring
 
 ::: {.ejemplo}
-**[eventos-ejem1](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.3_eventos/eventos-ejem1)**: un servicio publica `OrderPlaced` y tres *listeners* reaccionan de formas distintas.
+**[eventos-ejem1](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_eventos/eventos-ejem1)**: un servicio publica `OrderPlaced` y tres *listeners* reaccionan de formas distintas.
 :::
 
 ```java
@@ -198,7 +198,7 @@ Para eventos, `topic` con claves jerárquicas (`pedido.confirmado`, `pedido.canc
 ## Ejemplo 2: un productor, varios suscriptores
 
 ::: {.ejemplo}
-**[eventos-ejem2](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.3_eventos/eventos-ejem2)**: `pedidos` publica eventos; `inventario` y `notificaciones` se suscriben con sus propias colas.
+**[eventos-ejem2](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_eventos/eventos-ejem2)**: `pedidos` publica eventos; `inventario` y `notificaciones` se suscriben con sus propias colas.
 :::
 
 ![](images/topic-exchange.svg){fig-align="center" width="85%"}
@@ -291,7 +291,7 @@ Con varias instancias compitiendo por una cola **se pierde el orden global** de 
 ## Probar el ejemplo 2
 
 ```bash
-cd parte_3/tema_3.3_eventos/eventos-ejem2
+cd parte_3/tema_3.2_eventos/eventos-ejem2
 docker compose up -d                        # RabbitMQ: consola en http://localhost:15672
 
 cd inventario     && mvn spring-boot:run    # en otra terminal
@@ -370,7 +370,7 @@ public synchronized boolean reserve(String orderId, String productId, int quanti
 ## Ejemplo 3: *transactional outbox*
 
 ::: {.ejemplo}
-**[eventos-ejem3](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.3_eventos/eventos-ejem3)**: `pedidos` guarda el pedido y el evento en la misma transacción; un *relay* lo publica; `facturacion` es un consumidor idempotente.
+**[eventos-ejem3](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_eventos/eventos-ejem3)**: `pedidos` guarda el pedido y el evento en la misma transacción; un *relay* lo publica; `facturacion` es un consumidor idempotente.
 :::
 
 ```java
@@ -472,7 +472,7 @@ Ordena los pasos para que los **difíciles de compensar** vayan al final: es má
 ## Ejemplo 4: una cuenta bancaria con *event sourcing*
 
 ::: {.ejemplo}
-**[eventos-ejem4](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.3_eventos/eventos-ejem4)**: agregado `BankAccount` reconstruido a partir de eventos, *event store* con concurrencia optimista y proyecciones CQRS.
+**[eventos-ejem4](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_eventos/eventos-ejem4)**: agregado `BankAccount` reconstruido a partir de eventos, *event store* con concurrencia optimista y proyecciones CQRS.
 :::
 
 ```java
@@ -632,11 +632,11 @@ Ambos sirven para EDA. Kafka permite que un consumidor nuevo procese **toda la h
 
 | Proyecto | Contenido |
 |---|---|
-| [eventos-ejem1](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.3_eventos/eventos-ejem1) | Eventos en memoria con Spring: `@EventListener`, `@TransactionalEventListener`, `@Async` |
-| [eventos-ejem2](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.3_eventos/eventos-ejem2) | Publicación/suscripción con *topic exchange*: `pedidos`, `inventario`, `notificaciones` |
-| [eventos-ejem3](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.3_eventos/eventos-ejem3) | *Transactional outbox* (`pedidos`) y consumidor idempotente (`facturacion`) |
-| [eventos-ejem4](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.3_eventos/eventos-ejem4) | *Event sourcing* y CQRS: cuenta bancaria, *event store* y proyecciones |
-| [eventos-ejer1](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.3_eventos/eventos-ejer1) | Solución del ejercicio 1: saga coreografiada |
+| [eventos-ejem1](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_eventos/eventos-ejem1) | Eventos en memoria con Spring: `@EventListener`, `@TransactionalEventListener`, `@Async` |
+| [eventos-ejem2](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_eventos/eventos-ejem2) | Publicación/suscripción con *topic exchange*: `pedidos`, `inventario`, `notificaciones` |
+| [eventos-ejem3](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_eventos/eventos-ejem3) | *Transactional outbox* (`pedidos`) y consumidor idempotente (`facturacion`) |
+| [eventos-ejem4](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_eventos/eventos-ejem4) | *Event sourcing* y CQRS: cuenta bancaria, *event store* y proyecciones |
+| [eventos-ejer1](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_eventos/eventos-ejer1) | Solución del ejercicio 1: saga coreografiada |
 
 : {tbl-colwidths="[22,78]"}
 
@@ -678,7 +678,7 @@ Requisitos técnicos:
 * Prueba los dos caminos: `ana` tiene 500 € de saldo y `luis` solo 20 €
 
 ::: {.ejemplo}
-**Solución**: [eventos-ejer1](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.3_eventos/eventos-ejer1) (inténtalo antes de mirarla)
+**Solución**: [eventos-ejer1](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_eventos/eventos-ejer1) (inténtalo antes de mirarla)
 :::
 
 ## Ejercicio 1: para pensar

@@ -45,12 +45,12 @@
    "fichero": "parte_2/tema_2.6_despliegue/slides/despliegue.qmd"
   },
   {
-   "tema": "3.2",
-   "fichero": "parte_3/tema_3.2_colas/slides/mensajes.qmd"
+   "tema": "3.1",
+   "fichero": "parte_3/tema_3.1_colas/slides/mensajes.qmd"
   },
   {
-   "tema": "3.3",
-   "fichero": "parte_3/tema_3.3_eventos/slides/eventos.qmd"
+   "tema": "3.2",
+   "fichero": "parte_3/tema_3.2_eventos/slides/eventos.qmd"
   },
   {
    "tema": "4.1",
@@ -110,13 +110,13 @@
   },
   {
    "origen": "parte_1/tema_1.2_patrones/slides/patrones.qmd",
-   "destino": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
+   "destino": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
    "concepto": "Colas de mensajes",
    "diapositiva": 54
   },
   {
    "origen": "parte_1/tema_1.2_patrones/slides/patrones.qmd",
-   "destino": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "destino": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "concepto": "Publish/subscribe",
    "diapositiva": 54
   },
@@ -158,7 +158,7 @@
   },
   {
    "origen": "parte_1/tema_1.3_ddd/slides/ddd.qmd",
-   "destino": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "destino": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "concepto": "Consistencia eventual",
    "diapositiva": 26
   },
@@ -212,7 +212,7 @@
   },
   {
    "origen": "parte_1/tema_1.3_ddd/slides/ddd.qmd",
-   "destino": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
+   "destino": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
    "concepto": "Broker de mensajes (RabbitMQ)",
    "diapositiva": 45
   },
@@ -242,7 +242,7 @@
   },
   {
    "origen": "material_complementario/microservicios/slides/microservicios.qmd",
-   "destino": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "destino": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "concepto": "Consistencia eventual",
    "diapositiva": 7
   },
@@ -296,7 +296,7 @@
   },
   {
    "origen": "material_complementario/microservicios/slides/microservicios.qmd",
-   "destino": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "destino": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "concepto": "Saga y compensación",
    "diapositiva": 16
   },
@@ -308,7 +308,7 @@
   },
   {
    "origen": "material_complementario/microservicios/slides/microservicios.qmd",
-   "destino": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
+   "destino": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
    "concepto": "Broker de mensajes",
    "diapositiva": 18
   },
@@ -362,7 +362,7 @@
   },
   {
    "origen": "material_complementario/microservicios/slides/microservicios.qmd",
-   "destino": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "destino": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "concepto": "Operación idempotente",
    "diapositiva": 31
   },
@@ -560,7 +560,7 @@
   },
   {
    "origen": "parte_2/tema_2.4_bd/slides/bd.qmd",
-   "destino": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
+   "destino": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
    "concepto": "Colas de mensajes",
    "diapositiva": 22
   },
@@ -829,181 +829,181 @@
    "diapositiva": 33
   },
   {
-   "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
+   "origen": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
    "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
    "concepto": "REST",
    "diapositiva": 2
   },
   {
-   "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
-   "destino": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
+   "destino": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "concepto": "Publicación/Suscripción",
    "diapositiva": 5
   },
   {
-   "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
-   "destino": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
+   "destino": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "concepto": "Publicación/respuestas asíncronas",
    "diapositiva": 5
   },
   {
-   "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
+   "origen": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
    "destino": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "concepto": "Escalabilidad",
    "diapositiva": 10
   },
   {
-   "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
+   "origen": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
    "destino": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
    "concepto": "Latencia",
    "diapositiva": 10
   },
   {
-   "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
-   "destino": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
+   "destino": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "concepto": "Consumidores competidores (competing consumers)",
    "diapositiva": 10
   },
   {
-   "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
-   "destino": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
+   "destino": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "concepto": "Canal de mensajes / topic",
    "diapositiva": 3
   },
   {
-   "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
+   "origen": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Idempotencia",
    "diapositiva": 12
   },
   {
-   "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
+   "origen": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
    "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
    "concepto": "JSON, XML y Protocol Buffers",
    "diapositiva": 22
   },
   {
-   "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
+   "origen": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
    "destino": "parte_4/tema_4.2/slides/docker.qmd",
    "concepto": "Docker (docker run, publicación de puertos)",
    "diapositiva": 24
   },
   {
-   "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
+   "origen": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
    "destino": "parte_2/tema_2.1_spring/slides/spring.qmd",
    "concepto": "Spring Boot",
    "diapositiva": 25
   },
   {
-   "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
-   "destino": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
+   "destino": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "concepto": "Productor/consumidor de mensajes",
    "diapositiva": 14
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
    "concepto": "REST (llamadas síncronas)",
    "diapositiva": 4
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
    "concepto": "Latencia",
    "diapositiva": 5
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
-   "destino": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
+   "destino": "parte_3/tema_3.1_colas/slides/mensajes.qmd",
    "concepto": "RabbitMQ / colas de mensajes",
    "diapositiva": 5
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_1/tema_1.3_ddd/slides/ddd.qmd",
    "concepto": "Eventos de dominio / DDD",
    "diapositiva": 7
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
    "concepto": "JSON",
    "diapositiva": 8
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_2/tema_2.5_db/slides/bd-spring.qmd",
    "concepto": "Transacción, commit y rollback (@Transactional)",
    "diapositiva": 12
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_2/tema_2.1_spring/slides/spring.qmd",
    "concepto": "Spring (@Service, beans)",
    "diapositiva": 12
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_1/tema_1.2_patrones/slides/patrones.qmd",
    "concepto": "Monolito",
    "diapositiva": 12
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_1/tema_1.3_ddd/slides/ddd.qmd",
    "concepto": "Bounded context",
    "diapositiva": 12
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_2/tema_2.1_spring/slides/spring.qmd",
    "concepto": "@Bean y configuración Spring AMQP (MessageConverter)",
    "diapositiva": 18
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
    "concepto": "Escalado horizontal",
    "diapositiva": 21
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_4/tema_4.4_compose/slides/compose.qmd",
    "concepto": "Docker Compose",
    "diapositiva": 22
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_2/tema_2.1_spring/slides/spring.qmd",
    "concepto": "Maven (mvn spring-boot:run)",
    "diapositiva": 22
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_2/tema_2.5_db/slides/bd-spring.qmd",
    "concepto": "Transacción ACID",
    "diapositiva": 35
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_1/tema_1.3_ddd/slides/ddd.qmd",
    "concepto": "Agregado (DDD)",
    "diapositiva": 40
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Proyecciones CQRS",
    "diapositiva": 40
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
    "concepto": "CRUD",
    "diapositiva": 43
   },
   {
-   "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
+   "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
    "destino": "parte_1/tema_1.2_patrones/slides/patrones.qmd",
    "concepto": "Throughput",
    "diapositiva": 47

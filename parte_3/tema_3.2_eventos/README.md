@@ -1,4 +1,4 @@
-# Tema 3.3: Arquitecturas dirigidas por eventos
+# Tema 3.2: Arquitecturas dirigidas por eventos
 
 ## Transparencias
 

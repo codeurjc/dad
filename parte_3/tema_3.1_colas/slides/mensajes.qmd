@@ -1,5 +1,5 @@
 ---
-title: "Tema 3: Comunicación de aplicaciones: Mensajes"
+title: "Tema 3.1: Comunicación de aplicaciones: Mensajes"
 subtitle: "Desarrollo de Aplicaciones Distribuidas · Tema 3: Comunicación de aplicaciones distribuidas"
 author:
   - "Francisco Gortázar"
@@ -254,6 +254,6 @@ User: guest Pass: guest
 [https://github.com/codeurjc/dad2425/tree/main/parte\_3/tema\_3.2\_colas](https://github.com/codeurjc/dad2425/tree/main/parte_3/tema_3.2_colas) 
 
 ::: {.enlace-repo}
-[`comunicacion-rabbitmq-ejem1-consumer`](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_colas/comunicacion-rabbitmq-ejem1-consumer), [`comunicacion-rabbitmq-ejem1-producer`](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_colas/comunicacion-rabbitmq-ejem1-producer)
+[`comunicacion-rabbitmq-ejem1-consumer`](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.1_colas/comunicacion-rabbitmq-ejem1-consumer), [`comunicacion-rabbitmq-ejem1-producer`](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.1_colas/comunicacion-rabbitmq-ejem1-producer)
 :::
 
