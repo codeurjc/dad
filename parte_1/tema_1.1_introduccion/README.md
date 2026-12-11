@@ -1,12 +1,12 @@
-# Tema 1.5: Fundamentos de los sistemas distribuidos
+# Tema 1.1: Introducción a las aplicaciones distribuidas
 
 ## Transparencias
 
-Las transparencias están en [`slides/fundamentos.qmd`](slides/fundamentos.qmd) y se generan con [Quarto](https://quarto.org):
+Las transparencias están en [`slides/introduccion.qmd`](slides/introduccion.qmd) y se generan con [Quarto](https://quarto.org):
 
 ```bash
 cd slides
-quarto render fundamentos.qmd      # genera fundamentos.html
+quarto render introduccion.qmd     # genera introduccion.html
 ```
 
 Los diagramas de `slides/images` son SVG. Los que tienen un fichero `.mmd` al lado se generan con
@@ -15,7 +15,7 @@ Los diagramas de `slides/images` son SVG. Los que tienen un fichero `.mmd` al la
 
 ## Ejemplos y ejercicios
 
-Son simulaciones en Java puro (sin Spring, sin red y sin Docker): se ejecutan y se prueban con Maven.
+Los ejemplos y el ejercicio son de la parte de fundamentos (relojes, replicación y consenso). Son simulaciones en Java puro (sin Spring, sin red y sin Docker): se ejecutan y se prueban con Maven.
 
 | Proyecto | Contenido |
 |---|---|

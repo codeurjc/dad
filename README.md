@@ -22,7 +22,6 @@ Las transparencias, ejemplos y ejercicios del tema 1.3 pueden encontrarse en [Pa
 * Tema 2.4: Introducción a las Bases de datos
 * Tema 2.5: Bases de datos SQL en Spring
 * Tema 2.6: Construcción y despliegue
-* Tema 2.7: Seguridad en aplicaciones distribuidas ([transparencias, ejemplos y ejercicios](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.7_seguridad))
 
 Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 2](https://github.com/codeurjc/dad2425/tree/main/parte_2)
 
@@ -58,6 +57,12 @@ Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 4](https://
 Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 5](https://github.com/codeurjc/dad2425/tree/main/parte_5)
 
 Las transparencias, ejemplos y ejercicios ampliados del tema 5.5 (balanceo de carga, *sticky sessions*, *SSL passthrough* y elasticidad) están en [parte_5/tema_5.5_balanceo](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo)
+
+### Material complementario
+
+Temas que no forman parte del temario, para quien quiera ampliar:
+
+* Seguridad en aplicaciones distribuidas ([transparencias, ejemplos y ejercicios](https://github.com/codeurjc/dad/tree/main/material_complementario/seguridad))
 
 ## Transparencias
 
@@ -104,31 +109,35 @@ Revisión de las presentaciones, hecha el 24 de noviembre de 2026, buscando los 
 
 Actualizada el 11 de diciembre de 2026 al quitar el tema 2.8 (pruebas de carga con Artillery), que se sustituye por el 5.1: quedan 26 presentaciones. Los casos del 2.8 salen del informe, y los conceptos que otros temas tomaban de él (latencia, percentiles y JMeter) se definen ahora en el 5.1. Para 3.2 y 3.3 eso es un tema posterior.
 
+El mismo día, el tema 2.7 de seguridad pasó a [material complementario](material_complementario/seguridad). Su tabla sigue en el informe, en un apartado propio al final, y los demás temas lo citan como material complementario en vez de como 2.7.
+
+También ese día, el contenido del tema 1.5 (fundamentos: fallos, relojes, consistencia, replicación y consenso), con sus ejemplos y su ejercicio, pasó al 1.1, detrás de «Qué son las aplicaciones distribuidas», en lugar de la sección sobre las falacias, que el 1.5 ya trataba. Quedan 25 presentaciones. Sus casos se han unido en la tabla del 1.1: los que solo aparecían en la sección borrada salen del informe, y lo que el 1.5 tomaba del 1.4 (Kubernetes) ahora es de un tema posterior. Los números de diapositiva del diagrama de dependencias para ese contenido son los del mazo fusionado.
+
 ### Cómo se ha hecho
 
-* **Orden del curso**: el de la numeración de los temas (1.1, 1.2... 5.8). Cuando dos mazos comparten número, primero el que viene del material original: el 4.4 de Docker Compose va antes que el 4.4 de Kubernetes.
+* **Orden del curso**: el de la numeración de los temas (1.1, 1.2... 5.8). Cuando dos mazos comparten número, primero el que viene del material original: el 4.4 de Docker Compose va antes que el 4.4 de Kubernetes. El material complementario queda fuera de ese orden.
 * **Lo que se da por sabido**: Java y orientación a objetos, estructuras de datos, redes básicas (IP, TCP, UDP, puertos, cliente/servidor, DNS), terminal de Linux, git y vocabulario general de sistemas (proceso, hilo, memoria...). Todo lo demás cuenta si se usa sin explicar.
 * **Proceso**: primero se extrajo, mazo a mazo, qué conceptos define cada uno y cuáles usa sin definir. Después se cruzó todo en el orden del curso: un concepto sin definir no se anota si un tema anterior ya lo explica. Por último, se revisaron a mano los cruces dudosos y los términos clave se comprobaron en el texto de las diapositivas.
 * **Límites**: el texto de los diagramas SVG sí cuenta, pero el de las imágenes PNG no. Algún concepto puede estar explicado dentro de una imagen, sobre todo en los mazos que vienen de Impress. Además, decidir si una frase "define" un concepto es una cuestión de criterio, así que el informe es una guía para revisar, no una lista cerrada.
 
-En total hay **275 casos**: **149** conceptos que no se definen en ningún tema, **79** que se definen en un tema posterior al primero que los usa y **47** que se usan antes de definirse dentro del mismo mazo.
+En total hay **272 casos**: **148** conceptos que no se definen en ningún tema, **75** que se definen en un tema posterior al primero que los usa, **1** que solo se explica en el material complementario y **48** que se usan antes de definirse dentro del mismo mazo.
 
 ### Lo más importante
 
-1. **El tema 1 adelanta tecnología de las partes 2 a 5.** Los mazos de DDD (1.3), microservicios (1.4) y fundamentos (1.5) tienen ejemplos con Spring, JPA, Maven, H2, REST, JSON y códigos HTTP, y hablan de Docker Compose, imágenes de contenedor, Kubernetes, transacciones, ACID, consistencia eventual, sagas, balanceadores y caché. Todo eso no se presenta hasta los temas 2.1–2.5, 3.3, 4.2–4.4, 5.2–5.3 y 5.5. Las soluciones posibles son impartirlos después de la parte 2 o añadir al principio de cada uno una diapositiva con lo que se da por sabido y el tema donde se explica.
-2. **El protocolo HTTP no se explica en ningún tema.** El 2.3.1 define los métodos y los códigos de estado, pero ya se usan antes, en 1.3, 1.4 y 2.2. Las cabeceras, `Content-Type` y los tipos MIME, el cuerpo de la petición y de la respuesta y las cookies no se definen nunca, aunque aparecen en 1.3, 1.4, 2.2, 2.3.1, 2.5 y 2.7.
-3. **Faltan piezas básicas de Spring Boot.** `application.properties` se usa en 1.4, 2.2, 2.5, 2.6 y 2.7 sin presentarse nunca. Tampoco se explican `@SpringBootApplication`, `@RestController` (que aparece desde 2.3.1), `@RequestMapping`, `ResponseEntity` (2.2, 2.3.1 y 2.5) ni `@Scheduled` (1.5 y 3.3).
+1. **El tema 1 adelanta tecnología de las partes 2 a 5.** Los mazos de DDD (1.3), microservicios (1.4) y la parte de fundamentos del 1.1 tienen ejemplos con Spring, JPA, Maven, H2, REST, JSON y códigos HTTP, y hablan de Docker Compose, imágenes de contenedor, Kubernetes, transacciones, ACID, consistencia eventual, sagas, balanceadores y caché. Todo eso no se presenta hasta los temas 2.1–2.5, 3.3, 4.2–4.4, 5.2–5.3 y 5.5. Las soluciones posibles son impartirlos después de la parte 2 o añadir al principio de cada uno una diapositiva con lo que se da por sabido y el tema donde se explica.
+2. **El protocolo HTTP no se explica en ningún tema.** El 2.3.1 define los métodos y los códigos de estado, pero ya se usan antes, en 1.3, 1.4 y 2.2. Las cabeceras, `Content-Type` y los tipos MIME, el cuerpo de la petición y de la respuesta y las cookies no se definen nunca, aunque aparecen en 1.3, 1.4, 2.2, 2.3.1 y 2.5, y en el material complementario de seguridad.
+3. **Faltan piezas básicas de Spring Boot.** `application.properties` se usa en 1.4, 2.2, 2.5 y 2.6, y en el material de seguridad, sin presentarse nunca. Tampoco se explican `@SpringBootApplication`, `@RestController` (que aparece desde 2.3.1), `@RequestMapping`, `ResponseEntity` (2.2, 2.3.1 y 2.5) ni `@Scheduled` (1.1 y 3.3).
 4. **YAML no se presenta nunca.** Sin embargo, es el formato de la configuración de Spring Cloud Gateway (1.4), de Docker Compose (4.4) y de los manifiestos de Kubernetes (4.4).
-5. **Docker aparece antes de la parte 4.** Hay `docker run`, imágenes o Docker Compose en 1.4, 2.5, 2.6, 2.7, 3.2 y 3.3. Docker se explica en 4.2 y Compose en 4.4.
-6. **El tema de seguridad (2.7) da por sabida la criptografía y la seguridad web.** TLS/HTTPS y los certificados, el cifrado, las funciones hash, la criptografía asimétrica, HMAC, Base64, los atributos de las cookies, CORS, CSRF, XSS, SSO y LDAP se usan sin explicar. De TLS, solo la terminación se explica después, en 5.5.
-7. **Las pruebas automáticas no se presentan.** JUnit, MockMvc y los dobles de prueba aparecen en 1.3, 1.5, 2.1, 2.5 y 2.7. El 1.4 enumera los tipos de prueba, pero no explica las herramientas.
+5. **Docker aparece antes de la parte 4.** Hay `docker run`, imágenes o Docker Compose en 1.4, 2.5, 2.6, 3.2 y 3.3, y en el material de seguridad. Docker se explica en 4.2 y Compose en 4.4.
+6. **El material complementario de seguridad da por sabida la criptografía y la seguridad web.** TLS/HTTPS y los certificados, el cifrado, las funciones hash, la criptografía asimétrica, HMAC, Base64, los atributos de las cookies, CORS, CSRF, XSS, SSO y LDAP se usan sin explicar. De TLS, solo la terminación se explica después, en 5.5.
+7. **Las pruebas automáticas no se presentan.** JUnit, MockMvc y los dobles de prueba aparecen en 1.1, 1.3, 2.1 y 2.5, y en el material de seguridad. El 1.4 enumera los tipos de prueba, pero no explica las herramientas.
 8. **La mensajería va por delante de su tema.** Las colas y la publicación/suscripción se usan en 1.2, 1.4 y 2.4, antes del 3.2. Dentro del propio 3.2, la publicación/suscripción, los consumidores competidores y los *topics* se nombran, pero solo se explican en 3.3. Los WebSockets aparecen de pasada en 2.1, 3.2 y 3.3 y no se explican en ningún mazo. El tema de WebSockets ya no forma parte del temario.
-9. **La parte de cliente web no tiene base.** HTML, JavaScript, AJAX, SPA, `fetch` y jQuery se usan en 2.2, 2.3.1, 2.3.3 y 2.7 sin explicarse.
+9. **La parte de cliente web no tiene base.** HTML, JavaScript, AJAX, SPA, `fetch` y jQuery se usan en 2.2, 2.3.1 y 2.3.3, y en el material de seguridad, sin explicarse.
 10. **Otros huecos que se repiten en varios temas:**
     * *endpoint* (1.4 y 2.3.1);
     * clave primaria y clave ajena (2.5);
-    * clúster (1.5 y 4.1);
-    * transacción distribuida y 2PC (1.4, 1.5 y 3.3);
+    * clúster (1.1 y 4.1);
+    * transacción distribuida y 2PC (1.1, 1.4 y 3.3);
     * Redis (5.2 y 5.5);
     * punto único de fallo (5.5).
 
@@ -138,7 +147,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 
 
 <details>
-<summary><strong>Tema 1: Patrones arquitectónicos</strong> (92 casos)</summary>
+<summary><strong>Tema 1: Patrones arquitectónicos</strong> (89 casos)</summary>
 
 #### Tema 1.1 · [`introduccion.qmd`](parte_1/tema_1.1_introduccion/slides/introduccion.qmd)
 
@@ -148,11 +157,25 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Servicios web | ¿Por qué construir apps distribuidas? | en ningún tema |
 | RPC | Caracterización | en ningún tema |
 | DoS / DDoS | Caracterización | en ningún tema |
-| Replicación de datos | Caracterización | en ningún tema |
-| Proxy | Problemas | en un tema posterior: 1.2 (patrón Broker: proxy del cliente y del servidor) |
-| Caché | Problemas | en un tema posterior: 5.2 |
-| REST | Problemas | en un tema posterior: 2.3.1 (API REST) |
-| JSON | Problemas | en un tema posterior: 2.3.1 (JSON) |
+| Cerrojo distribuido | Linealizabilidad: un ejemplo | en ningún tema |
+| Clúster | Linealizabilidad: un ejemplo | en ningún tema |
+| Entrega diferida a réplicas caídas (hinted handoff) | Ejemplo 2: un almacén sin líder | en ningún tema |
+| Transacción distribuida | El problema del consenso | en ningún tema (3.3 nombra el 2PC sin explicarlo) |
+| Latido (heartbeat) | Raft: elección de líder | en ningún tema |
+| JUnit (@ParameterizedTest, @ValueSource) | Raft en el código | en ningún tema |
+| @Scheduled (Spring) | ¿Y yo para qué necesito esto? | en ningún tema |
+| ACID | Linealizabilidad: un ejemplo | en un tema posterior: 5.3 (Propiedades ACID) |
+| Transacción | Linealizabilidad: un ejemplo | en un tema posterior: 2.5 (Transacción) |
+| etcd | PACELC | en un tema posterior: 4.4 (Plano de control y nodos de trabajo (kube-apiserver, etcd, scheduler, controller-manager, kubelet, kube-proxy)) |
+| Hash consistente | Particionado | en un tema posterior: 5.5 (Hash consistente (anillo, nodos virtuales)) |
+| Maven | Ejemplos del tema | en un tema posterior: 2.1 (Maven) |
+| Kubernetes | El problema del consenso | en un tema posterior: 1.4 (Descubrimiento de servicios) |
+| Replicación de datos | Caracterización | más adelante en el mismo tema: Tres formas de replicar |
+| Líder (de un clúster) | ¿Caído o lento? | más adelante en el mismo tema: Tres formas de replicar |
+| Consenso | ¿Caído o lento? | más adelante en el mismo tema: El problema del consenso |
+| Orden total | Ejemplo 1: los dos relojes en Java | más adelante en el mismo tema: Ejercicio 1: chat con entrega causal (II) |
+| Réplica / replicación asíncrona | Linealizabilidad: un ejemplo | más adelante en el mismo tema: Replicación síncrona y asíncrona |
+| Log replicado / state machine replication | El problema del consenso | más adelante en el mismo tema: Raft: replicación del log |
 
 
 #### Tema 1.2 · [`patrones.qmd`](parte_1/tema_1.2_patrones/slides/patrones.qmd)
@@ -223,7 +246,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Saga y compensación | Consultas y transacciones que cruzan servicios | en un tema posterior: 3.3 (Saga) |
 | ACID | Consultas y transacciones que cruzan servicios | en un tema posterior: 5.3 (Propiedades ACID) |
 | Broker de mensajes | Síncrona vs asíncrona | en un tema posterior: 3.2 |
-| Autenticación JWT / OAuth2 | API Gateway | en un tema posterior: 2.7 (Autenticación) |
+| Autenticación JWT / OAuth2 | API Gateway | en el material complementario: seguridad (Autenticación) |
 | Dependencias Maven / starters de Spring Boot | Ejemplo 2: Spring Cloud Gateway | en un tema posterior: 2.1 (Spring (framework)) |
 | Publicar un puerto (contenedores) | Ejemplo 2: Spring Cloud Gateway | en un tema posterior: 4.2 |
 | Balanceador de carga | Descubrimiento de servicios | en un tema posterior: 5.2 (Balanceador de carga) |
@@ -239,34 +262,11 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Kubernetes | Descubrimiento de servicios | más adelante en el mismo tema: Despliegue |
 
 
-#### Tema 1.5 · [`fundamentos.qmd`](parte_1/tema_1.5_fundamentos/slides/fundamentos.qmd)
-
-| Concepto | Primera diapositiva que lo usa | Dónde se define |
-|---|---|---|
-| Cerrojo distribuido | Linealizabilidad: un ejemplo | en ningún tema |
-| Clúster | Linealizabilidad: un ejemplo | en ningún tema |
-| Entrega diferida a réplicas caídas (hinted handoff) | Ejemplo 2: un almacén sin líder | en ningún tema |
-| Transacción distribuida | El problema del consenso | en ningún tema (3.3 nombra el 2PC sin explicarlo) |
-| Latido (heartbeat) | Raft: elección de líder | en ningún tema |
-| JUnit (@ParameterizedTest, @ValueSource) | Raft en el código | en ningún tema |
-| @Scheduled (Spring) | ¿Y yo para qué necesito esto? | en ningún tema |
-| ACID | Linealizabilidad: un ejemplo | en un tema posterior: 5.3 (Propiedades ACID) |
-| Transacción | Linealizabilidad: un ejemplo | en un tema posterior: 2.5 (Transacción) |
-| etcd | PACELC | en un tema posterior: 4.4 (Plano de control y nodos de trabajo (kube-apiserver, etcd, scheduler, controller-manager, kubelet, kube-proxy)) |
-| Hash consistente | Particionado | en un tema posterior: 5.5 (Hash consistente (anillo, nodos virtuales)) |
-| Maven | Ejemplos del tema | en un tema posterior: 2.1 (Maven) |
-| Líder (de un clúster) | ¿Caído o lento? | más adelante en el mismo tema: Tres formas de replicar |
-| Consenso | ¿Caído o lento? | más adelante en el mismo tema: El problema del consenso |
-| Orden total | Ejemplo 1: los dos relojes en Java | más adelante en el mismo tema: Ejercicio 1: chat con entrega causal (II) |
-| Réplica / replicación asíncrona | Linealizabilidad: un ejemplo | más adelante en el mismo tema: Replicación síncrona y asíncrona |
-| Log replicado / state machine replication | El problema del consenso | más adelante en el mismo tema: Raft: replicación del log |
-
-
 </details>
 
 
 <details>
-<summary><strong>Tema 2: Aplicaciones y servicios web</strong> (100 casos)</summary>
+<summary><strong>Tema 2: Aplicaciones y servicios web</strong> (66 casos)</summary>
 
 #### Tema 2.1 · [`spring.qmd`](parte_2/tema_2.1_spring/slides/spring.qmd)
 
@@ -296,7 +296,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | MultipartFile | Imágenes | en ningún tema |
 | ResponseEntity | Imágenes | en ningún tema (2.5 solo usa ResponseEntity.of) |
 | Cabecera HTTP Content-Type / tipo MIME | Imágenes | en ningún tema |
-| application.properties (configuración de Spring Boot) | Spring MVC | en ningún tema (se usa también en 1.4, 2.5, 2.6 y 2.7) |
+| application.properties (configuración de Spring Boot) | Spring MVC | en ningún tema (se usa también en 1.4, 2.5, 2.6 y en el material de seguridad) |
 | Protocolo HTTP / petición HTTP | Spring MVC | en un tema posterior: 2.3.1 (solo métodos y códigos de estado; el protocolo no se explica) |
 | @ControllerAdvice y @ModelAttribute | Generación de HTML con Mustache | en un tema posterior: 2.5 (@ControllerAdvice para errores; @ModelAttribute, en ninguno) |
 | Método HTTP GET | Spring MVC | más adelante en el mismo tema: Proceso de formularios y enlaces |
@@ -380,46 +380,6 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Propiedades del sistema de la JVM (-D) | Jar con Spring Boot | en ningún tema |
 | Proveedor cloud | Construcción en Spring Boot | en un tema posterior: 4.1 |
 | Imagen Docker | Otros formatos de empaquetado | en un tema posterior: 4.2 |
-
-
-#### Tema 2.7 · [`seguridad.qmd`](parte_2/tema_2.7_seguridad/slides/seguridad.qmd)
-
-| Concepto | Primera diapositiva que lo usa | Dónde se define |
-|---|---|---|
-| Certificado digital | ¿Por qué es más difícil? | en ningún tema |
-| CORS | OWASP API Security Top 10 (2023) | en ningún tema |
-| Segundo factor (2FA) y passkey | Autenticación y autorización | en ningún tema |
-| RBAC / ABAC | Autenticación y autorización | en ningún tema |
-| Cifrado | Contraseñas | en ningún tema |
-| Función hash (MD5, SHA-1, SHA-256) | Contraseñas | en ningún tema |
-| Cookie | Sesiones o tokens | en ningún tema |
-| CSRF | Sesiones o tokens | en ningún tema |
-| Base64 / Base64URL | Anatomía de un JWT | en ningún tema |
-| Cabecera Authorization: Bearer | Anatomía de un JWT | en ningún tema |
-| Criptografía asimétrica (clave pública/privada, RSA) | Anatomía de un JWT | en ningún tema |
-| JWKS | Anatomía de un JWT | en ningún tema |
-| HMAC | Firma simétrica o asimétrica | en ningún tema |
-| Token introspection | Problemas habituales con los JWT | en ningún tema |
-| localStorage del navegador | Problemas habituales con los JWT | en ningún tema |
-| XSS | Problemas habituales con los JWT | en ningún tema |
-| Atributos de cookie HttpOnly, Secure, SameSite | Problemas habituales con los JWT | en ningún tema |
-| SPA (Single Page Application) | Authorization code + PKCE | en ningún tema |
-| Single sign-on (SSO) | OpenID Connect y Keycloak | en ningún tema |
-| Federación de identidades (LDAP) | OpenID Connect y Keycloak | en ningún tema |
-| Cliente público/confidencial y service account | OpenID Connect y Keycloak | en ningún tema |
-| curl | Probar la seguridad | en ningún tema |
-| Tests con JUnit y MockMvc | Probar la seguridad | en ningún tema |
-| Validación de entradas (@Valid) | Otras defensas | en ningún tema |
-| UUID | BOLA: el fallo más común en APIs | en ningún tema |
-| Cabeceras de seguridad HSTS y CSP | Otras defensas | en ningún tema |
-| TLS / HTTPS | Principios | en un tema posterior: 5.5 (solo la terminación TLS; el protocolo no se explica) |
-| Sticky sessions | Sesiones o tokens | en un tema posterior: 5.2 (Balanceo por IP de origen (persistencia, sticky sessions)) |
-| Docker Compose | Ejemplo 2: un resource server | en un tema posterior: 4.4 (Docker Compose) |
-| Servidor de identidades / de autorización | ¿Por qué es más difícil? | más adelante en el mismo tema: OAuth 2: roles |
-| OAuth 2 | Principios | más adelante en el mismo tema: OAuth 2: roles |
-| OpenID Connect (OIDC) | Principios | más adelante en el mismo tema: OpenID Connect y Keycloak |
-| Sesión y token como credencial | Autenticación y autorización | más adelante en el mismo tema: Sesiones o tokens |
-| Scopes | Autenticación y autorización | más adelante en el mismo tema: OAuth 2: roles |
 
 
 </details>
@@ -597,6 +557,52 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 </details>
 
 
+<details>
+<summary><strong>Material complementario</strong> (34 casos)</summary>
+
+#### Seguridad · [`seguridad.qmd`](material_complementario/seguridad/slides/seguridad.qmd)
+
+| Concepto | Primera diapositiva que lo usa | Dónde se define |
+|---|---|---|
+| Certificado digital | ¿Por qué es más difícil? | en ningún tema |
+| CORS | OWASP API Security Top 10 (2023) | en ningún tema |
+| Segundo factor (2FA) y passkey | Autenticación y autorización | en ningún tema |
+| RBAC / ABAC | Autenticación y autorización | en ningún tema |
+| Cifrado | Contraseñas | en ningún tema |
+| Función hash (MD5, SHA-1, SHA-256) | Contraseñas | en ningún tema |
+| Cookie | Sesiones o tokens | en ningún tema |
+| CSRF | Sesiones o tokens | en ningún tema |
+| Base64 / Base64URL | Anatomía de un JWT | en ningún tema |
+| Cabecera Authorization: Bearer | Anatomía de un JWT | en ningún tema |
+| Criptografía asimétrica (clave pública/privada, RSA) | Anatomía de un JWT | en ningún tema |
+| JWKS | Anatomía de un JWT | en ningún tema |
+| HMAC | Firma simétrica o asimétrica | en ningún tema |
+| Token introspection | Problemas habituales con los JWT | en ningún tema |
+| localStorage del navegador | Problemas habituales con los JWT | en ningún tema |
+| XSS | Problemas habituales con los JWT | en ningún tema |
+| Atributos de cookie HttpOnly, Secure, SameSite | Problemas habituales con los JWT | en ningún tema |
+| SPA (Single Page Application) | Authorization code + PKCE | en ningún tema |
+| Single sign-on (SSO) | OpenID Connect y Keycloak | en ningún tema |
+| Federación de identidades (LDAP) | OpenID Connect y Keycloak | en ningún tema |
+| Cliente público/confidencial y service account | OpenID Connect y Keycloak | en ningún tema |
+| curl | Probar la seguridad | en ningún tema |
+| Tests con JUnit y MockMvc | Probar la seguridad | en ningún tema |
+| Validación de entradas (@Valid) | Otras defensas | en ningún tema |
+| UUID | BOLA: el fallo más común en APIs | en ningún tema |
+| Cabeceras de seguridad HSTS y CSP | Otras defensas | en ningún tema |
+| TLS / HTTPS | Principios | en un tema posterior: 5.5 (solo la terminación TLS; el protocolo no se explica) |
+| Sticky sessions | Sesiones o tokens | en un tema posterior: 5.2 (Balanceo por IP de origen (persistencia, sticky sessions)) |
+| Docker Compose | Ejemplo 2: un resource server | en un tema posterior: 4.4 (Docker Compose) |
+| Servidor de identidades / de autorización | ¿Por qué es más difícil? | más adelante en el mismo tema: OAuth 2: roles |
+| OAuth 2 | Principios | más adelante en el mismo tema: OAuth 2: roles |
+| OpenID Connect (OIDC) | Principios | más adelante en el mismo tema: OpenID Connect y Keycloak |
+| Sesión y token como credencial | Autenticación y autorización | más adelante en el mismo tema: Sesiones o tokens |
+| Scopes | Autenticación y autorización | más adelante en el mismo tema: OAuth 2: roles |
+
+
+</details>
+
+
 ## Dependencias entre transparencias
 
 El diagrama muestra qué presentaciones dependen de cuáles:
@@ -607,7 +613,7 @@ El diagrama muestra qué presentaciones dependen de cuáles:
 
 Los datos salen de la revisión del [informe anterior](#informe-conceptos-que-se-usan-antes-de-definirse). Los conceptos que no se definen en ningún tema no tienen destino, así que no aparecen. Los que se definen más adelante dentro del mismo mazo tampoco, porque serían enlaces de un nodo a sí mismo.
 
-En total hay **223 enlaces**. 140 apuntan a una presentación anterior, que es lo normal. Los otros **83** apuntan a una **posterior**: el concepto se usa antes de que el curso lo explique. Las presentaciones de las que más se depende son 2.3.1 (`rest.qmd`, 40 enlaces entrantes) y 2.1 (`spring.qmd`, 28). Las que más dependen de otras son 2.5 (`bd-spring.qmd`, 27 salientes) y 1.4 (`microservicios.qmd`, 24).
+En total hay **205 enlaces**. 117 apuntan a una presentación anterior, que es lo normal, y **76** a una **posterior**: el concepto se usa antes de que el curso lo explique. Los otros 12 tocan el material complementario de seguridad: 11 salen de él y 1 llega desde 1.4. Las presentaciones de las que más se depende son 2.3.1 (`rest.qmd`, 32 enlaces entrantes) y 2.1 (`spring.qmd`, 27). Las que más dependen de otras son 2.5 (`bd-spring.qmd`, 27 salientes) y 1.4 (`microservicios.qmd`, 24).
 
 ### Graphviz
 
@@ -623,241 +629,236 @@ digraph dependencias {
   graph [rankdir=LR, newrank=true, fontname="Helvetica", fontsize=22, nodesep=0.5, ranksep=2.2, splines=true, overlap=false, labelloc=t, layout=sfdp, start=7, sep="+60", K=4, repulsiveforce=1.6, label="Dependencias entre transparencias: concepto usado en el origen y definido en el destino"];
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, fontcolor=white, penwidth=0, margin="0.25,0.12"];
   edge [fontname="Helvetica", fontsize=10, arrowsize=0.7, penwidth=1.1];
-    m0 [label=<<b>Tema 1.1 · introduccion.qmd</b><br/>salientes: 4 · entrantes: 12>, fillcolor="#8e1414"];
-    m1 [label=<<b>Tema 1.2 · patrones.qmd</b><br/>salientes: 6 · entrantes: 8>, fillcolor="#284ca3"];
+    m0 [label=<<b>Tema 1.1 · introduccion.qmd</b><br/>salientes: 7 · entrantes: 14>, fillcolor="#8e1414"];
+    m1 [label=<<b>Tema 1.2 · patrones.qmd</b><br/>salientes: 6 · entrantes: 7>, fillcolor="#284ca3"];
     m2 [label=<<b>Tema 1.3 · ddd.qmd</b><br/>salientes: 15 · entrantes: 6>, fillcolor="#4e7f0a"];
     m3 [label=<<b>Tema 1.4 · microservicios.qmd</b><br/>salientes: 24 · entrantes: 15>, fillcolor="#8e147f"];
-    m4 [label=<<b>Tema 1.5 · fundamentos.qmd</b><br/>salientes: 7 · entrantes: 2>, fillcolor="#28a38e"];
-    m5 [label=<<b>Tema 2.1 · spring.qmd</b><br/>salientes: 3 · entrantes: 27>, fillcolor="#7f490a"];
-    m6 [label=<<b>Tema 2.2 · web.qmd</b><br/>salientes: 4 · entrantes: 11>, fillcolor="#32148e"];
-    m7 [label=<<b>Tema 2.3.1 · rest.qmd</b><br/>salientes: 2 · entrantes: 34>, fillcolor="#2ea328"];
-    m8 [label=<<b>Tema 2.3.2 · json.qmd</b><br/>salientes: 11 · entrantes: 1>, fillcolor="#7f0a31"];
-    m9 [label=<<b>Tema 2.3.3 · clientes-rest.qmd</b><br/>salientes: 2 · entrantes: 1>, fillcolor="#14618e"];
-    m10 [label=<<b>Tema 2.4 · bd.qmd</b><br/>salientes: 3 · entrantes: 10>, fillcolor="#99a328"];
-    m11 [label=<<b>Tema 2.5 · bd-spring.qmd</b><br/>salientes: 27 · entrantes: 16>, fillcolor="#660a7f"];
-    m12 [label=<<b>Tema 2.6 · despliegue.qmd</b><br/>salientes: 6 · entrantes: 0>, fillcolor="#148e51"];
-    m13 [label=<<b>Tema 2.7 · seguridad.qmd</b><br/>salientes: 11 · entrantes: 1>, fillcolor="#a34228"];
-    m14 [label=<<b>Tema 3.2 · mensajes.qmd</b><br/>salientes: 12 · entrantes: 5>, fillcolor="#0a147f"];
-    m15 [label=<<b>Tema 3.3 · eventos.qmd</b><br/>salientes: 18 · entrantes: 10>, fillcolor="#428e14"];
-    m16 [label=<<b>Tema 4.1 · introduccion.qmd</b><br/>salientes: 7 · entrantes: 7>, fillcolor="#a3287a"];
-    m17 [label=<<b>Tema 4.2 · docker.qmd</b><br/>salientes: 8 · entrantes: 13>, fillcolor="#0a7a7f"];
-    m18 [label=<<b>Tema 4.3 · imagenes-docker.qmd</b><br/>salientes: 8 · entrantes: 0>, fillcolor="#8e6f14"];
-    m19 [label=<<b>Tema 4.4 · compose.qmd</b><br/>salientes: 3 · entrantes: 3>, fillcolor="#6028a3"];
-    m20 [label=<<b>Tema 4.4 · kubernetes.qmd</b><br/>salientes: 10 · entrantes: 5>, fillcolor="#0a7f1d"];
-    m21 [label=<<b>Tema 5.1 · pruebas-carga.qmd</b><br/>salientes: 0 · entrantes: 6>, fillcolor="#8e1424"];
-    m22 [label=<<b>Tema 5.2 · arquitecturas.qmd</b><br/>salientes: 8 · entrantes: 8>, fillcolor="#285ca3"];
-    m23 [label=<<b>Tema 5.3 · bd-distribuidas.qmd</b><br/>salientes: 2 · entrantes: 2>, fillcolor="#5d7f0a"];
-    m24 [label=<<b>Tema 5.5 · balanceo.qmd</b><br/>salientes: 7 · entrantes: 6>, fillcolor="#8e148e"];
-    m25 [label=<<b>Tema 5.8 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0>, fillcolor="#28a37f"];
-  m0 -> m1 [label="Proxy · diap. 31", color="#8e1414", fontcolor="#8e1414"];
-  m0 -> m22 [label="Caché · diap. 31", color="#8e1414", fontcolor="#8e1414"];
-  m0 -> m7 [label="REST · diap. 34", color="#8e1414", fontcolor="#8e1414"];
-  m0 -> m7 [label="JSON · diap. 34", color="#8e1414", fontcolor="#8e1414"];
+    m4 [label=<<b>Tema 2.1 · spring.qmd</b><br/>salientes: 3 · entrantes: 27>, fillcolor="#28a38e"];
+    m5 [label=<<b>Tema 2.2 · web.qmd</b><br/>salientes: 4 · entrantes: 11>, fillcolor="#7f490a"];
+    m6 [label=<<b>Tema 2.3.1 · rest.qmd</b><br/>salientes: 2 · entrantes: 32>, fillcolor="#32148e"];
+    m7 [label=<<b>Tema 2.3.2 · json.qmd</b><br/>salientes: 11 · entrantes: 1>, fillcolor="#2ea328"];
+    m8 [label=<<b>Tema 2.3.3 · clientes-rest.qmd</b><br/>salientes: 2 · entrantes: 1>, fillcolor="#7f0a31"];
+    m9 [label=<<b>Tema 2.4 · bd.qmd</b><br/>salientes: 3 · entrantes: 10>, fillcolor="#14618e"];
+    m10 [label=<<b>Tema 2.5 · bd-spring.qmd</b><br/>salientes: 27 · entrantes: 16>, fillcolor="#99a328"];
+    m11 [label=<<b>Tema 2.6 · despliegue.qmd</b><br/>salientes: 6 · entrantes: 0>, fillcolor="#660a7f"];
+    m12 [label=<<b>Tema 3.2 · mensajes.qmd</b><br/>salientes: 12 · entrantes: 5>, fillcolor="#148e51"];
+    m13 [label=<<b>Tema 3.3 · eventos.qmd</b><br/>salientes: 18 · entrantes: 10>, fillcolor="#a34228"];
+    m14 [label=<<b>Tema 4.1 · introduccion.qmd</b><br/>salientes: 7 · entrantes: 7>, fillcolor="#0a147f"];
+    m15 [label=<<b>Tema 4.2 · docker.qmd</b><br/>salientes: 8 · entrantes: 13>, fillcolor="#428e14"];
+    m16 [label=<<b>Tema 4.3 · imagenes-docker.qmd</b><br/>salientes: 8 · entrantes: 0>, fillcolor="#a3287a"];
+    m17 [label=<<b>Tema 4.4 · compose.qmd</b><br/>salientes: 3 · entrantes: 3>, fillcolor="#0a7a7f"];
+    m18 [label=<<b>Tema 4.4 · kubernetes.qmd</b><br/>salientes: 10 · entrantes: 5>, fillcolor="#8e6f14"];
+    m19 [label=<<b>Tema 5.1 · pruebas-carga.qmd</b><br/>salientes: 0 · entrantes: 6>, fillcolor="#6028a3"];
+    m20 [label=<<b>Tema 5.2 · arquitecturas.qmd</b><br/>salientes: 8 · entrantes: 7>, fillcolor="#0a7f1d"];
+    m21 [label=<<b>Tema 5.3 · bd-distribuidas.qmd</b><br/>salientes: 2 · entrantes: 2>, fillcolor="#8e1424"];
+    m22 [label=<<b>Tema 5.5 · balanceo.qmd</b><br/>salientes: 7 · entrantes: 6>, fillcolor="#285ca3"];
+    m23 [label=<<b>Tema 5.8 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0>, fillcolor="#5d7f0a"];
+    m24 [label=<<b>Material complementario · seguridad.qmd</b><br/>salientes: 11 · entrantes: 1>, fillcolor="#8e148e"];
+  m0 -> m21 [label="ACID · diap. 47", color="#8e1414", fontcolor="#8e1414"];
+  m0 -> m10 [label="Transacción · diap. 47", color="#8e1414", fontcolor="#8e1414"];
+  m0 -> m18 [label="etcd · diap. 49", color="#8e1414", fontcolor="#8e1414"];
+  m0 -> m22 [label="Hash consistente · diap. 57", color="#8e1414", fontcolor="#8e1414"];
+  m0 -> m3 [label="Kubernetes · diap. 61", color="#8e1414", fontcolor="#8e1414"];
+  m0 -> m18 [label="Control plane de Kubernetes · diap. 66", color="#8e1414", fontcolor="#8e1414"];
+  m0 -> m4 [label="Maven · diap. 68", color="#8e1414", fontcolor="#8e1414"];
   m1 -> m0 [label="Escalabilidad · diap. 39", color="#284ca3", fontcolor="#284ca3"];
-  m1 -> m14 [label="Colas de mensajes · diap. 54", color="#284ca3", fontcolor="#284ca3"];
-  m1 -> m15 [label="Publish/subscribe · diap. 54", color="#284ca3", fontcolor="#284ca3"];
+  m1 -> m12 [label="Colas de mensajes · diap. 54", color="#284ca3", fontcolor="#284ca3"];
+  m1 -> m13 [label="Publish/subscribe · diap. 54", color="#284ca3", fontcolor="#284ca3"];
   m1 -> m0 [label="Tolerancia a fallos · diap. 56", color="#284ca3", fontcolor="#284ca3"];
-  m1 -> m24 [label="Escalado horizontal · diap. 62", color="#284ca3", fontcolor="#284ca3"];
+  m1 -> m22 [label="Escalado horizontal · diap. 62", color="#284ca3", fontcolor="#284ca3"];
   m1 -> m3 [label="Entrega y despliegue continuo · diap. 76", color="#284ca3", fontcolor="#284ca3"];
-  m2 -> m7 [label="CRUD · diap. 10", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m2 -> m16 [label="SaaS · diap. 10", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m2 -> m11 [label="Transacción · diap. 26", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m2 -> m15 [label="Consistencia eventual · diap. 26", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m2 -> m11 [label="JPA · diap. 27", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m2 -> m7 [label="API REST · diap. 27", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m2 -> m5 [label="Spring / Spring Data · diap. 31", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m2 -> m11 [label="Anotaciones JPA y mapping objeto-… · diap. 32", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m2 -> m5 [label="@Service y @Transactional · diap. 33", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m2 -> m11 [label="H2 · diap. 38", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m2 -> m7 [label="HTTP y curl · diap. 38", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m2 -> m6 [label="CRUD · diap. 10", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m2 -> m14 [label="SaaS · diap. 10", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m2 -> m10 [label="Transacción · diap. 26", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m2 -> m13 [label="Consistencia eventual · diap. 26", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m2 -> m10 [label="JPA · diap. 27", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m2 -> m6 [label="API REST · diap. 27", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m2 -> m4 [label="Spring / Spring Data · diap. 31", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m2 -> m10 [label="Anotaciones JPA y mapping objeto-… · diap. 32", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m2 -> m4 [label="@Service y @Transactional · diap. 33", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m2 -> m10 [label="H2 · diap. 38", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m2 -> m6 [label="HTTP y curl · diap. 38", color="#4e7f0a", fontcolor="#4e7f0a"];
   m2 -> m1 [label="Microservicios · diap. 44", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m2 -> m14 [label="Broker de mensajes · diap. 45", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m2 -> m5 [label="Maven y Spring Boot · diap. 48", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m2 -> m6 [label="Inyección de dependencias · diap. 51", color="#4e7f0a", fontcolor="#4e7f0a"];
-  m3 -> m7 [label="HTTP · diap. 5", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m11 [label="Transacción · diap. 7", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m15 [label="Consistencia eventual · diap. 7", color="#8e147f", fontcolor="#8e147f"];
+  m2 -> m12 [label="Broker de mensajes · diap. 45", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m2 -> m4 [label="Maven y Spring Boot · diap. 48", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m2 -> m5 [label="Inyección de dependencias · diap. 51", color="#4e7f0a", fontcolor="#4e7f0a"];
+  m3 -> m6 [label="HTTP · diap. 5", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m10 [label="Transacción · diap. 7", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m13 [label="Consistencia eventual · diap. 7", color="#8e147f", fontcolor="#8e147f"];
   m3 -> m2 [label="Bounded context · diap. 8", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m10 [label="Esquema de BD, JOIN y tipos de BD · diap. 13", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m11 [label="H2 · diap. 14", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m7 [label="REST · diap. 14", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m5 [label="Spring · diap. 14", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m7 [label="Códigos de estado HTTP · diap. 14", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m11 [label="Anotaciones JPA · diap. 15", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m7 [label="JSON y Jackson · diap. 15", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m15 [label="Saga y compensación · diap. 16", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m23 [label="ACID · diap. 16", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m14 [label="Broker de mensajes · diap. 18", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m13 [label="Autenticación JWT / OAuth2 · diap. 20", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m5 [label="Dependencias Maven / starters de… · diap. 22", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m17 [label="Publicar un puerto · diap. 22", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m22 [label="Balanceador de carga · diap. 23", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m19 [label="Docker Compose · diap. 23", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m17 [label="Imagen · diap. 24", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m20 [label="ConfigMaps y Secrets de Kubernetes · diap. 24", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m22 [label="Caché · diap. 27", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m15 [label="Operación idempotente · diap. 31", color="#8e147f", fontcolor="#8e147f"];
-  m3 -> m20 [label="Rolling update, blue/green, canary · diap. 36", color="#8e147f", fontcolor="#8e147f"];
-  m4 -> m23 [label="ACID · diap. 16", color="#28a38e", fontcolor="#28a38e"];
-  m4 -> m11 [label="Transacción · diap. 16", color="#28a38e", fontcolor="#28a38e"];
-  m4 -> m20 [label="etcd · diap. 18", color="#28a38e", fontcolor="#28a38e"];
-  m4 -> m24 [label="Hash consistente · diap. 24", color="#28a38e", fontcolor="#28a38e"];
-  m4 -> m3 [label="Kubernetes · diap. 26", color="#28a38e", fontcolor="#28a38e"];
-  m4 -> m20 [label="Control plane de Kubernetes · diap. 31", color="#28a38e", fontcolor="#28a38e"];
-  m4 -> m5 [label="Maven · diap. 33", color="#28a38e", fontcolor="#28a38e"];
-  m5 -> m10 [label="Bases de datos relacionales y NoS… · diap. 3", color="#7f490a", fontcolor="#7f490a"];
-  m5 -> m7 [label="Servicios REST · diap. 4", color="#7f490a", fontcolor="#7f490a"];
-  m5 -> m7 [label="XML · diap. 13", color="#7f490a", fontcolor="#7f490a"];
-  m6 -> m7 [label="Protocolo HTTP / petición HTTP · diap. 4", color="#32148e", fontcolor="#32148e"];
-  m6 -> m5 [label="Proyecto padre Maven · diap. 11", color="#32148e", fontcolor="#32148e"];
-  m6 -> m11 [label="@ControllerAdvice y @ModelAttribu… · diap. 33", color="#32148e", fontcolor="#32148e"];
-  m6 -> m5 [label="Java EE · diap. 84", color="#32148e", fontcolor="#32148e"];
-  m7 -> m6 [label="HTML · diap. 4", color="#2ea328", fontcolor="#2ea328"];
-  m7 -> m6 [label="@Autowired · diap. 55", color="#2ea328", fontcolor="#2ea328"];
-  m8 -> m7 [label="API REST · diap. 2", color="#7f0a31", fontcolor="#7f0a31"];
-  m8 -> m7 [label="JSON · diap. 2", color="#7f0a31", fontcolor="#7f0a31"];
-  m8 -> m5 [label="Capas de una aplicación · diap. 3", color="#7f0a31", fontcolor="#7f0a31"];
-  m8 -> m2 [label="Modelo del dominio / entidad · diap. 4", color="#7f0a31", fontcolor="#7f0a31"];
-  m8 -> m2 [label="Repositorio · diap. 4", color="#7f0a31", fontcolor="#7f0a31"];
-  m8 -> m11 [label="Relaciones entre entidades · diap. 5", color="#7f0a31", fontcolor="#7f0a31"];
-  m8 -> m7 [label="Anotaciones REST de Spring MVC · diap. 8", color="#7f0a31", fontcolor="#7f0a31"];
-  m8 -> m5 [label="Plugin de Maven · diap. 17", color="#7f0a31", fontcolor="#7f0a31"];
-  m8 -> m6 [label="@Autowired · diap. 19", color="#7f0a31", fontcolor="#7f0a31"];
-  m8 -> m11 [label="Anotaciones JPA · diap. 21", color="#7f0a31", fontcolor="#7f0a31"];
-  m8 -> m11 [label="Relación muchos a muchos · diap. 21", color="#7f0a31", fontcolor="#7f0a31"];
-  m9 -> m7 [label="API REST / servicio REST · diap. 2", color="#14618e", fontcolor="#14618e"];
-  m9 -> m7 [label="JSON · diap. 8", color="#14618e", fontcolor="#14618e"];
-  m10 -> m0 [label="Escalabilidad · diap. 5", color="#99a328", fontcolor="#99a328"];
-  m10 -> m0 [label="Escalabilidad horizontal / cluste… · diap. 19", color="#99a328", fontcolor="#99a328"];
-  m10 -> m14 [label="Colas de mensajes · diap. 22", color="#99a328", fontcolor="#99a328"];
-  m11 -> m5 [label="Maven y pom.xml · diap. 3", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m5 [label="Spring Boot · diap. 3", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m6 [label="Controlador REST · diap. 3", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m7 [label="Cabecera Location / URI del recur… · diap. 3", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m10 [label="Base de datos relacional / no rel… · diap. 4", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m10 [label="Esquema de la base de datos · diap. 4", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m6 [label="Inyección de dependencias / @Auto… · diap. 7", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m6 [label="Componente de Spring · diap. 7", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m6 [label="Controlador · diap. 8", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m7 [label="API REST · diap. 10", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m7 [label="Métodos HTTP · diap. 15", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m7 [label="Recurso REST · diap. 17", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m7 [label="Códigos de estado HTTP · diap. 24", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m5 [label="Java EE · diap. 33", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m10 [label="SQL DDL · diap. 39", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m7 [label="JSON · diap. 39", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m7 [label="@JsonIgnore / serialización JSON… · diap. 69", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m10 [label="SQL SELECT · diap. 80", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m5 [label="Plugin de Maven / procesamiento d… · diap. 80", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m6 [label="Parámetros en la URL y @RequestPa… · diap. 88", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m10 [label="JOIN · diap. 93", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m5 [label="Spring MVC · diap. 110", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m7 [label="Serializador JSON personalizado · diap. 115", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m17 [label="Docker · diap. 122", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m10 [label="Driver de base de datos · diap. 125", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m0 [label="Escalabilidad y replicación · diap. 148", color="#660a7f", fontcolor="#660a7f"];
-  m11 -> m7 [label="Postman · diap. 151", color="#660a7f", fontcolor="#660a7f"];
-  m12 -> m5 [label="Maven / Gradle · diap. 2", color="#148e51", fontcolor="#148e51"];
-  m12 -> m16 [label="Proveedor cloud · diap. 4", color="#148e51", fontcolor="#148e51"];
-  m12 -> m5 [label="Plugin de Maven · diap. 6", color="#148e51", fontcolor="#148e51"];
-  m12 -> m5 [label="Fases de Maven y carpeta target · diap. 7", color="#148e51", fontcolor="#148e51"];
-  m12 -> m7 [label="Endpoint REST de apagado remoto · diap. 8", color="#148e51", fontcolor="#148e51"];
-  m12 -> m17 [label="Imagen Docker · diap. 13", color="#148e51", fontcolor="#148e51"];
-  m13 -> m1 [label="Monolito · diap. 4", color="#a34228", fontcolor="#a34228"];
-  m13 -> m0 [label="Falacias de la computación distri… · diap. 4", color="#a34228", fontcolor="#a34228"];
-  m13 -> m3 [label="Gateway · diap. 4", color="#a34228", fontcolor="#a34228"];
-  m13 -> m24 [label="TLS / HTTPS · diap. 5", color="#a34228", fontcolor="#a34228"];
-  m13 -> m22 [label="Sticky sessions · diap. 10", color="#a34228", fontcolor="#a34228"];
-  m13 -> m19 [label="Docker Compose · diap. 22", color="#a34228", fontcolor="#a34228"];
-  m13 -> m6 [label="@Configuration y @Bean · diap. 23", color="#a34228", fontcolor="#a34228"];
-  m13 -> m9 [label="RestClient de Spring · diap. 29", color="#a34228", fontcolor="#a34228"];
-  m13 -> m3 [label="Kubernetes · diap. 32", color="#a34228", fontcolor="#a34228"];
-  m13 -> m10 [label="Inyección SQL y consultas paramet… · diap. 33", color="#a34228", fontcolor="#a34228"];
-  m13 -> m8 [label="DTO · diap. 33", color="#a34228", fontcolor="#a34228"];
-  m14 -> m7 [label="REST · diap. 2", color="#0a147f", fontcolor="#0a147f"];
-  m14 -> m15 [label="Canal de mensajes / topic · diap. 3", color="#0a147f", fontcolor="#0a147f"];
-  m14 -> m15 [label="Publicación/Suscripción · diap. 5", color="#0a147f", fontcolor="#0a147f"];
-  m14 -> m15 [label="Publicación/respuestas asíncronas · diap. 5", color="#0a147f", fontcolor="#0a147f"];
-  m14 -> m0 [label="Escalabilidad · diap. 10", color="#0a147f", fontcolor="#0a147f"];
-  m14 -> m21 [label="Latencia · diap. 10", color="#0a147f", fontcolor="#0a147f"];
-  m14 -> m15 [label="Consumidores competidores · diap. 10", color="#0a147f", fontcolor="#0a147f"];
-  m14 -> m3 [label="Idempotencia · diap. 12", color="#0a147f", fontcolor="#0a147f"];
-  m14 -> m15 [label="Productor/consumidor de mensajes · diap. 14", color="#0a147f", fontcolor="#0a147f"];
-  m14 -> m7 [label="JSON, XML y Protocol Buffers · diap. 22", color="#0a147f", fontcolor="#0a147f"];
-  m14 -> m17 [label="Docker · diap. 24", color="#0a147f", fontcolor="#0a147f"];
-  m14 -> m5 [label="Spring Boot · diap. 25", color="#0a147f", fontcolor="#0a147f"];
-  m15 -> m7 [label="REST · diap. 4", color="#428e14", fontcolor="#428e14"];
-  m15 -> m21 [label="Latencia · diap. 5", color="#428e14", fontcolor="#428e14"];
-  m15 -> m14 [label="RabbitMQ / colas de mensajes · diap. 5", color="#428e14", fontcolor="#428e14"];
-  m15 -> m2 [label="Eventos de dominio / DDD · diap. 7", color="#428e14", fontcolor="#428e14"];
-  m15 -> m7 [label="JSON · diap. 8", color="#428e14", fontcolor="#428e14"];
-  m15 -> m11 [label="Transacción, commit y rollback · diap. 12", color="#428e14", fontcolor="#428e14"];
-  m15 -> m5 [label="Spring · diap. 12", color="#428e14", fontcolor="#428e14"];
-  m15 -> m1 [label="Monolito · diap. 12", color="#428e14", fontcolor="#428e14"];
-  m15 -> m2 [label="Bounded context · diap. 12", color="#428e14", fontcolor="#428e14"];
-  m15 -> m5 [label="@Bean y configuración Spring AMQP · diap. 18", color="#428e14", fontcolor="#428e14"];
-  m15 -> m24 [label="Escalado horizontal · diap. 21", color="#428e14", fontcolor="#428e14"];
-  m15 -> m19 [label="Docker Compose · diap. 22", color="#428e14", fontcolor="#428e14"];
-  m15 -> m5 [label="Maven · diap. 22", color="#428e14", fontcolor="#428e14"];
-  m15 -> m11 [label="Transacción ACID · diap. 35", color="#428e14", fontcolor="#428e14"];
-  m15 -> m2 [label="Agregado · diap. 40", color="#428e14", fontcolor="#428e14"];
-  m15 -> m3 [label="Proyecciones CQRS · diap. 40", color="#428e14", fontcolor="#428e14"];
-  m15 -> m7 [label="CRUD · diap. 43", color="#428e14", fontcolor="#428e14"];
-  m15 -> m1 [label="Throughput · diap. 47", color="#428e14", fontcolor="#428e14"];
-  m16 -> m7 [label="API REST · diap. 27", color="#a3287a", fontcolor="#a3287a"];
-  m16 -> m0 [label="Escalabilidad · diap. 28", color="#a3287a", fontcolor="#a3287a"];
-  m16 -> m22 [label="Balanceador de carga · diap. 35", color="#a3287a", fontcolor="#a3287a"];
-  m16 -> m17 [label="Imagen de contenedor / repositori… · diap. 57", color="#a3287a", fontcolor="#a3287a"];
-  m16 -> m17 [label="Imagen de contenedor / repositori… · diap. 57", color="#a3287a", fontcolor="#a3287a"];
-  m16 -> m1 [label="Microservicios · diap. 59", color="#a3287a", fontcolor="#a3287a"];
-  m16 -> m3 [label="Kubernetes · diap. 62", color="#a3287a", fontcolor="#a3287a"];
-  m17 -> m16 [label="Virtualización ligera · diap. 9", color="#0a7a7f", fontcolor="#0a7a7f"];
-  m17 -> m16 [label="Host · diap. 9", color="#0a7a7f", fontcolor="#0a7a7f"];
-  m17 -> m16 [label="Máquina virtual · diap. 16", color="#0a7a7f", fontcolor="#0a7a7f"];
-  m17 -> m16 [label="Sistema operativo huésped · diap. 17", color="#0a7a7f", fontcolor="#0a7a7f"];
-  m17 -> m16 [label="Hipervisor · diap. 18", color="#0a7a7f", fontcolor="#0a7a7f"];
-  m17 -> m7 [label="API REST · diap. 30", color="#0a7a7f", fontcolor="#0a7a7f"];
-  m17 -> m5 [label="Maven · diap. 78", color="#0a7a7f", fontcolor="#0a7a7f"];
-  m17 -> m10 [label="SQL · diap. 79", color="#0a7a7f", fontcolor="#0a7a7f"];
-  m18 -> m17 [label="Imagen Docker · diap. 2", color="#8e6f14", fontcolor="#8e6f14"];
-  m18 -> m3 [label="Contenedor · diap. 2", color="#8e6f14", fontcolor="#8e6f14"];
-  m18 -> m17 [label="Mapeo/binding de puertos al host · diap. 3", color="#8e6f14", fontcolor="#8e6f14"];
-  m18 -> m5 [label="Spring / Spring Boot · diap. 5", color="#8e6f14", fontcolor="#8e6f14"];
-  m18 -> m5 [label="Maven · diap. 8", color="#8e6f14", fontcolor="#8e6f14"];
-  m18 -> m17 [label="Repositorio de imágenes · diap. 13", color="#8e6f14", fontcolor="#8e6f14"];
-  m18 -> m17 [label="Opción -p de docker run · diap. 15", color="#8e6f14", fontcolor="#8e6f14"];
-  m18 -> m5 [label="JAR con capas · diap. 35", color="#8e6f14", fontcolor="#8e6f14"];
-  m19 -> m17 [label="Contenedor / imagen Docker · diap. 5", color="#6028a3", fontcolor="#6028a3"];
-  m19 -> m5 [label="Configuración de Spring por varia… · diap. 23", color="#6028a3", fontcolor="#6028a3"];
-  m19 -> m17 [label="Repositorio · diap. 46", color="#6028a3", fontcolor="#6028a3"];
-  m20 -> m3 [label="Clúster de Kubernetes · diap. 2", color="#0a7f1d", fontcolor="#0a7f1d"];
-  m20 -> m22 [label="Balanceo de carga / balanceador · diap. 4", color="#0a7f1d", fontcolor="#0a7f1d"];
-  m20 -> m3 [label="Operador de Kubernetes · diap. 5", color="#0a7f1d", fontcolor="#0a7f1d"];
-  m20 -> m11 [label="Aplicación sin estado / con estado · diap. 11", color="#0a7f1d", fontcolor="#0a7f1d"];
-  m20 -> m11 [label="JPA · diap. 22", color="#0a7f1d", fontcolor="#0a7f1d"];
-  m20 -> m24 [label="TLS / terminación TLS · diap. 23", color="#0a7f1d", fontcolor="#0a7f1d"];
-  m20 -> m24 [label="TLS / terminación TLS · diap. 23", color="#0a7f1d", fontcolor="#0a7f1d"];
-  m20 -> m0 [label="Elasticidad · diap. 25", color="#0a7f1d", fontcolor="#0a7f1d"];
-  m20 -> m3 [label="Pipeline CI/CD · diap. 31", color="#0a7f1d", fontcolor="#0a7f1d"];
-  m20 -> m22 [label="Afinidad de sesión · diap. 36", color="#0a7f1d", fontcolor="#0a7f1d"];
-  m22 -> m0 [label="Elasticidad / autoescalado · diap. 7", color="#285ca3", fontcolor="#285ca3"];
-  m22 -> m4 [label="Sharding · diap. 11", color="#285ca3", fontcolor="#285ca3"];
-  m22 -> m3 [label="Métricas · diap. 12", color="#285ca3", fontcolor="#285ca3"];
-  m22 -> m21 [label="JMeter · diap. 14", color="#285ca3", fontcolor="#285ca3"];
-  m22 -> m0 [label="Tolerancia a fallos · diap. 16", color="#285ca3", fontcolor="#285ca3"];
-  m22 -> m21 [label="Ley de Little · diap. 20", color="#285ca3", fontcolor="#285ca3"];
-  m22 -> m1 [label="Proxy · diap. 43", color="#285ca3", fontcolor="#285ca3"];
-  m22 -> m1 [label="Disponibilidad · diap. 68", color="#285ca3", fontcolor="#285ca3"];
-  m23 -> m0 [label="Elasticidad · diap. 5", color="#5d7f0a", fontcolor="#5d7f0a"];
-  m23 -> m4 [label="Base de datos replicada / réplica… · diap. 6", color="#5d7f0a", fontcolor="#5d7f0a"];
-  m24 -> m22 [label="HAProxy · diap. 5", color="#8e148e", fontcolor="#8e148e"];
-  m24 -> m3 [label="Service mesh · diap. 7", color="#8e148e", fontcolor="#8e148e"];
-  m24 -> m6 [label="Sesión HTTP · diap. 17", color="#8e148e", fontcolor="#8e148e"];
-  m24 -> m21 [label="Percentil de latencia · diap. 35", color="#8e148e", fontcolor="#8e148e"];
-  m24 -> m3 [label="Kubernetes y HPA · diap. 37", color="#8e148e", fontcolor="#8e148e"];
-  m24 -> m20 [label="Pod · diap. 39", color="#8e148e", fontcolor="#8e148e"];
-  m24 -> m3 [label="Réplicas de lectura · diap. 39", color="#8e148e", fontcolor="#8e148e"];
-  m25 -> m21 [label="Percentiles p95/p99 · diap. 14", color="#28a37f", fontcolor="#28a37f"];
+  m3 -> m9 [label="Esquema de BD, JOIN y tipos de BD · diap. 13", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m10 [label="H2 · diap. 14", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m6 [label="REST · diap. 14", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m4 [label="Spring · diap. 14", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m6 [label="Códigos de estado HTTP · diap. 14", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m10 [label="Anotaciones JPA · diap. 15", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m6 [label="JSON y Jackson · diap. 15", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m13 [label="Saga y compensación · diap. 16", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m21 [label="ACID · diap. 16", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m12 [label="Broker de mensajes · diap. 18", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m24 [label="Autenticación JWT / OAuth2 · diap. 20", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m4 [label="Dependencias Maven / starters de… · diap. 22", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m15 [label="Publicar un puerto · diap. 22", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m20 [label="Balanceador de carga · diap. 23", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m17 [label="Docker Compose · diap. 23", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m15 [label="Imagen · diap. 24", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m18 [label="ConfigMaps y Secrets de Kubernetes · diap. 24", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m20 [label="Caché · diap. 27", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m13 [label="Operación idempotente · diap. 31", color="#8e147f", fontcolor="#8e147f"];
+  m3 -> m18 [label="Rolling update, blue/green, canary · diap. 36", color="#8e147f", fontcolor="#8e147f"];
+  m4 -> m9 [label="Bases de datos relacionales y NoS… · diap. 3", color="#28a38e", fontcolor="#28a38e"];
+  m4 -> m6 [label="Servicios REST · diap. 4", color="#28a38e", fontcolor="#28a38e"];
+  m4 -> m6 [label="XML · diap. 13", color="#28a38e", fontcolor="#28a38e"];
+  m5 -> m6 [label="Protocolo HTTP / petición HTTP · diap. 4", color="#7f490a", fontcolor="#7f490a"];
+  m5 -> m4 [label="Proyecto padre Maven · diap. 11", color="#7f490a", fontcolor="#7f490a"];
+  m5 -> m10 [label="@ControllerAdvice y @ModelAttribu… · diap. 33", color="#7f490a", fontcolor="#7f490a"];
+  m5 -> m4 [label="Java EE · diap. 84", color="#7f490a", fontcolor="#7f490a"];
+  m6 -> m5 [label="HTML · diap. 4", color="#32148e", fontcolor="#32148e"];
+  m6 -> m5 [label="@Autowired · diap. 55", color="#32148e", fontcolor="#32148e"];
+  m7 -> m6 [label="API REST · diap. 2", color="#2ea328", fontcolor="#2ea328"];
+  m7 -> m6 [label="JSON · diap. 2", color="#2ea328", fontcolor="#2ea328"];
+  m7 -> m4 [label="Capas de una aplicación · diap. 3", color="#2ea328", fontcolor="#2ea328"];
+  m7 -> m2 [label="Modelo del dominio / entidad · diap. 4", color="#2ea328", fontcolor="#2ea328"];
+  m7 -> m2 [label="Repositorio · diap. 4", color="#2ea328", fontcolor="#2ea328"];
+  m7 -> m10 [label="Relaciones entre entidades · diap. 5", color="#2ea328", fontcolor="#2ea328"];
+  m7 -> m6 [label="Anotaciones REST de Spring MVC · diap. 8", color="#2ea328", fontcolor="#2ea328"];
+  m7 -> m4 [label="Plugin de Maven · diap. 17", color="#2ea328", fontcolor="#2ea328"];
+  m7 -> m5 [label="@Autowired · diap. 19", color="#2ea328", fontcolor="#2ea328"];
+  m7 -> m10 [label="Anotaciones JPA · diap. 21", color="#2ea328", fontcolor="#2ea328"];
+  m7 -> m10 [label="Relación muchos a muchos · diap. 21", color="#2ea328", fontcolor="#2ea328"];
+  m8 -> m6 [label="API REST / servicio REST · diap. 2", color="#7f0a31", fontcolor="#7f0a31"];
+  m8 -> m6 [label="JSON · diap. 8", color="#7f0a31", fontcolor="#7f0a31"];
+  m9 -> m0 [label="Escalabilidad · diap. 5", color="#14618e", fontcolor="#14618e"];
+  m9 -> m0 [label="Escalabilidad horizontal / cluste… · diap. 19", color="#14618e", fontcolor="#14618e"];
+  m9 -> m12 [label="Colas de mensajes · diap. 22", color="#14618e", fontcolor="#14618e"];
+  m10 -> m4 [label="Maven y pom.xml · diap. 3", color="#99a328", fontcolor="#99a328"];
+  m10 -> m4 [label="Spring Boot · diap. 3", color="#99a328", fontcolor="#99a328"];
+  m10 -> m5 [label="Controlador REST · diap. 3", color="#99a328", fontcolor="#99a328"];
+  m10 -> m6 [label="Cabecera Location / URI del recur… · diap. 3", color="#99a328", fontcolor="#99a328"];
+  m10 -> m9 [label="Base de datos relacional / no rel… · diap. 4", color="#99a328", fontcolor="#99a328"];
+  m10 -> m9 [label="Esquema de la base de datos · diap. 4", color="#99a328", fontcolor="#99a328"];
+  m10 -> m5 [label="Inyección de dependencias / @Auto… · diap. 7", color="#99a328", fontcolor="#99a328"];
+  m10 -> m5 [label="Componente de Spring · diap. 7", color="#99a328", fontcolor="#99a328"];
+  m10 -> m5 [label="Controlador · diap. 8", color="#99a328", fontcolor="#99a328"];
+  m10 -> m6 [label="API REST · diap. 10", color="#99a328", fontcolor="#99a328"];
+  m10 -> m6 [label="Métodos HTTP · diap. 15", color="#99a328", fontcolor="#99a328"];
+  m10 -> m6 [label="Recurso REST · diap. 17", color="#99a328", fontcolor="#99a328"];
+  m10 -> m6 [label="Códigos de estado HTTP · diap. 24", color="#99a328", fontcolor="#99a328"];
+  m10 -> m4 [label="Java EE · diap. 33", color="#99a328", fontcolor="#99a328"];
+  m10 -> m9 [label="SQL DDL · diap. 39", color="#99a328", fontcolor="#99a328"];
+  m10 -> m6 [label="JSON · diap. 39", color="#99a328", fontcolor="#99a328"];
+  m10 -> m6 [label="@JsonIgnore / serialización JSON… · diap. 69", color="#99a328", fontcolor="#99a328"];
+  m10 -> m9 [label="SQL SELECT · diap. 80", color="#99a328", fontcolor="#99a328"];
+  m10 -> m4 [label="Plugin de Maven / procesamiento d… · diap. 80", color="#99a328", fontcolor="#99a328"];
+  m10 -> m5 [label="Parámetros en la URL y @RequestPa… · diap. 88", color="#99a328", fontcolor="#99a328"];
+  m10 -> m9 [label="JOIN · diap. 93", color="#99a328", fontcolor="#99a328"];
+  m10 -> m4 [label="Spring MVC · diap. 110", color="#99a328", fontcolor="#99a328"];
+  m10 -> m6 [label="Serializador JSON personalizado · diap. 115", color="#99a328", fontcolor="#99a328"];
+  m10 -> m15 [label="Docker · diap. 122", color="#99a328", fontcolor="#99a328"];
+  m10 -> m9 [label="Driver de base de datos · diap. 125", color="#99a328", fontcolor="#99a328"];
+  m10 -> m0 [label="Escalabilidad y replicación · diap. 148", color="#99a328", fontcolor="#99a328"];
+  m10 -> m6 [label="Postman · diap. 151", color="#99a328", fontcolor="#99a328"];
+  m11 -> m4 [label="Maven / Gradle · diap. 2", color="#660a7f", fontcolor="#660a7f"];
+  m11 -> m14 [label="Proveedor cloud · diap. 4", color="#660a7f", fontcolor="#660a7f"];
+  m11 -> m4 [label="Plugin de Maven · diap. 6", color="#660a7f", fontcolor="#660a7f"];
+  m11 -> m4 [label="Fases de Maven y carpeta target · diap. 7", color="#660a7f", fontcolor="#660a7f"];
+  m11 -> m6 [label="Endpoint REST de apagado remoto · diap. 8", color="#660a7f", fontcolor="#660a7f"];
+  m11 -> m15 [label="Imagen Docker · diap. 13", color="#660a7f", fontcolor="#660a7f"];
+  m12 -> m6 [label="REST · diap. 2", color="#148e51", fontcolor="#148e51"];
+  m12 -> m13 [label="Canal de mensajes / topic · diap. 3", color="#148e51", fontcolor="#148e51"];
+  m12 -> m13 [label="Publicación/Suscripción · diap. 5", color="#148e51", fontcolor="#148e51"];
+  m12 -> m13 [label="Publicación/respuestas asíncronas · diap. 5", color="#148e51", fontcolor="#148e51"];
+  m12 -> m0 [label="Escalabilidad · diap. 10", color="#148e51", fontcolor="#148e51"];
+  m12 -> m19 [label="Latencia · diap. 10", color="#148e51", fontcolor="#148e51"];
+  m12 -> m13 [label="Consumidores competidores · diap. 10", color="#148e51", fontcolor="#148e51"];
+  m12 -> m3 [label="Idempotencia · diap. 12", color="#148e51", fontcolor="#148e51"];
+  m12 -> m13 [label="Productor/consumidor de mensajes · diap. 14", color="#148e51", fontcolor="#148e51"];
+  m12 -> m6 [label="JSON, XML y Protocol Buffers · diap. 22", color="#148e51", fontcolor="#148e51"];
+  m12 -> m15 [label="Docker · diap. 24", color="#148e51", fontcolor="#148e51"];
+  m12 -> m4 [label="Spring Boot · diap. 25", color="#148e51", fontcolor="#148e51"];
+  m13 -> m6 [label="REST · diap. 4", color="#a34228", fontcolor="#a34228"];
+  m13 -> m19 [label="Latencia · diap. 5", color="#a34228", fontcolor="#a34228"];
+  m13 -> m12 [label="RabbitMQ / colas de mensajes · diap. 5", color="#a34228", fontcolor="#a34228"];
+  m13 -> m2 [label="Eventos de dominio / DDD · diap. 7", color="#a34228", fontcolor="#a34228"];
+  m13 -> m6 [label="JSON · diap. 8", color="#a34228", fontcolor="#a34228"];
+  m13 -> m10 [label="Transacción, commit y rollback · diap. 12", color="#a34228", fontcolor="#a34228"];
+  m13 -> m4 [label="Spring · diap. 12", color="#a34228", fontcolor="#a34228"];
+  m13 -> m1 [label="Monolito · diap. 12", color="#a34228", fontcolor="#a34228"];
+  m13 -> m2 [label="Bounded context · diap. 12", color="#a34228", fontcolor="#a34228"];
+  m13 -> m4 [label="@Bean y configuración Spring AMQP · diap. 18", color="#a34228", fontcolor="#a34228"];
+  m13 -> m22 [label="Escalado horizontal · diap. 21", color="#a34228", fontcolor="#a34228"];
+  m13 -> m17 [label="Docker Compose · diap. 22", color="#a34228", fontcolor="#a34228"];
+  m13 -> m4 [label="Maven · diap. 22", color="#a34228", fontcolor="#a34228"];
+  m13 -> m10 [label="Transacción ACID · diap. 35", color="#a34228", fontcolor="#a34228"];
+  m13 -> m2 [label="Agregado · diap. 40", color="#a34228", fontcolor="#a34228"];
+  m13 -> m3 [label="Proyecciones CQRS · diap. 40", color="#a34228", fontcolor="#a34228"];
+  m13 -> m6 [label="CRUD · diap. 43", color="#a34228", fontcolor="#a34228"];
+  m13 -> m1 [label="Throughput · diap. 47", color="#a34228", fontcolor="#a34228"];
+  m14 -> m6 [label="API REST · diap. 27", color="#0a147f", fontcolor="#0a147f"];
+  m14 -> m0 [label="Escalabilidad · diap. 28", color="#0a147f", fontcolor="#0a147f"];
+  m14 -> m20 [label="Balanceador de carga · diap. 35", color="#0a147f", fontcolor="#0a147f"];
+  m14 -> m15 [label="Imagen de contenedor / repositori… · diap. 57", color="#0a147f", fontcolor="#0a147f"];
+  m14 -> m15 [label="Imagen de contenedor / repositori… · diap. 57", color="#0a147f", fontcolor="#0a147f"];
+  m14 -> m1 [label="Microservicios · diap. 59", color="#0a147f", fontcolor="#0a147f"];
+  m14 -> m3 [label="Kubernetes · diap. 62", color="#0a147f", fontcolor="#0a147f"];
+  m15 -> m14 [label="Virtualización ligera · diap. 9", color="#428e14", fontcolor="#428e14"];
+  m15 -> m14 [label="Host · diap. 9", color="#428e14", fontcolor="#428e14"];
+  m15 -> m14 [label="Máquina virtual · diap. 16", color="#428e14", fontcolor="#428e14"];
+  m15 -> m14 [label="Sistema operativo huésped · diap. 17", color="#428e14", fontcolor="#428e14"];
+  m15 -> m14 [label="Hipervisor · diap. 18", color="#428e14", fontcolor="#428e14"];
+  m15 -> m6 [label="API REST · diap. 30", color="#428e14", fontcolor="#428e14"];
+  m15 -> m4 [label="Maven · diap. 78", color="#428e14", fontcolor="#428e14"];
+  m15 -> m9 [label="SQL · diap. 79", color="#428e14", fontcolor="#428e14"];
+  m16 -> m15 [label="Imagen Docker · diap. 2", color="#a3287a", fontcolor="#a3287a"];
+  m16 -> m3 [label="Contenedor · diap. 2", color="#a3287a", fontcolor="#a3287a"];
+  m16 -> m15 [label="Mapeo/binding de puertos al host · diap. 3", color="#a3287a", fontcolor="#a3287a"];
+  m16 -> m4 [label="Spring / Spring Boot · diap. 5", color="#a3287a", fontcolor="#a3287a"];
+  m16 -> m4 [label="Maven · diap. 8", color="#a3287a", fontcolor="#a3287a"];
+  m16 -> m15 [label="Repositorio de imágenes · diap. 13", color="#a3287a", fontcolor="#a3287a"];
+  m16 -> m15 [label="Opción -p de docker run · diap. 15", color="#a3287a", fontcolor="#a3287a"];
+  m16 -> m4 [label="JAR con capas · diap. 35", color="#a3287a", fontcolor="#a3287a"];
+  m17 -> m15 [label="Contenedor / imagen Docker · diap. 5", color="#0a7a7f", fontcolor="#0a7a7f"];
+  m17 -> m4 [label="Configuración de Spring por varia… · diap. 23", color="#0a7a7f", fontcolor="#0a7a7f"];
+  m17 -> m15 [label="Repositorio · diap. 46", color="#0a7a7f", fontcolor="#0a7a7f"];
+  m18 -> m3 [label="Clúster de Kubernetes · diap. 2", color="#8e6f14", fontcolor="#8e6f14"];
+  m18 -> m20 [label="Balanceo de carga / balanceador · diap. 4", color="#8e6f14", fontcolor="#8e6f14"];
+  m18 -> m3 [label="Operador de Kubernetes · diap. 5", color="#8e6f14", fontcolor="#8e6f14"];
+  m18 -> m10 [label="Aplicación sin estado / con estado · diap. 11", color="#8e6f14", fontcolor="#8e6f14"];
+  m18 -> m10 [label="JPA · diap. 22", color="#8e6f14", fontcolor="#8e6f14"];
+  m18 -> m22 [label="TLS / terminación TLS · diap. 23", color="#8e6f14", fontcolor="#8e6f14"];
+  m18 -> m22 [label="TLS / terminación TLS · diap. 23", color="#8e6f14", fontcolor="#8e6f14"];
+  m18 -> m0 [label="Elasticidad · diap. 25", color="#8e6f14", fontcolor="#8e6f14"];
+  m18 -> m3 [label="Pipeline CI/CD · diap. 31", color="#8e6f14", fontcolor="#8e6f14"];
+  m18 -> m20 [label="Afinidad de sesión · diap. 36", color="#8e6f14", fontcolor="#8e6f14"];
+  m20 -> m0 [label="Elasticidad / autoescalado · diap. 7", color="#0a7f1d", fontcolor="#0a7f1d"];
+  m20 -> m0 [label="Sharding · diap. 11", color="#0a7f1d", fontcolor="#0a7f1d"];
+  m20 -> m3 [label="Métricas · diap. 12", color="#0a7f1d", fontcolor="#0a7f1d"];
+  m20 -> m19 [label="JMeter · diap. 14", color="#0a7f1d", fontcolor="#0a7f1d"];
+  m20 -> m0 [label="Tolerancia a fallos · diap. 16", color="#0a7f1d", fontcolor="#0a7f1d"];
+  m20 -> m19 [label="Ley de Little · diap. 20", color="#0a7f1d", fontcolor="#0a7f1d"];
+  m20 -> m1 [label="Proxy · diap. 43", color="#0a7f1d", fontcolor="#0a7f1d"];
+  m20 -> m1 [label="Disponibilidad · diap. 68", color="#0a7f1d", fontcolor="#0a7f1d"];
+  m21 -> m0 [label="Elasticidad · diap. 5", color="#8e1424", fontcolor="#8e1424"];
+  m21 -> m0 [label="Base de datos replicada / réplica… · diap. 6", color="#8e1424", fontcolor="#8e1424"];
+  m22 -> m20 [label="HAProxy · diap. 5", color="#285ca3", fontcolor="#285ca3"];
+  m22 -> m3 [label="Service mesh · diap. 7", color="#285ca3", fontcolor="#285ca3"];
+  m22 -> m5 [label="Sesión HTTP · diap. 17", color="#285ca3", fontcolor="#285ca3"];
+  m22 -> m19 [label="Percentil de latencia · diap. 35", color="#285ca3", fontcolor="#285ca3"];
+  m22 -> m3 [label="Kubernetes y HPA · diap. 37", color="#285ca3", fontcolor="#285ca3"];
+  m22 -> m18 [label="Pod · diap. 39", color="#285ca3", fontcolor="#285ca3"];
+  m22 -> m3 [label="Réplicas de lectura · diap. 39", color="#285ca3", fontcolor="#285ca3"];
+  m23 -> m19 [label="Percentiles p95/p99 · diap. 14", color="#5d7f0a", fontcolor="#5d7f0a"];
+  m24 -> m1 [label="Monolito · diap. 4", color="#8e148e", fontcolor="#8e148e"];
+  m24 -> m0 [label="Falacias de la computación distri… · diap. 4", color="#8e148e", fontcolor="#8e148e"];
+  m24 -> m3 [label="Gateway · diap. 4", color="#8e148e", fontcolor="#8e148e"];
+  m24 -> m22 [label="TLS / HTTPS · diap. 5", color="#8e148e", fontcolor="#8e148e"];
+  m24 -> m20 [label="Sticky sessions · diap. 10", color="#8e148e", fontcolor="#8e148e"];
+  m24 -> m17 [label="Docker Compose · diap. 22", color="#8e148e", fontcolor="#8e148e"];
+  m24 -> m5 [label="@Configuration y @Bean · diap. 23", color="#8e148e", fontcolor="#8e148e"];
+  m24 -> m8 [label="RestClient de Spring · diap. 29", color="#8e148e", fontcolor="#8e148e"];
+  m24 -> m3 [label="Kubernetes · diap. 32", color="#8e148e", fontcolor="#8e148e"];
+  m24 -> m9 [label="Inyección SQL y consultas paramet… · diap. 33", color="#8e148e", fontcolor="#8e148e"];
+  m24 -> m7 [label="DTO · diap. 33", color="#8e148e", fontcolor="#8e148e"];
 }
 ```
 
@@ -874,241 +875,236 @@ Con tantos enlaces, Mermaid reparte los nodos por un lienzo muy grande, parte la
 
 ```mermaid
 flowchart LR
-    m0["<b>Tema 1.1 · introduccion.qmd</b><br/>salientes: 4 · entrantes: 12"]
-    m1["<b>Tema 1.2 · patrones.qmd</b><br/>salientes: 6 · entrantes: 8"]
+    m0["<b>Tema 1.1 · introduccion.qmd</b><br/>salientes: 7 · entrantes: 14"]
+    m1["<b>Tema 1.2 · patrones.qmd</b><br/>salientes: 6 · entrantes: 7"]
     m2["<b>Tema 1.3 · ddd.qmd</b><br/>salientes: 15 · entrantes: 6"]
     m3["<b>Tema 1.4 · microservicios.qmd</b><br/>salientes: 24 · entrantes: 15"]
-    m4["<b>Tema 1.5 · fundamentos.qmd</b><br/>salientes: 7 · entrantes: 2"]
-    m5["<b>Tema 2.1 · spring.qmd</b><br/>salientes: 3 · entrantes: 27"]
-    m6["<b>Tema 2.2 · web.qmd</b><br/>salientes: 4 · entrantes: 11"]
-    m7["<b>Tema 2.3.1 · rest.qmd</b><br/>salientes: 2 · entrantes: 34"]
-    m8["<b>Tema 2.3.2 · json.qmd</b><br/>salientes: 11 · entrantes: 1"]
-    m9["<b>Tema 2.3.3 · clientes-rest.qmd</b><br/>salientes: 2 · entrantes: 1"]
-    m10["<b>Tema 2.4 · bd.qmd</b><br/>salientes: 3 · entrantes: 10"]
-    m11["<b>Tema 2.5 · bd-spring.qmd</b><br/>salientes: 27 · entrantes: 16"]
-    m12["<b>Tema 2.6 · despliegue.qmd</b><br/>salientes: 6 · entrantes: 0"]
-    m13["<b>Tema 2.7 · seguridad.qmd</b><br/>salientes: 11 · entrantes: 1"]
-    m14["<b>Tema 3.2 · mensajes.qmd</b><br/>salientes: 12 · entrantes: 5"]
-    m15["<b>Tema 3.3 · eventos.qmd</b><br/>salientes: 18 · entrantes: 10"]
-    m16["<b>Tema 4.1 · introduccion.qmd</b><br/>salientes: 7 · entrantes: 7"]
-    m17["<b>Tema 4.2 · docker.qmd</b><br/>salientes: 8 · entrantes: 13"]
-    m18["<b>Tema 4.3 · imagenes-docker.qmd</b><br/>salientes: 8 · entrantes: 0"]
-    m19["<b>Tema 4.4 · compose.qmd</b><br/>salientes: 3 · entrantes: 3"]
-    m20["<b>Tema 4.4 · kubernetes.qmd</b><br/>salientes: 10 · entrantes: 5"]
-    m21["<b>Tema 5.1 · pruebas-carga.qmd</b><br/>salientes: 0 · entrantes: 6"]
-    m22["<b>Tema 5.2 · arquitecturas.qmd</b><br/>salientes: 8 · entrantes: 8"]
-    m23["<b>Tema 5.3 · bd-distribuidas.qmd</b><br/>salientes: 2 · entrantes: 2"]
-    m24["<b>Tema 5.5 · balanceo.qmd</b><br/>salientes: 7 · entrantes: 6"]
-    m25["<b>Tema 5.8 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0"]
-    m0 -->|"Proxy · diap. 31"| m1
-    m0 -->|"Caché · diap. 31"| m22
-    m0 -->|"REST · diap. 34"| m7
-    m0 -->|"JSON · diap. 34"| m7
+    m4["<b>Tema 2.1 · spring.qmd</b><br/>salientes: 3 · entrantes: 27"]
+    m5["<b>Tema 2.2 · web.qmd</b><br/>salientes: 4 · entrantes: 11"]
+    m6["<b>Tema 2.3.1 · rest.qmd</b><br/>salientes: 2 · entrantes: 32"]
+    m7["<b>Tema 2.3.2 · json.qmd</b><br/>salientes: 11 · entrantes: 1"]
+    m8["<b>Tema 2.3.3 · clientes-rest.qmd</b><br/>salientes: 2 · entrantes: 1"]
+    m9["<b>Tema 2.4 · bd.qmd</b><br/>salientes: 3 · entrantes: 10"]
+    m10["<b>Tema 2.5 · bd-spring.qmd</b><br/>salientes: 27 · entrantes: 16"]
+    m11["<b>Tema 2.6 · despliegue.qmd</b><br/>salientes: 6 · entrantes: 0"]
+    m12["<b>Tema 3.2 · mensajes.qmd</b><br/>salientes: 12 · entrantes: 5"]
+    m13["<b>Tema 3.3 · eventos.qmd</b><br/>salientes: 18 · entrantes: 10"]
+    m14["<b>Tema 4.1 · introduccion.qmd</b><br/>salientes: 7 · entrantes: 7"]
+    m15["<b>Tema 4.2 · docker.qmd</b><br/>salientes: 8 · entrantes: 13"]
+    m16["<b>Tema 4.3 · imagenes-docker.qmd</b><br/>salientes: 8 · entrantes: 0"]
+    m17["<b>Tema 4.4 · compose.qmd</b><br/>salientes: 3 · entrantes: 3"]
+    m18["<b>Tema 4.4 · kubernetes.qmd</b><br/>salientes: 10 · entrantes: 5"]
+    m19["<b>Tema 5.1 · pruebas-carga.qmd</b><br/>salientes: 0 · entrantes: 6"]
+    m20["<b>Tema 5.2 · arquitecturas.qmd</b><br/>salientes: 8 · entrantes: 7"]
+    m21["<b>Tema 5.3 · bd-distribuidas.qmd</b><br/>salientes: 2 · entrantes: 2"]
+    m22["<b>Tema 5.5 · balanceo.qmd</b><br/>salientes: 7 · entrantes: 6"]
+    m23["<b>Tema 5.8 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0"]
+    m24["<b>Material complementario · seguridad.qmd</b><br/>salientes: 11 · entrantes: 1"]
+    m0 -->|"ACID · diap. 47"| m21
+    m0 -->|"Transacción · diap. 47"| m10
+    m0 -->|"etcd · diap. 49"| m18
+    m0 -->|"Hash consistente · diap. 57"| m22
+    m0 -->|"Kubernetes · diap. 61"| m3
+    m0 -->|"Control plane de Kubernetes · diap. 66"| m18
+    m0 -->|"Maven · diap. 68"| m4
     m1 -->|"Escalabilidad · diap. 39"| m0
-    m1 -->|"Colas de mensajes · diap. 54"| m14
-    m1 -->|"Publish/subscribe · diap. 54"| m15
+    m1 -->|"Colas de mensajes · diap. 54"| m12
+    m1 -->|"Publish/subscribe · diap. 54"| m13
     m1 -->|"Tolerancia a fallos · diap. 56"| m0
-    m1 -->|"Escalado horizontal · diap. 62"| m24
+    m1 -->|"Escalado horizontal · diap. 62"| m22
     m1 -->|"Entrega y despliegue continuo · diap. 76"| m3
-    m2 -->|"CRUD · diap. 10"| m7
-    m2 -->|"SaaS · diap. 10"| m16
-    m2 -->|"Transacción · diap. 26"| m11
-    m2 -->|"Consistencia eventual · diap. 26"| m15
-    m2 -->|"JPA · diap. 27"| m11
-    m2 -->|"API REST · diap. 27"| m7
-    m2 -->|"Spring / Spring Data · diap. 31"| m5
-    m2 -->|"Anotaciones JPA y mapping objeto-… · diap. 32"| m11
-    m2 -->|"@Service y @Transactional · diap. 33"| m5
-    m2 -->|"H2 · diap. 38"| m11
-    m2 -->|"HTTP y curl · diap. 38"| m7
+    m2 -->|"CRUD · diap. 10"| m6
+    m2 -->|"SaaS · diap. 10"| m14
+    m2 -->|"Transacción · diap. 26"| m10
+    m2 -->|"Consistencia eventual · diap. 26"| m13
+    m2 -->|"JPA · diap. 27"| m10
+    m2 -->|"API REST · diap. 27"| m6
+    m2 -->|"Spring / Spring Data · diap. 31"| m4
+    m2 -->|"Anotaciones JPA y mapping objeto-… · diap. 32"| m10
+    m2 -->|"@Service y @Transactional · diap. 33"| m4
+    m2 -->|"H2 · diap. 38"| m10
+    m2 -->|"HTTP y curl · diap. 38"| m6
     m2 -->|"Microservicios · diap. 44"| m1
-    m2 -->|"Broker de mensajes · diap. 45"| m14
-    m2 -->|"Maven y Spring Boot · diap. 48"| m5
-    m2 -->|"Inyección de dependencias · diap. 51"| m6
-    m3 -->|"HTTP · diap. 5"| m7
-    m3 -->|"Transacción · diap. 7"| m11
-    m3 -->|"Consistencia eventual · diap. 7"| m15
+    m2 -->|"Broker de mensajes · diap. 45"| m12
+    m2 -->|"Maven y Spring Boot · diap. 48"| m4
+    m2 -->|"Inyección de dependencias · diap. 51"| m5
+    m3 -->|"HTTP · diap. 5"| m6
+    m3 -->|"Transacción · diap. 7"| m10
+    m3 -->|"Consistencia eventual · diap. 7"| m13
     m3 -->|"Bounded context · diap. 8"| m2
-    m3 -->|"Esquema de BD, JOIN y tipos de BD · diap. 13"| m10
-    m3 -->|"H2 · diap. 14"| m11
-    m3 -->|"REST · diap. 14"| m7
-    m3 -->|"Spring · diap. 14"| m5
-    m3 -->|"Códigos de estado HTTP · diap. 14"| m7
-    m3 -->|"Anotaciones JPA · diap. 15"| m11
-    m3 -->|"JSON y Jackson · diap. 15"| m7
-    m3 -->|"Saga y compensación · diap. 16"| m15
-    m3 -->|"ACID · diap. 16"| m23
-    m3 -->|"Broker de mensajes · diap. 18"| m14
-    m3 -->|"Autenticación JWT / OAuth2 · diap. 20"| m13
-    m3 -->|"Dependencias Maven / starters de… · diap. 22"| m5
-    m3 -->|"Publicar un puerto · diap. 22"| m17
-    m3 -->|"Balanceador de carga · diap. 23"| m22
-    m3 -->|"Docker Compose · diap. 23"| m19
-    m3 -->|"Imagen · diap. 24"| m17
-    m3 -->|"ConfigMaps y Secrets de Kubernetes · diap. 24"| m20
-    m3 -->|"Caché · diap. 27"| m22
-    m3 -->|"Operación idempotente · diap. 31"| m15
-    m3 -->|"Rolling update, blue/green, canary · diap. 36"| m20
-    m4 -->|"ACID · diap. 16"| m23
-    m4 -->|"Transacción · diap. 16"| m11
-    m4 -->|"etcd · diap. 18"| m20
-    m4 -->|"Hash consistente · diap. 24"| m24
-    m4 -->|"Kubernetes · diap. 26"| m3
-    m4 -->|"Control plane de Kubernetes · diap. 31"| m20
-    m4 -->|"Maven · diap. 33"| m5
-    m5 -->|"Bases de datos relacionales y NoS… · diap. 3"| m10
-    m5 -->|"Servicios REST · diap. 4"| m7
-    m5 -->|"XML · diap. 13"| m7
-    m6 -->|"Protocolo HTTP / petición HTTP · diap. 4"| m7
-    m6 -->|"Proyecto padre Maven · diap. 11"| m5
-    m6 -->|"@ControllerAdvice y @ModelAttribu… · diap. 33"| m11
-    m6 -->|"Java EE · diap. 84"| m5
-    m7 -->|"HTML · diap. 4"| m6
-    m7 -->|"@Autowired · diap. 55"| m6
-    m8 -->|"API REST · diap. 2"| m7
-    m8 -->|"JSON · diap. 2"| m7
-    m8 -->|"Capas de una aplicación · diap. 3"| m5
-    m8 -->|"Modelo del dominio / entidad · diap. 4"| m2
-    m8 -->|"Repositorio · diap. 4"| m2
-    m8 -->|"Relaciones entre entidades · diap. 5"| m11
-    m8 -->|"Anotaciones REST de Spring MVC · diap. 8"| m7
-    m8 -->|"Plugin de Maven · diap. 17"| m5
-    m8 -->|"@Autowired · diap. 19"| m6
-    m8 -->|"Anotaciones JPA · diap. 21"| m11
-    m8 -->|"Relación muchos a muchos · diap. 21"| m11
-    m9 -->|"API REST / servicio REST · diap. 2"| m7
-    m9 -->|"JSON · diap. 8"| m7
-    m10 -->|"Escalabilidad · diap. 5"| m0
-    m10 -->|"Escalabilidad horizontal / cluste… · diap. 19"| m0
-    m10 -->|"Colas de mensajes · diap. 22"| m14
-    m11 -->|"Maven y pom.xml · diap. 3"| m5
-    m11 -->|"Spring Boot · diap. 3"| m5
-    m11 -->|"Controlador REST · diap. 3"| m6
-    m11 -->|"Cabecera Location / URI del recur… · diap. 3"| m7
-    m11 -->|"Base de datos relacional / no rel… · diap. 4"| m10
-    m11 -->|"Esquema de la base de datos · diap. 4"| m10
-    m11 -->|"Inyección de dependencias / @Auto… · diap. 7"| m6
-    m11 -->|"Componente de Spring · diap. 7"| m6
-    m11 -->|"Controlador · diap. 8"| m6
-    m11 -->|"API REST · diap. 10"| m7
-    m11 -->|"Métodos HTTP · diap. 15"| m7
-    m11 -->|"Recurso REST · diap. 17"| m7
-    m11 -->|"Códigos de estado HTTP · diap. 24"| m7
-    m11 -->|"Java EE · diap. 33"| m5
-    m11 -->|"SQL DDL · diap. 39"| m10
-    m11 -->|"JSON · diap. 39"| m7
-    m11 -->|"@JsonIgnore / serialización JSON… · diap. 69"| m7
-    m11 -->|"SQL SELECT · diap. 80"| m10
-    m11 -->|"Plugin de Maven / procesamiento d… · diap. 80"| m5
-    m11 -->|"Parámetros en la URL y @RequestPa… · diap. 88"| m6
-    m11 -->|"JOIN · diap. 93"| m10
-    m11 -->|"Spring MVC · diap. 110"| m5
-    m11 -->|"Serializador JSON personalizado · diap. 115"| m7
-    m11 -->|"Docker · diap. 122"| m17
-    m11 -->|"Driver de base de datos · diap. 125"| m10
-    m11 -->|"Escalabilidad y replicación · diap. 148"| m0
-    m11 -->|"Postman · diap. 151"| m7
-    m12 -->|"Maven / Gradle · diap. 2"| m5
-    m12 -->|"Proveedor cloud · diap. 4"| m16
-    m12 -->|"Plugin de Maven · diap. 6"| m5
-    m12 -->|"Fases de Maven y carpeta target · diap. 7"| m5
-    m12 -->|"Endpoint REST de apagado remoto · diap. 8"| m7
-    m12 -->|"Imagen Docker · diap. 13"| m17
-    m13 -->|"Monolito · diap. 4"| m1
-    m13 -->|"Falacias de la computación distri… · diap. 4"| m0
-    m13 -->|"Gateway · diap. 4"| m3
-    m13 -->|"TLS / HTTPS · diap. 5"| m24
-    m13 -->|"Sticky sessions · diap. 10"| m22
-    m13 -->|"Docker Compose · diap. 22"| m19
-    m13 -->|"@Configuration y @Bean · diap. 23"| m6
-    m13 -->|"RestClient de Spring · diap. 29"| m9
-    m13 -->|"Kubernetes · diap. 32"| m3
-    m13 -->|"Inyección SQL y consultas paramet… · diap. 33"| m10
-    m13 -->|"DTO · diap. 33"| m8
-    m14 -->|"REST · diap. 2"| m7
-    m14 -->|"Canal de mensajes / topic · diap. 3"| m15
-    m14 -->|"Publicación/Suscripción · diap. 5"| m15
-    m14 -->|"Publicación/respuestas asíncronas · diap. 5"| m15
-    m14 -->|"Escalabilidad · diap. 10"| m0
-    m14 -->|"Latencia · diap. 10"| m21
-    m14 -->|"Consumidores competidores · diap. 10"| m15
-    m14 -->|"Idempotencia · diap. 12"| m3
-    m14 -->|"Productor/consumidor de mensajes · diap. 14"| m15
-    m14 -->|"JSON, XML y Protocol Buffers · diap. 22"| m7
-    m14 -->|"Docker · diap. 24"| m17
-    m14 -->|"Spring Boot · diap. 25"| m5
-    m15 -->|"REST · diap. 4"| m7
-    m15 -->|"Latencia · diap. 5"| m21
-    m15 -->|"RabbitMQ / colas de mensajes · diap. 5"| m14
-    m15 -->|"Eventos de dominio / DDD · diap. 7"| m2
-    m15 -->|"JSON · diap. 8"| m7
-    m15 -->|"Transacción, commit y rollback · diap. 12"| m11
-    m15 -->|"Spring · diap. 12"| m5
-    m15 -->|"Monolito · diap. 12"| m1
-    m15 -->|"Bounded context · diap. 12"| m2
-    m15 -->|"@Bean y configuración Spring AMQP · diap. 18"| m5
-    m15 -->|"Escalado horizontal · diap. 21"| m24
-    m15 -->|"Docker Compose · diap. 22"| m19
-    m15 -->|"Maven · diap. 22"| m5
-    m15 -->|"Transacción ACID · diap. 35"| m11
-    m15 -->|"Agregado · diap. 40"| m2
-    m15 -->|"Proyecciones CQRS · diap. 40"| m3
-    m15 -->|"CRUD · diap. 43"| m7
-    m15 -->|"Throughput · diap. 47"| m1
-    m16 -->|"API REST · diap. 27"| m7
-    m16 -->|"Escalabilidad · diap. 28"| m0
-    m16 -->|"Balanceador de carga · diap. 35"| m22
-    m16 -->|"Imagen de contenedor / repositori… · diap. 57"| m17
-    m16 -->|"Imagen de contenedor / repositori… · diap. 57"| m17
-    m16 -->|"Microservicios · diap. 59"| m1
-    m16 -->|"Kubernetes · diap. 62"| m3
-    m17 -->|"Virtualización ligera · diap. 9"| m16
-    m17 -->|"Host · diap. 9"| m16
-    m17 -->|"Máquina virtual · diap. 16"| m16
-    m17 -->|"Sistema operativo huésped · diap. 17"| m16
-    m17 -->|"Hipervisor · diap. 18"| m16
-    m17 -->|"API REST · diap. 30"| m7
-    m17 -->|"Maven · diap. 78"| m5
-    m17 -->|"SQL · diap. 79"| m10
-    m18 -->|"Imagen Docker · diap. 2"| m17
-    m18 -->|"Contenedor · diap. 2"| m3
-    m18 -->|"Mapeo/binding de puertos al host · diap. 3"| m17
-    m18 -->|"Spring / Spring Boot · diap. 5"| m5
-    m18 -->|"Maven · diap. 8"| m5
-    m18 -->|"Repositorio de imágenes · diap. 13"| m17
-    m18 -->|"Opción -p de docker run · diap. 15"| m17
-    m18 -->|"JAR con capas · diap. 35"| m5
-    m19 -->|"Contenedor / imagen Docker · diap. 5"| m17
-    m19 -->|"Configuración de Spring por varia… · diap. 23"| m5
-    m19 -->|"Repositorio · diap. 46"| m17
-    m20 -->|"Clúster de Kubernetes · diap. 2"| m3
-    m20 -->|"Balanceo de carga / balanceador · diap. 4"| m22
-    m20 -->|"Operador de Kubernetes · diap. 5"| m3
-    m20 -->|"Aplicación sin estado / con estado · diap. 11"| m11
-    m20 -->|"JPA · diap. 22"| m11
-    m20 -->|"TLS / terminación TLS · diap. 23"| m24
-    m20 -->|"TLS / terminación TLS · diap. 23"| m24
-    m20 -->|"Elasticidad · diap. 25"| m0
-    m20 -->|"Pipeline CI/CD · diap. 31"| m3
-    m20 -->|"Afinidad de sesión · diap. 36"| m22
-    m22 -->|"Elasticidad / autoescalado · diap. 7"| m0
-    m22 -->|"Sharding · diap. 11"| m4
-    m22 -->|"Métricas · diap. 12"| m3
-    m22 -->|"JMeter · diap. 14"| m21
-    m22 -->|"Tolerancia a fallos · diap. 16"| m0
-    m22 -->|"Ley de Little · diap. 20"| m21
-    m22 -->|"Proxy · diap. 43"| m1
-    m22 -->|"Disponibilidad · diap. 68"| m1
-    m23 -->|"Elasticidad · diap. 5"| m0
-    m23 -->|"Base de datos replicada / réplica… · diap. 6"| m4
-    m24 -->|"HAProxy · diap. 5"| m22
-    m24 -->|"Service mesh · diap. 7"| m3
-    m24 -->|"Sesión HTTP · diap. 17"| m6
-    m24 -->|"Percentil de latencia · diap. 35"| m21
-    m24 -->|"Kubernetes y HPA · diap. 37"| m3
-    m24 -->|"Pod · diap. 39"| m20
-    m24 -->|"Réplicas de lectura · diap. 39"| m3
-    m25 -->|"Percentiles p95/p99 · diap. 14"| m21
+    m3 -->|"Esquema de BD, JOIN y tipos de BD · diap. 13"| m9
+    m3 -->|"H2 · diap. 14"| m10
+    m3 -->|"REST · diap. 14"| m6
+    m3 -->|"Spring · diap. 14"| m4
+    m3 -->|"Códigos de estado HTTP · diap. 14"| m6
+    m3 -->|"Anotaciones JPA · diap. 15"| m10
+    m3 -->|"JSON y Jackson · diap. 15"| m6
+    m3 -->|"Saga y compensación · diap. 16"| m13
+    m3 -->|"ACID · diap. 16"| m21
+    m3 -->|"Broker de mensajes · diap. 18"| m12
+    m3 -->|"Autenticación JWT / OAuth2 · diap. 20"| m24
+    m3 -->|"Dependencias Maven / starters de… · diap. 22"| m4
+    m3 -->|"Publicar un puerto · diap. 22"| m15
+    m3 -->|"Balanceador de carga · diap. 23"| m20
+    m3 -->|"Docker Compose · diap. 23"| m17
+    m3 -->|"Imagen · diap. 24"| m15
+    m3 -->|"ConfigMaps y Secrets de Kubernetes · diap. 24"| m18
+    m3 -->|"Caché · diap. 27"| m20
+    m3 -->|"Operación idempotente · diap. 31"| m13
+    m3 -->|"Rolling update, blue/green, canary · diap. 36"| m18
+    m4 -->|"Bases de datos relacionales y NoS… · diap. 3"| m9
+    m4 -->|"Servicios REST · diap. 4"| m6
+    m4 -->|"XML · diap. 13"| m6
+    m5 -->|"Protocolo HTTP / petición HTTP · diap. 4"| m6
+    m5 -->|"Proyecto padre Maven · diap. 11"| m4
+    m5 -->|"@ControllerAdvice y @ModelAttribu… · diap. 33"| m10
+    m5 -->|"Java EE · diap. 84"| m4
+    m6 -->|"HTML · diap. 4"| m5
+    m6 -->|"@Autowired · diap. 55"| m5
+    m7 -->|"API REST · diap. 2"| m6
+    m7 -->|"JSON · diap. 2"| m6
+    m7 -->|"Capas de una aplicación · diap. 3"| m4
+    m7 -->|"Modelo del dominio / entidad · diap. 4"| m2
+    m7 -->|"Repositorio · diap. 4"| m2
+    m7 -->|"Relaciones entre entidades · diap. 5"| m10
+    m7 -->|"Anotaciones REST de Spring MVC · diap. 8"| m6
+    m7 -->|"Plugin de Maven · diap. 17"| m4
+    m7 -->|"@Autowired · diap. 19"| m5
+    m7 -->|"Anotaciones JPA · diap. 21"| m10
+    m7 -->|"Relación muchos a muchos · diap. 21"| m10
+    m8 -->|"API REST / servicio REST · diap. 2"| m6
+    m8 -->|"JSON · diap. 8"| m6
+    m9 -->|"Escalabilidad · diap. 5"| m0
+    m9 -->|"Escalabilidad horizontal / cluste… · diap. 19"| m0
+    m9 -->|"Colas de mensajes · diap. 22"| m12
+    m10 -->|"Maven y pom.xml · diap. 3"| m4
+    m10 -->|"Spring Boot · diap. 3"| m4
+    m10 -->|"Controlador REST · diap. 3"| m5
+    m10 -->|"Cabecera Location / URI del recur… · diap. 3"| m6
+    m10 -->|"Base de datos relacional / no rel… · diap. 4"| m9
+    m10 -->|"Esquema de la base de datos · diap. 4"| m9
+    m10 -->|"Inyección de dependencias / @Auto… · diap. 7"| m5
+    m10 -->|"Componente de Spring · diap. 7"| m5
+    m10 -->|"Controlador · diap. 8"| m5
+    m10 -->|"API REST · diap. 10"| m6
+    m10 -->|"Métodos HTTP · diap. 15"| m6
+    m10 -->|"Recurso REST · diap. 17"| m6
+    m10 -->|"Códigos de estado HTTP · diap. 24"| m6
+    m10 -->|"Java EE · diap. 33"| m4
+    m10 -->|"SQL DDL · diap. 39"| m9
+    m10 -->|"JSON · diap. 39"| m6
+    m10 -->|"@JsonIgnore / serialización JSON… · diap. 69"| m6
+    m10 -->|"SQL SELECT · diap. 80"| m9
+    m10 -->|"Plugin de Maven / procesamiento d… · diap. 80"| m4
+    m10 -->|"Parámetros en la URL y @RequestPa… · diap. 88"| m5
+    m10 -->|"JOIN · diap. 93"| m9
+    m10 -->|"Spring MVC · diap. 110"| m4
+    m10 -->|"Serializador JSON personalizado · diap. 115"| m6
+    m10 -->|"Docker · diap. 122"| m15
+    m10 -->|"Driver de base de datos · diap. 125"| m9
+    m10 -->|"Escalabilidad y replicación · diap. 148"| m0
+    m10 -->|"Postman · diap. 151"| m6
+    m11 -->|"Maven / Gradle · diap. 2"| m4
+    m11 -->|"Proveedor cloud · diap. 4"| m14
+    m11 -->|"Plugin de Maven · diap. 6"| m4
+    m11 -->|"Fases de Maven y carpeta target · diap. 7"| m4
+    m11 -->|"Endpoint REST de apagado remoto · diap. 8"| m6
+    m11 -->|"Imagen Docker · diap. 13"| m15
+    m12 -->|"REST · diap. 2"| m6
+    m12 -->|"Canal de mensajes / topic · diap. 3"| m13
+    m12 -->|"Publicación/Suscripción · diap. 5"| m13
+    m12 -->|"Publicación/respuestas asíncronas · diap. 5"| m13
+    m12 -->|"Escalabilidad · diap. 10"| m0
+    m12 -->|"Latencia · diap. 10"| m19
+    m12 -->|"Consumidores competidores · diap. 10"| m13
+    m12 -->|"Idempotencia · diap. 12"| m3
+    m12 -->|"Productor/consumidor de mensajes · diap. 14"| m13
+    m12 -->|"JSON, XML y Protocol Buffers · diap. 22"| m6
+    m12 -->|"Docker · diap. 24"| m15
+    m12 -->|"Spring Boot · diap. 25"| m4
+    m13 -->|"REST · diap. 4"| m6
+    m13 -->|"Latencia · diap. 5"| m19
+    m13 -->|"RabbitMQ / colas de mensajes · diap. 5"| m12
+    m13 -->|"Eventos de dominio / DDD · diap. 7"| m2
+    m13 -->|"JSON · diap. 8"| m6
+    m13 -->|"Transacción, commit y rollback · diap. 12"| m10
+    m13 -->|"Spring · diap. 12"| m4
+    m13 -->|"Monolito · diap. 12"| m1
+    m13 -->|"Bounded context · diap. 12"| m2
+    m13 -->|"@Bean y configuración Spring AMQP · diap. 18"| m4
+    m13 -->|"Escalado horizontal · diap. 21"| m22
+    m13 -->|"Docker Compose · diap. 22"| m17
+    m13 -->|"Maven · diap. 22"| m4
+    m13 -->|"Transacción ACID · diap. 35"| m10
+    m13 -->|"Agregado · diap. 40"| m2
+    m13 -->|"Proyecciones CQRS · diap. 40"| m3
+    m13 -->|"CRUD · diap. 43"| m6
+    m13 -->|"Throughput · diap. 47"| m1
+    m14 -->|"API REST · diap. 27"| m6
+    m14 -->|"Escalabilidad · diap. 28"| m0
+    m14 -->|"Balanceador de carga · diap. 35"| m20
+    m14 -->|"Imagen de contenedor / repositori… · diap. 57"| m15
+    m14 -->|"Imagen de contenedor / repositori… · diap. 57"| m15
+    m14 -->|"Microservicios · diap. 59"| m1
+    m14 -->|"Kubernetes · diap. 62"| m3
+    m15 -->|"Virtualización ligera · diap. 9"| m14
+    m15 -->|"Host · diap. 9"| m14
+    m15 -->|"Máquina virtual · diap. 16"| m14
+    m15 -->|"Sistema operativo huésped · diap. 17"| m14
+    m15 -->|"Hipervisor · diap. 18"| m14
+    m15 -->|"API REST · diap. 30"| m6
+    m15 -->|"Maven · diap. 78"| m4
+    m15 -->|"SQL · diap. 79"| m9
+    m16 -->|"Imagen Docker · diap. 2"| m15
+    m16 -->|"Contenedor · diap. 2"| m3
+    m16 -->|"Mapeo/binding de puertos al host · diap. 3"| m15
+    m16 -->|"Spring / Spring Boot · diap. 5"| m4
+    m16 -->|"Maven · diap. 8"| m4
+    m16 -->|"Repositorio de imágenes · diap. 13"| m15
+    m16 -->|"Opción -p de docker run · diap. 15"| m15
+    m16 -->|"JAR con capas · diap. 35"| m4
+    m17 -->|"Contenedor / imagen Docker · diap. 5"| m15
+    m17 -->|"Configuración de Spring por varia… · diap. 23"| m4
+    m17 -->|"Repositorio · diap. 46"| m15
+    m18 -->|"Clúster de Kubernetes · diap. 2"| m3
+    m18 -->|"Balanceo de carga / balanceador · diap. 4"| m20
+    m18 -->|"Operador de Kubernetes · diap. 5"| m3
+    m18 -->|"Aplicación sin estado / con estado · diap. 11"| m10
+    m18 -->|"JPA · diap. 22"| m10
+    m18 -->|"TLS / terminación TLS · diap. 23"| m22
+    m18 -->|"TLS / terminación TLS · diap. 23"| m22
+    m18 -->|"Elasticidad · diap. 25"| m0
+    m18 -->|"Pipeline CI/CD · diap. 31"| m3
+    m18 -->|"Afinidad de sesión · diap. 36"| m20
+    m20 -->|"Elasticidad / autoescalado · diap. 7"| m0
+    m20 -->|"Sharding · diap. 11"| m0
+    m20 -->|"Métricas · diap. 12"| m3
+    m20 -->|"JMeter · diap. 14"| m19
+    m20 -->|"Tolerancia a fallos · diap. 16"| m0
+    m20 -->|"Ley de Little · diap. 20"| m19
+    m20 -->|"Proxy · diap. 43"| m1
+    m20 -->|"Disponibilidad · diap. 68"| m1
+    m21 -->|"Elasticidad · diap. 5"| m0
+    m21 -->|"Base de datos replicada / réplica… · diap. 6"| m0
+    m22 -->|"HAProxy · diap. 5"| m20
+    m22 -->|"Service mesh · diap. 7"| m3
+    m22 -->|"Sesión HTTP · diap. 17"| m5
+    m22 -->|"Percentil de latencia · diap. 35"| m19
+    m22 -->|"Kubernetes y HPA · diap. 37"| m3
+    m22 -->|"Pod · diap. 39"| m18
+    m22 -->|"Réplicas de lectura · diap. 39"| m3
+    m23 -->|"Percentiles p95/p99 · diap. 14"| m19
+    m24 -->|"Monolito · diap. 4"| m1
+    m24 -->|"Falacias de la computación distri… · diap. 4"| m0
+    m24 -->|"Gateway · diap. 4"| m3
+    m24 -->|"TLS / HTTPS · diap. 5"| m22
+    m24 -->|"Sticky sessions · diap. 10"| m20
+    m24 -->|"Docker Compose · diap. 22"| m17
+    m24 -->|"@Configuration y @Bean · diap. 23"| m5
+    m24 -->|"RestClient de Spring · diap. 29"| m8
+    m24 -->|"Kubernetes · diap. 32"| m3
+    m24 -->|"Inyección SQL y consultas paramet… · diap. 33"| m9
+    m24 -->|"DTO · diap. 33"| m7
     style m0 fill:#8e1414,stroke:#8e1414,color:#ffffff
     style m1 fill:#284ca3,stroke:#284ca3,color:#ffffff
     style m2 fill:#4e7f0a,stroke:#4e7f0a,color:#ffffff
@@ -1134,20 +1130,19 @@ flowchart LR
     style m22 fill:#285ca3,stroke:#285ca3,color:#ffffff
     style m23 fill:#5d7f0a,stroke:#5d7f0a,color:#ffffff
     style m24 fill:#8e148e,stroke:#8e148e,color:#ffffff
-    style m25 fill:#28a37f,stroke:#28a37f,color:#ffffff
     linkStyle 0 stroke:#8e1414,color:#8e1414
     linkStyle 1 stroke:#8e1414,color:#8e1414
     linkStyle 2 stroke:#8e1414,color:#8e1414
     linkStyle 3 stroke:#8e1414,color:#8e1414
-    linkStyle 4 stroke:#284ca3,color:#284ca3
-    linkStyle 5 stroke:#284ca3,color:#284ca3
-    linkStyle 6 stroke:#284ca3,color:#284ca3
+    linkStyle 4 stroke:#8e1414,color:#8e1414
+    linkStyle 5 stroke:#8e1414,color:#8e1414
+    linkStyle 6 stroke:#8e1414,color:#8e1414
     linkStyle 7 stroke:#284ca3,color:#284ca3
     linkStyle 8 stroke:#284ca3,color:#284ca3
     linkStyle 9 stroke:#284ca3,color:#284ca3
-    linkStyle 10 stroke:#4e7f0a,color:#4e7f0a
-    linkStyle 11 stroke:#4e7f0a,color:#4e7f0a
-    linkStyle 12 stroke:#4e7f0a,color:#4e7f0a
+    linkStyle 10 stroke:#284ca3,color:#284ca3
+    linkStyle 11 stroke:#284ca3,color:#284ca3
+    linkStyle 12 stroke:#284ca3,color:#284ca3
     linkStyle 13 stroke:#4e7f0a,color:#4e7f0a
     linkStyle 14 stroke:#4e7f0a,color:#4e7f0a
     linkStyle 15 stroke:#4e7f0a,color:#4e7f0a
@@ -1160,9 +1155,9 @@ flowchart LR
     linkStyle 22 stroke:#4e7f0a,color:#4e7f0a
     linkStyle 23 stroke:#4e7f0a,color:#4e7f0a
     linkStyle 24 stroke:#4e7f0a,color:#4e7f0a
-    linkStyle 25 stroke:#8e147f,color:#8e147f
-    linkStyle 26 stroke:#8e147f,color:#8e147f
-    linkStyle 27 stroke:#8e147f,color:#8e147f
+    linkStyle 25 stroke:#4e7f0a,color:#4e7f0a
+    linkStyle 26 stroke:#4e7f0a,color:#4e7f0a
+    linkStyle 27 stroke:#4e7f0a,color:#4e7f0a
     linkStyle 28 stroke:#8e147f,color:#8e147f
     linkStyle 29 stroke:#8e147f,color:#8e147f
     linkStyle 30 stroke:#8e147f,color:#8e147f
@@ -1184,104 +1179,104 @@ flowchart LR
     linkStyle 46 stroke:#8e147f,color:#8e147f
     linkStyle 47 stroke:#8e147f,color:#8e147f
     linkStyle 48 stroke:#8e147f,color:#8e147f
-    linkStyle 49 stroke:#28a38e,color:#28a38e
-    linkStyle 50 stroke:#28a38e,color:#28a38e
-    linkStyle 51 stroke:#28a38e,color:#28a38e
+    linkStyle 49 stroke:#8e147f,color:#8e147f
+    linkStyle 50 stroke:#8e147f,color:#8e147f
+    linkStyle 51 stroke:#8e147f,color:#8e147f
     linkStyle 52 stroke:#28a38e,color:#28a38e
     linkStyle 53 stroke:#28a38e,color:#28a38e
     linkStyle 54 stroke:#28a38e,color:#28a38e
-    linkStyle 55 stroke:#28a38e,color:#28a38e
+    linkStyle 55 stroke:#7f490a,color:#7f490a
     linkStyle 56 stroke:#7f490a,color:#7f490a
     linkStyle 57 stroke:#7f490a,color:#7f490a
     linkStyle 58 stroke:#7f490a,color:#7f490a
     linkStyle 59 stroke:#32148e,color:#32148e
     linkStyle 60 stroke:#32148e,color:#32148e
-    linkStyle 61 stroke:#32148e,color:#32148e
-    linkStyle 62 stroke:#32148e,color:#32148e
+    linkStyle 61 stroke:#2ea328,color:#2ea328
+    linkStyle 62 stroke:#2ea328,color:#2ea328
     linkStyle 63 stroke:#2ea328,color:#2ea328
     linkStyle 64 stroke:#2ea328,color:#2ea328
-    linkStyle 65 stroke:#7f0a31,color:#7f0a31
-    linkStyle 66 stroke:#7f0a31,color:#7f0a31
-    linkStyle 67 stroke:#7f0a31,color:#7f0a31
-    linkStyle 68 stroke:#7f0a31,color:#7f0a31
-    linkStyle 69 stroke:#7f0a31,color:#7f0a31
-    linkStyle 70 stroke:#7f0a31,color:#7f0a31
-    linkStyle 71 stroke:#7f0a31,color:#7f0a31
+    linkStyle 65 stroke:#2ea328,color:#2ea328
+    linkStyle 66 stroke:#2ea328,color:#2ea328
+    linkStyle 67 stroke:#2ea328,color:#2ea328
+    linkStyle 68 stroke:#2ea328,color:#2ea328
+    linkStyle 69 stroke:#2ea328,color:#2ea328
+    linkStyle 70 stroke:#2ea328,color:#2ea328
+    linkStyle 71 stroke:#2ea328,color:#2ea328
     linkStyle 72 stroke:#7f0a31,color:#7f0a31
     linkStyle 73 stroke:#7f0a31,color:#7f0a31
-    linkStyle 74 stroke:#7f0a31,color:#7f0a31
-    linkStyle 75 stroke:#7f0a31,color:#7f0a31
+    linkStyle 74 stroke:#14618e,color:#14618e
+    linkStyle 75 stroke:#14618e,color:#14618e
     linkStyle 76 stroke:#14618e,color:#14618e
-    linkStyle 77 stroke:#14618e,color:#14618e
+    linkStyle 77 stroke:#99a328,color:#99a328
     linkStyle 78 stroke:#99a328,color:#99a328
     linkStyle 79 stroke:#99a328,color:#99a328
     linkStyle 80 stroke:#99a328,color:#99a328
-    linkStyle 81 stroke:#660a7f,color:#660a7f
-    linkStyle 82 stroke:#660a7f,color:#660a7f
-    linkStyle 83 stroke:#660a7f,color:#660a7f
-    linkStyle 84 stroke:#660a7f,color:#660a7f
-    linkStyle 85 stroke:#660a7f,color:#660a7f
-    linkStyle 86 stroke:#660a7f,color:#660a7f
-    linkStyle 87 stroke:#660a7f,color:#660a7f
-    linkStyle 88 stroke:#660a7f,color:#660a7f
-    linkStyle 89 stroke:#660a7f,color:#660a7f
-    linkStyle 90 stroke:#660a7f,color:#660a7f
-    linkStyle 91 stroke:#660a7f,color:#660a7f
-    linkStyle 92 stroke:#660a7f,color:#660a7f
-    linkStyle 93 stroke:#660a7f,color:#660a7f
-    linkStyle 94 stroke:#660a7f,color:#660a7f
-    linkStyle 95 stroke:#660a7f,color:#660a7f
-    linkStyle 96 stroke:#660a7f,color:#660a7f
-    linkStyle 97 stroke:#660a7f,color:#660a7f
-    linkStyle 98 stroke:#660a7f,color:#660a7f
-    linkStyle 99 stroke:#660a7f,color:#660a7f
-    linkStyle 100 stroke:#660a7f,color:#660a7f
-    linkStyle 101 stroke:#660a7f,color:#660a7f
-    linkStyle 102 stroke:#660a7f,color:#660a7f
-    linkStyle 103 stroke:#660a7f,color:#660a7f
+    linkStyle 81 stroke:#99a328,color:#99a328
+    linkStyle 82 stroke:#99a328,color:#99a328
+    linkStyle 83 stroke:#99a328,color:#99a328
+    linkStyle 84 stroke:#99a328,color:#99a328
+    linkStyle 85 stroke:#99a328,color:#99a328
+    linkStyle 86 stroke:#99a328,color:#99a328
+    linkStyle 87 stroke:#99a328,color:#99a328
+    linkStyle 88 stroke:#99a328,color:#99a328
+    linkStyle 89 stroke:#99a328,color:#99a328
+    linkStyle 90 stroke:#99a328,color:#99a328
+    linkStyle 91 stroke:#99a328,color:#99a328
+    linkStyle 92 stroke:#99a328,color:#99a328
+    linkStyle 93 stroke:#99a328,color:#99a328
+    linkStyle 94 stroke:#99a328,color:#99a328
+    linkStyle 95 stroke:#99a328,color:#99a328
+    linkStyle 96 stroke:#99a328,color:#99a328
+    linkStyle 97 stroke:#99a328,color:#99a328
+    linkStyle 98 stroke:#99a328,color:#99a328
+    linkStyle 99 stroke:#99a328,color:#99a328
+    linkStyle 100 stroke:#99a328,color:#99a328
+    linkStyle 101 stroke:#99a328,color:#99a328
+    linkStyle 102 stroke:#99a328,color:#99a328
+    linkStyle 103 stroke:#99a328,color:#99a328
     linkStyle 104 stroke:#660a7f,color:#660a7f
     linkStyle 105 stroke:#660a7f,color:#660a7f
     linkStyle 106 stroke:#660a7f,color:#660a7f
     linkStyle 107 stroke:#660a7f,color:#660a7f
-    linkStyle 108 stroke:#148e51,color:#148e51
-    linkStyle 109 stroke:#148e51,color:#148e51
+    linkStyle 108 stroke:#660a7f,color:#660a7f
+    linkStyle 109 stroke:#660a7f,color:#660a7f
     linkStyle 110 stroke:#148e51,color:#148e51
     linkStyle 111 stroke:#148e51,color:#148e51
     linkStyle 112 stroke:#148e51,color:#148e51
     linkStyle 113 stroke:#148e51,color:#148e51
-    linkStyle 114 stroke:#a34228,color:#a34228
-    linkStyle 115 stroke:#a34228,color:#a34228
-    linkStyle 116 stroke:#a34228,color:#a34228
-    linkStyle 117 stroke:#a34228,color:#a34228
-    linkStyle 118 stroke:#a34228,color:#a34228
-    linkStyle 119 stroke:#a34228,color:#a34228
-    linkStyle 120 stroke:#a34228,color:#a34228
-    linkStyle 121 stroke:#a34228,color:#a34228
+    linkStyle 114 stroke:#148e51,color:#148e51
+    linkStyle 115 stroke:#148e51,color:#148e51
+    linkStyle 116 stroke:#148e51,color:#148e51
+    linkStyle 117 stroke:#148e51,color:#148e51
+    linkStyle 118 stroke:#148e51,color:#148e51
+    linkStyle 119 stroke:#148e51,color:#148e51
+    linkStyle 120 stroke:#148e51,color:#148e51
+    linkStyle 121 stroke:#148e51,color:#148e51
     linkStyle 122 stroke:#a34228,color:#a34228
     linkStyle 123 stroke:#a34228,color:#a34228
     linkStyle 124 stroke:#a34228,color:#a34228
-    linkStyle 125 stroke:#0a147f,color:#0a147f
-    linkStyle 126 stroke:#0a147f,color:#0a147f
-    linkStyle 127 stroke:#0a147f,color:#0a147f
-    linkStyle 128 stroke:#0a147f,color:#0a147f
-    linkStyle 129 stroke:#0a147f,color:#0a147f
-    linkStyle 130 stroke:#0a147f,color:#0a147f
-    linkStyle 131 stroke:#0a147f,color:#0a147f
-    linkStyle 132 stroke:#0a147f,color:#0a147f
-    linkStyle 133 stroke:#0a147f,color:#0a147f
-    linkStyle 134 stroke:#0a147f,color:#0a147f
-    linkStyle 135 stroke:#0a147f,color:#0a147f
-    linkStyle 136 stroke:#0a147f,color:#0a147f
-    linkStyle 137 stroke:#428e14,color:#428e14
-    linkStyle 138 stroke:#428e14,color:#428e14
-    linkStyle 139 stroke:#428e14,color:#428e14
-    linkStyle 140 stroke:#428e14,color:#428e14
-    linkStyle 141 stroke:#428e14,color:#428e14
-    linkStyle 142 stroke:#428e14,color:#428e14
-    linkStyle 143 stroke:#428e14,color:#428e14
-    linkStyle 144 stroke:#428e14,color:#428e14
-    linkStyle 145 stroke:#428e14,color:#428e14
-    linkStyle 146 stroke:#428e14,color:#428e14
+    linkStyle 125 stroke:#a34228,color:#a34228
+    linkStyle 126 stroke:#a34228,color:#a34228
+    linkStyle 127 stroke:#a34228,color:#a34228
+    linkStyle 128 stroke:#a34228,color:#a34228
+    linkStyle 129 stroke:#a34228,color:#a34228
+    linkStyle 130 stroke:#a34228,color:#a34228
+    linkStyle 131 stroke:#a34228,color:#a34228
+    linkStyle 132 stroke:#a34228,color:#a34228
+    linkStyle 133 stroke:#a34228,color:#a34228
+    linkStyle 134 stroke:#a34228,color:#a34228
+    linkStyle 135 stroke:#a34228,color:#a34228
+    linkStyle 136 stroke:#a34228,color:#a34228
+    linkStyle 137 stroke:#a34228,color:#a34228
+    linkStyle 138 stroke:#a34228,color:#a34228
+    linkStyle 139 stroke:#a34228,color:#a34228
+    linkStyle 140 stroke:#0a147f,color:#0a147f
+    linkStyle 141 stroke:#0a147f,color:#0a147f
+    linkStyle 142 stroke:#0a147f,color:#0a147f
+    linkStyle 143 stroke:#0a147f,color:#0a147f
+    linkStyle 144 stroke:#0a147f,color:#0a147f
+    linkStyle 145 stroke:#0a147f,color:#0a147f
+    linkStyle 146 stroke:#0a147f,color:#0a147f
     linkStyle 147 stroke:#428e14,color:#428e14
     linkStyle 148 stroke:#428e14,color:#428e14
     linkStyle 149 stroke:#428e14,color:#428e14
@@ -1297,53 +1292,49 @@ flowchart LR
     linkStyle 159 stroke:#a3287a,color:#a3287a
     linkStyle 160 stroke:#a3287a,color:#a3287a
     linkStyle 161 stroke:#a3287a,color:#a3287a
-    linkStyle 162 stroke:#0a7a7f,color:#0a7a7f
+    linkStyle 162 stroke:#a3287a,color:#a3287a
     linkStyle 163 stroke:#0a7a7f,color:#0a7a7f
     linkStyle 164 stroke:#0a7a7f,color:#0a7a7f
     linkStyle 165 stroke:#0a7a7f,color:#0a7a7f
-    linkStyle 166 stroke:#0a7a7f,color:#0a7a7f
-    linkStyle 167 stroke:#0a7a7f,color:#0a7a7f
-    linkStyle 168 stroke:#0a7a7f,color:#0a7a7f
-    linkStyle 169 stroke:#0a7a7f,color:#0a7a7f
+    linkStyle 166 stroke:#8e6f14,color:#8e6f14
+    linkStyle 167 stroke:#8e6f14,color:#8e6f14
+    linkStyle 168 stroke:#8e6f14,color:#8e6f14
+    linkStyle 169 stroke:#8e6f14,color:#8e6f14
     linkStyle 170 stroke:#8e6f14,color:#8e6f14
     linkStyle 171 stroke:#8e6f14,color:#8e6f14
     linkStyle 172 stroke:#8e6f14,color:#8e6f14
     linkStyle 173 stroke:#8e6f14,color:#8e6f14
     linkStyle 174 stroke:#8e6f14,color:#8e6f14
     linkStyle 175 stroke:#8e6f14,color:#8e6f14
-    linkStyle 176 stroke:#8e6f14,color:#8e6f14
-    linkStyle 177 stroke:#8e6f14,color:#8e6f14
-    linkStyle 178 stroke:#6028a3,color:#6028a3
-    linkStyle 179 stroke:#6028a3,color:#6028a3
-    linkStyle 180 stroke:#6028a3,color:#6028a3
+    linkStyle 176 stroke:#0a7f1d,color:#0a7f1d
+    linkStyle 177 stroke:#0a7f1d,color:#0a7f1d
+    linkStyle 178 stroke:#0a7f1d,color:#0a7f1d
+    linkStyle 179 stroke:#0a7f1d,color:#0a7f1d
+    linkStyle 180 stroke:#0a7f1d,color:#0a7f1d
     linkStyle 181 stroke:#0a7f1d,color:#0a7f1d
     linkStyle 182 stroke:#0a7f1d,color:#0a7f1d
     linkStyle 183 stroke:#0a7f1d,color:#0a7f1d
-    linkStyle 184 stroke:#0a7f1d,color:#0a7f1d
-    linkStyle 185 stroke:#0a7f1d,color:#0a7f1d
-    linkStyle 186 stroke:#0a7f1d,color:#0a7f1d
-    linkStyle 187 stroke:#0a7f1d,color:#0a7f1d
-    linkStyle 188 stroke:#0a7f1d,color:#0a7f1d
-    linkStyle 189 stroke:#0a7f1d,color:#0a7f1d
-    linkStyle 190 stroke:#0a7f1d,color:#0a7f1d
+    linkStyle 184 stroke:#8e1424,color:#8e1424
+    linkStyle 185 stroke:#8e1424,color:#8e1424
+    linkStyle 186 stroke:#285ca3,color:#285ca3
+    linkStyle 187 stroke:#285ca3,color:#285ca3
+    linkStyle 188 stroke:#285ca3,color:#285ca3
+    linkStyle 189 stroke:#285ca3,color:#285ca3
+    linkStyle 190 stroke:#285ca3,color:#285ca3
     linkStyle 191 stroke:#285ca3,color:#285ca3
     linkStyle 192 stroke:#285ca3,color:#285ca3
-    linkStyle 193 stroke:#285ca3,color:#285ca3
-    linkStyle 194 stroke:#285ca3,color:#285ca3
-    linkStyle 195 stroke:#285ca3,color:#285ca3
-    linkStyle 196 stroke:#285ca3,color:#285ca3
-    linkStyle 197 stroke:#285ca3,color:#285ca3
-    linkStyle 198 stroke:#285ca3,color:#285ca3
-    linkStyle 199 stroke:#5d7f0a,color:#5d7f0a
-    linkStyle 200 stroke:#5d7f0a,color:#5d7f0a
+    linkStyle 193 stroke:#5d7f0a,color:#5d7f0a
+    linkStyle 194 stroke:#8e148e,color:#8e148e
+    linkStyle 195 stroke:#8e148e,color:#8e148e
+    linkStyle 196 stroke:#8e148e,color:#8e148e
+    linkStyle 197 stroke:#8e148e,color:#8e148e
+    linkStyle 198 stroke:#8e148e,color:#8e148e
+    linkStyle 199 stroke:#8e148e,color:#8e148e
+    linkStyle 200 stroke:#8e148e,color:#8e148e
     linkStyle 201 stroke:#8e148e,color:#8e148e
     linkStyle 202 stroke:#8e148e,color:#8e148e
     linkStyle 203 stroke:#8e148e,color:#8e148e
     linkStyle 204 stroke:#8e148e,color:#8e148e
-    linkStyle 205 stroke:#8e148e,color:#8e148e
-    linkStyle 206 stroke:#8e148e,color:#8e148e
-    linkStyle 207 stroke:#8e148e,color:#8e148e
-    linkStyle 208 stroke:#28a37f,color:#28a37f
 ```
 
 </details>

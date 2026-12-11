@@ -1,4 +1,4 @@
-# Tema 2.7: Seguridad en aplicaciones distribuidas
+# Material complementario: Seguridad en aplicaciones distribuidas
 
 ## Transparencias
 

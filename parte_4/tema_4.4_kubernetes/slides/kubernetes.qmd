@@ -77,7 +77,7 @@ Kubernetes no construye imágenes ni sustituye a Docker: **ejecuta** las imágen
 
 * **Nunca** se dice "arranca un contenedor": se dice "**quiero** 3 réplicas" y los controladores reconcilian
 * Si un nodo muere, sus pods desaparecen del estado actual y el controlador crea otros en otros nodos
-* El estado deseado vive en **etcd**, replicado con **Raft** (tema 1.5): por eso el plano de control tiene 3 o 5 nodos
+* El estado deseado vive en **etcd**, replicado con **Raft** (tema 1.1): por eso el plano de control tiene 3 o 5 nodos
 * Es **idempotente**: `kubectl apply` del mismo fichero dos veces no cambia nada
 
 ::: {.callout-tip}
@@ -238,7 +238,7 @@ stringData:
 
 * Se inyectan como **variables de entorno** (`envFrom: configMapRef / secretRef`; `APP_MENSAJE` → `app.mensaje` en Spring) o como **ficheros**
 * Las variables se leen al arrancar: tras cambiar el ConfigMap, `kubectl rollout restart deployment hola`
-* Los Secrets van en **base64**, que **no es cifrado** (tema 2.7): controlar quién los lee (RBAC), cifrado en reposo de etcd y, mejor, un gestor externo (Vault, *External Secrets*)
+* Los Secrets van en **base64**, que **no es cifrado** (material complementario de seguridad): controlar quién los lee (RBAC), cifrado en reposo de etcd y, mejor, un gestor externo (Vault, *External Secrets*)
 
 ## kubectl: lo imprescindible
 
