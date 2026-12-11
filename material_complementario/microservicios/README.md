@@ -1,4 +1,4 @@
-# Tema 1.4: Arquitectura de microservicios
+# Material complementario: Arquitectura de microservicios
 
 ## Transparencias
 
