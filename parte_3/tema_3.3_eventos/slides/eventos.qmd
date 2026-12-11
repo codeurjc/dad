@@ -455,7 +455,7 @@ public boolean handle(String messageId, OrderPlaced event) {
 ## Consistencia eventual
 
 * Durante la saga el sistema está en un estado **intermedio** visible: pedido `PENDING`
-* La API lo refleja: `202 Accepted` + consultar el estado después (o notificar por WebSocket, tema 3.2)
+* La API lo refleja: `202 Accepted` + consultar el estado después (o avisar al cliente cuando termine, por ejemplo con un WebSocket)
 * Las sagas **no tienen aislamiento** (la "I" de ACID): otros pueden ver datos a medio procesar
     - Contramedidas: estados *pending*, bloqueos semánticos, versionado, reordenar pasos
 

@@ -57,10 +57,6 @@
    "fichero": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd"
   },
   {
-   "tema": "2.8",
-   "fichero": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd"
-  },
-  {
    "tema": "3.2",
    "fichero": "parte_3/tema_3.2_colas/slides/mensajes.qmd"
   },
@@ -861,66 +857,6 @@
    "diapositiva": 33
   },
   {
-   "origen": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
-   "concepto": "HTTP (petición/respuesta)",
-   "diapositiva": 4
-  },
-  {
-   "origen": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
-   "concepto": "Códigos de estado HTTP (2xx, 200, 201, 302)",
-   "diapositiva": 4
-  },
-  {
-   "origen": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
-   "concepto": "Métodos HTTP (GET, POST, PUT, DELETE)",
-   "diapositiva": 17
-  },
-  {
-   "origen": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
-   "concepto": "TLS/SSL y certificados (autofirmados)",
-   "diapositiva": 25
-  },
-  {
-   "origen": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_2/tema_2.1_spring/slides/spring.qmd",
-   "concepto": "Spring",
-   "diapositiva": 32
-  },
-  {
-   "origen": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
-   "concepto": "API REST",
-   "diapositiva": 32
-  },
-  {
-   "origen": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
-   "concepto": "CRUD",
-   "diapositiva": 32
-  },
-  {
-   "origen": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
-   "concepto": "JSON",
-   "diapositiva": 36
-  },
-  {
-   "origen": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
-   "concepto": "Balanceador de carga (load balancer)",
-   "diapositiva": 46
-  },
-  {
-   "origen": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_2/tema_2.7_seguridad/slides/seguridad.qmd",
-   "concepto": "JWT",
-   "diapositiva": 49
-  },
-  {
    "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
    "destino": "parte_2/tema_2.3_rest/slides/rest.qmd",
    "concepto": "REST",
@@ -946,7 +882,7 @@
   },
   {
    "origen": "parte_3/tema_3.2_colas/slides/mensajes.qmd",
-   "destino": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
+   "destino": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
    "concepto": "Latencia",
    "diapositiva": 10
   },
@@ -1000,7 +936,7 @@
   },
   {
    "origen": "parte_3/tema_3.3_eventos/slides/eventos.qmd",
-   "destino": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
+   "destino": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
    "concepto": "Latencia",
    "diapositiva": 5
   },
@@ -1305,30 +1241,6 @@
    "diapositiva": 36
   },
   {
-   "origen": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "concepto": "Regresión (de rendimiento)",
-   "diapositiva": 2
-  },
-  {
-   "origen": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "concepto": "Latencia",
-   "diapositiva": 3
-  },
-  {
-   "origen": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "concepto": "P99",
-   "diapositiva": 8
-  },
-  {
-   "origen": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
-   "destino": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
-   "concepto": "Escenario de prueba e informe de la herramienta (Artillery)",
-   "diapositiva": 2
-  },
-  {
    "origen": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
    "destino": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "concepto": "Elasticidad / autoescalado",
@@ -1360,7 +1272,7 @@
   },
   {
    "origen": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
-   "destino": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
+   "destino": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
    "concepto": "JMeter (pruebas de carga)",
    "diapositiva": 14
   },
@@ -1408,7 +1320,7 @@
   },
   {
    "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
-   "destino": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
+   "destino": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
    "concepto": "Percentil de latencia (p95)",
    "diapositiva": 35
   },
@@ -1432,7 +1344,7 @@
   },
   {
    "origen": "parte_5/tema_5.8_observabilidad/slides/observabilidad.qmd",
-   "destino": "parte_2/tema_2.8_pruebas_carga/slides/pruebas-carga.qmd",
+   "destino": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
    "concepto": "Percentiles p95/p99",
    "diapositiva": 14
   },
