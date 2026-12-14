@@ -10,7 +10,7 @@ author:
 
 ## Licencia {.nota-licencia visibility="uncounted"}
 
-©2023  Micael Gallego, Francisco Gortázar, Michel Maes, Óscar Soto Algunos derechos reservados Este documento se distribuye bajo la licencia “Atribución-CompartirIgual 4.0 Internacional”  de Creative Comons Disponible en [https://creativecommons.org/licenses/by-sa/4.0/deed.es](https://creativecommons.org/licenses/by-sa/4.0/deed.es)
+©2023–2026  Micael Gallego, Francisco Gortázar, Michel Maes, Óscar Soto Algunos derechos reservados Este documento se distribuye bajo la licencia “Atribución-CompartirIgual 4.0 Internacional”  de Creative Commons Disponible en [https://creativecommons.org/licenses/by-sa/4.0/deed.es](https://creativecommons.org/licenses/by-sa/4.0/deed.es)
 
 # El problema de la consistencia
 

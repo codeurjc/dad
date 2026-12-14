@@ -13,7 +13,7 @@ date-format: "MM-YYYY"
 
 ## Licencia {.nota-licencia visibility="uncounted"}
 
-©2023  Micael Gallego, Francisco Gortázar, Michel Maes, Óscar Soto, Iván Chicano Algunos derechos reservados Este documento se distribuye bajo la licencia “Atribución-CompartirIgual 4.0 Internacional”  de Creative Comons Disponible en [https://creativecommons.org/licenses/by-sa/4.0/deed.es](https://creativecommons.org/licenses/by-sa/4.0/deed.es)
+©2023–2026  Micael Gallego, Francisco Gortázar, Michel Maes, Óscar Soto, Iván Chicano Algunos derechos reservados Este documento se distribuye bajo la licencia “Atribución-CompartirIgual 4.0 Internacional”  de Creative Commons Disponible en [https://creativecommons.org/licenses/by-sa/4.0/deed.es](https://creativecommons.org/licenses/by-sa/4.0/deed.es)
 
 ## Tecnologías de comunicación
 
@@ -251,7 +251,7 @@ User: guest Pass: guest
     - Spring/comunicacion-rabbitmq-ejem1-producer
     - Spring/comunicacion-rabbitmq-ejem1-consumer
 
-[https://github.com/codeurjc/dad2425/tree/main/parte\_3/tema\_3.2\_colas](https://github.com/codeurjc/dad2425/tree/main/parte_3/tema_3.2_colas) 
+[https://github.com/codeurjc/dad/tree/main/parte\_3/tema\_3.1\_colas](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.1_colas) 
 
 ::: {.enlace-repo}
 [`comunicacion-rabbitmq-ejem1-consumer`](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.1_colas/comunicacion-rabbitmq-ejem1-consumer), [`comunicacion-rabbitmq-ejem1-producer`](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.1_colas/comunicacion-rabbitmq-ejem1-producer)

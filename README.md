@@ -2,7 +2,9 @@
 
 En este repositorio se encuentra el código con ejemplos y ejercicios resueltos de las diferentes partes de la asignatura "Desarrollo de Aplicaciones Distribuidas" del Grado en Ingeniería de Computadores de la ETSII de la URJC.
 
-El contenido del repositorio se distribuye bajo licencia [Apache-2.0](https://github.com/codeurjc/dad2425/blob/main/LICENSE).
+El código de este repositorio se distribuye bajo licencia [Apache-2.0](LICENSE). Las transparencias y la documentación se distribuyen bajo licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+
+Los programas de la asignatura están indexados en [SOFTWARE.md](SOFTWARE.md).
 
 ## El temario de la asignatura se divide en 5 partes
 
@@ -23,14 +25,14 @@ Las transparencias, ejemplos y ejercicios del tema 1.3 pueden encontrarse en [Pa
 * Tema 2.5: Bases de datos SQL en Spring
 * Tema 2.6: Construcción y despliegue
 
-Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 2](https://github.com/codeurjc/dad2425/tree/main/parte_2)
+Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 2](https://github.com/codeurjc/dad/tree/main/parte_2)
 
 ### Tema 3. Comunicación de aplicaciones distribuidas
 
 * Tema 3.1: Comunicación de aplicaciones: Mensajes
 * Tema 3.2: Arquitecturas dirigidas por eventos
 
-Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 3](https://github.com/codeurjc/dad2425/tree/main/parte_3)
+Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 3](https://github.com/codeurjc/dad/tree/main/parte_3)
 
 Las transparencias, ejemplos y ejercicios del tema de arquitecturas dirigidas por eventos están en [parte_3/tema_3.2_eventos](https://github.com/codeurjc/dad/tree/main/parte_3/tema_3.2_eventos)
 
@@ -41,7 +43,7 @@ Las transparencias, ejemplos y ejercicios del tema de arquitecturas dirigidas po
 * Tema 4.2.1: Docker Compose
 * Tema 4.4: Kubernetes ([transparencias, ejemplos y ejercicios](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes))
 
-Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 4](https://github.com/codeurjc/dad2425/tree/main/parte_4)
+Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 4](https://github.com/codeurjc/dad/tree/main/parte_4)
 
 ### Tema 5. Escalabilidad y tolerancia a fallos
 
@@ -54,7 +56,7 @@ Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 4](https://
 * Tema 5.7: Otras soluciones arquitectónicas
 * Tema 5.8: Observabilidad en sistemas distribuidos ([transparencias, ejemplos y ejercicios](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.8_observabilidad))
 
-Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 5](https://github.com/codeurjc/dad2425/tree/main/parte_5)
+Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 5](https://github.com/codeurjc/dad/tree/main/parte_5)
 
 Las transparencias, ejemplos y ejercicios ampliados del tema 5.5 (balanceo de carga, *sticky sessions*, *SSL passthrough* y elasticidad) están en [parte_5/tema_5.5_balanceo](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo)
 
