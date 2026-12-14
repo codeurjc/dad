@@ -1,7 +1,12 @@
 ---
 title: "Arquitectura de microservicios"
 subtitle: "Material complementario · Desarrollo de Aplicaciones Distribuidas"
-institute: "ETSII · Universidad Rey Juan Carlos"
+author:
+  - "Francisco Gortázar"
+  - "Micael Gallego"
+  - "Óscar Soto"
+  - "Michel Maes"
+  - "Iván Chicano"
 lang: es
 # Trae su propia diapositiva de contenidos: sin indice automatico.
 show-index: false
