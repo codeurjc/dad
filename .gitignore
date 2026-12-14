@@ -48,3 +48,6 @@ parte_5/ejem4-haproxy/mydomain.csr
 
 /.quarto/
 **/*.quarto_ipynb
+
+# Ficheros generados para el deposito
+/dist/
