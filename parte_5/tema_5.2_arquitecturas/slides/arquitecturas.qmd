@@ -7,7 +7,7 @@ author:
   - "Óscar Soto"
   - "Michel Maes"
   - "Iván Chicano"
-date: "2024-03-01"
+date: "2026-12-01"
 date-format: "MM-YYYY"
 ---
 

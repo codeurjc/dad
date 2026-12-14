@@ -7,13 +7,13 @@ author:
   - "Óscar Soto"
   - "Michel Maes"
   - "Iván Chicano"
-date: "2023-12-01"
+date: "2026-12-01"
 date-format: "MM-YYYY"
 ---
 
 ## Licencia {.nota-licencia visibility="uncounted"}
 
-©2023–2026  Micael Gallego, Francisco Gortázar, Michel Maes, Óscar Soto, Iván Chicano Algunos derechos reservados Este documento se distribuye bajo la licencia “Atribución-CompartirIgual 4.0 Internacional”  de Creative Commons Disponible en [https://creativecommons.org/licenses/by-sa/4.0/deed.es](https://creativecommons.org/licenses/by-sa/4.0/deed.es)
+©2026  Micael Gallego, Francisco Gortázar, Michel Maes, Óscar Soto, Iván Chicano Algunos derechos reservados Este documento se distribuye bajo la licencia “Atribución-CompartirIgual 4.0 Internacional”  de Creative Commons Disponible en [https://creativecommons.org/licenses/by-sa/4.0/deed.es](https://creativecommons.org/licenses/by-sa/4.0/deed.es)
 
 # Introducción
 
