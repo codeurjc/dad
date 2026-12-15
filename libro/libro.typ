@@ -14,6 +14,7 @@
 #let fecha = "2026"
 #let url-licencia = "https://creativecommons.org/licenses/by-sa/4.0/deed.es"
 #let mazos = json("mazos.json")
+#let externos = json("externos.json")
 
 #set document(
   title: "Materiales de la asignatura " + asignatura,
@@ -112,8 +113,21 @@ fuente:
   [5.5], [`balanceo-ejer1`],
   [5.8], [`obs-ejer1`],
 )
-#pendiente[incorporar enunciados, soluciones y prácticas de los temas que faltan,
-e incluir aquí el texto completo de cada uno.]
+#if externos.len() == 0 {
+  pendiente[incorporar enunciados, soluciones y prácticas de los temas que faltan,
+  e incluir aquí el texto completo de cada uno.]
+} else {
+  for grupo in externos.map(e => e.grupo).dedup() {
+    heading(level: 2, grupo)
+    for doc in externos.filter(e => e.grupo == grupo) {
+      heading(level: 3, numbering: none, doc.titulo)
+      for n in range(doc.paginas) {
+        block(breakable: false, below: 8pt, stroke: 0.5pt + gray,
+          image(doc.fichero, page: n + 1, width: 100%, height: 22cm, fit: "contain"))
+      }
+    }
+  }
+}
 
 = Programas de ordenador
 El código fuente se adjunta al depósito en `codigo-fuente.zip`. Cada carpeta
