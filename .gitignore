@@ -54,3 +54,4 @@ parte_5/ejem4-haproxy/mydomain.csr
 libro/portada.qmd
 libro/portada.html
 libro/portada_files/
+__pycache__/
