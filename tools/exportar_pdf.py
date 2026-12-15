@@ -40,18 +40,19 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def main():
-    wanted = sys.argv[1] if len(sys.argv) > 1 else ""
-    decks = [d for d in sorted(ROOT.glob("parte_*/*/slides/*.qmd")) if wanted in d.as_posix()]
-    OUT.mkdir(parents=True, exist_ok=True)
+def exportar(trabajos):
+    """Renderiza e imprime a PDF una lista de (mazo.qmd, destino.pdf[, paginas]).
+
+    Si se indica `paginas`, se reintenta hasta obtener exactamente esas.
+
+    Devuelve la lista de fallos como (nombre, motivo)."""
     handler = functools.partial(Quiet, directory=str(ROOT))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     exe = browser()
     failed = []
-    for deck in decks:
-        topic = deck.parents[1].name.split("_")[1]
-        pdf = OUT / f"{topic}_{deck.stem}.pdf"
+    for deck, pdf, *esperadas in trabajos:
+        pdf.parent.mkdir(parents=True, exist_ok=True)
         pdf.unlink(missing_ok=True)
         render = subprocess.run([shutil.which("quarto"), "render", str(deck)], cwd=ROOT,
                                 capture_output=True, encoding="utf-8", errors="replace")
@@ -61,8 +62,9 @@ def main():
         page = deck.with_suffix(".html").relative_to(ROOT).as_posix()
         url = f"http://127.0.0.1:{server.server_address[1]}/{page}?print-pdf"
         # A veces el navegador imprime antes de que la presentacion este lista y
-        # sale una sola pagina en blanco: se reintenta.
-        for _ in range(3):
+        # sale una sola pagina en blanco: se reintenta (los mazos de una sola
+        # diapositiva no tienen esa comprobacion).
+        for _ in range(5 if esperadas else 3):
             with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
                 subprocess.run([exe, "--headless=new", "--disable-gpu",
                                 f"--user-data-dir={profile}", "--no-pdf-header-footer",
@@ -70,12 +72,21 @@ def main():
                                 "--run-all-compositor-stages-before-draw",
                                 f"--print-to-pdf={pdf}", url],
                                capture_output=True, timeout=240)
-            if pdf.exists() and len(PdfReader(pdf).pages) > 1:
+            if pdf.exists() and (len(PdfReader(pdf).pages) == esperadas[0] if esperadas
+                                 else len(PdfReader(pdf).pages) > 1):
                 print(f"{pdf.name}: {pdf.stat().st_size / 1e6:.1f} MB", flush=True)
                 break
         else:
             failed.append((deck.name, "el navegador no genero un PDF completo"))
     server.shutdown()
+    return failed
+
+
+def main():
+    wanted = sys.argv[1] if len(sys.argv) > 1 else ""
+    decks = [d for d in sorted(ROOT.glob("parte_*/*/slides/*.qmd")) if wanted in d.as_posix()]
+    trabajos = [(d, OUT / f"{d.parents[1].name.split('_')[1]}_{d.stem}.pdf") for d in decks]
+    failed = exportar(trabajos)
     for name, reason in failed:
         print(f"ERROR {name}: {reason}")
     sys.exit(1 if failed else 0)

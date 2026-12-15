@@ -51,5 +51,6 @@ parte_5/ejem4-haproxy/mydomain.csr
 
 # Ficheros generados para el deposito
 /dist/
-libro/mazos.json
-libro/externos.json
+libro/portada.qmd
+libro/portada.html
+libro/portada_files/
