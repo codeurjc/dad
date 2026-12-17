@@ -234,13 +234,13 @@ format:
 
 | Día | Actividades de clase |
 |---|---|
-| 8 abril | Tema 5.2: Arquitecturas escalables (separación de servidor y base de datos, caché) |
+| 8 abril | Tema 5.2: Arquitecturas escalables (separación de servidor y base de datos, caché y otras soluciones arquitectónicas) |
 | 13 abril | Práctica opcional: caché |
-| 15 abril | Tema 5.4: Balanceo de carga y elasticidad |
-| 20 abril | Práctica opcional: balanceo de carga |
-| 22 abril | Tema 5.3: Replicación de bases de datos |
-| 27 abril | Práctica opcional: bases de datos replicadas con Spring |
-| 29 abril | Otras soluciones arquitectónicas (tema 5.2) + Tema 5.8: Observabilidad en sistemas distribuidos |
+| 15 abril | Tema 5.3: Replicación de bases de datos |
+| 20 abril | Práctica opcional: bases de datos replicadas con Spring |
+| 22 abril | Tema 5.4: Balanceo de carga y elasticidad |
+| 27 abril | Práctica opcional: balanceo de carga |
+| 29 abril | Tema 5.5: Bases de datos distribuidas + Tema 5.8: Observabilidad en sistemas distribuidos |
 | 4 mayo | **Práctica obligatoria** |
 | 6 mayo | Ejemplos de exámenes |
 | 11 mayo | **Práctica obligatoria** |
