@@ -128,7 +128,7 @@ Después, el tema 1.4 (microservicios) también pasó a [material complementario
 * **Proceso**: primero se extrajo, mazo a mazo, qué conceptos define cada uno y cuáles usa sin definir. Después se cruzó todo en el orden del curso: un concepto sin definir no se anota si un tema anterior ya lo explica. Por último, se revisaron a mano los cruces dudosos y los términos clave se comprobaron en el texto de las diapositivas.
 * **Límites**: el texto de los diagramas SVG sí cuenta, pero el de las imágenes PNG no. Algún concepto puede estar explicado dentro de una imagen, sobre todo en los mazos que vienen de Impress. Además, decidir si una frase "define" un concepto es una cuestión de criterio, así que el informe es una guía para revisar, no una lista cerrada.
 
-En total hay **272 casos**: **148** conceptos que no se definen en ningún tema, **73** que se definen en un tema posterior al primero que los usa, **3** que solo se explican en el material complementario y **48** que se usan antes de definirse dentro del mismo mazo.
+En total hay **271 casos**: **147** conceptos que no se definen en ningún tema, **74** que se definen en un tema posterior al primero que los usa, **3** que solo se explican en el material complementario y **47** que se usan antes de definirse dentro del mismo mazo.
 
 ### Lo más importante
 
@@ -146,7 +146,7 @@ En total hay **272 casos**: **148** conceptos que no se definen en ningún tema,
     * clave primaria y clave ajena (2.5);
     * clúster (1.1 y 4.1);
     * transacción distribuida y 2PC (1.1 y 3.2, y el material de microservicios);
-    * Redis (5.2 y 5.5);
+    * Redis (5.5);
     * punto único de fallo (5.5).
 
 ### Detalle por tema
@@ -414,7 +414,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Vendor lock-in | Nubes privadas | en ningún tema |
 | Cluster | Nubes privadas | en ningún tema |
 | Calidad de servicio (QoS) | — | en ningún tema |
-| Balanceador de carga | Computación en la nube | en un tema posterior: 5.2 (Balanceador de carga) |
+| Balanceador de carga | Computación en la nube | en un tema posterior: 5.5 (Qué aporta un balanceador) |
 | Imagen de contenedor / repositorio de imágenes | — | en un tema posterior: 4.2 |
 
 
@@ -451,8 +451,8 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Sidecar | Pod y Deployment | en ningún tema |
 | 12-factor app | ConfigMap y Secret | en ningún tema |
 | RBAC | ConfigMap y Secret | en ningún tema |
-| Balanceo de carga / balanceador | Lo que Docker Compose no resuelve | en un tema posterior: 5.2 (Balanceador de carga) |
-| Afinidad de sesión (sticky sessions) | Ejercicio 1: colas en Kubernetes (II) | en un tema posterior: 5.2 (Balanceo por IP de origen (persistencia, sticky sessions)) |
+| Balanceo de carga / balanceador | Lo que Docker Compose no resuelve | en un tema posterior: 5.5 (Qué aporta un balanceador) |
+| Afinidad de sesión (sticky sessions) | Ejercicio 1: colas en Kubernetes (II) | en un tema posterior: 5.5 (Sticky sessions) |
 | TLS / terminación TLS | — | en un tema posterior: 5.5 |
 | Réplica | Lo que Docker Compose no resuelve | más adelante en el mismo tema: Pod y Deployment |
 | kubectl apply | Estado deseado y bucles de control | más adelante en el mismo tema: kubectl: lo imprescindible |
@@ -464,7 +464,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 
 
 <details>
-<summary><strong>Tema 5: Escalabilidad y tolerancia a fallos</strong> (27 casos)</summary>
+<summary><strong>Tema 5: Escalabilidad y tolerancia a fallos</strong> (26 casos)</summary>
 
 #### Tema 5.1 · [`pruebas-carga.qmd`](parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd)
 
@@ -477,8 +477,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 
 | Concepto | Primera diapositiva que lo usa | Dónde se define |
 |---|---|---|
-| Redis | Balanceadores de carga | en ningún tema (5.5 lo usa para la sesión, sin presentarlo) |
-| Balanceador de carga | Introducción | más adelante en el mismo tema: Balanceadores de carga |
+| Balanceador de carga | Introducción | en un tema posterior: 5.5 (Qué aporta un balanceador) |
 | Replicación de bases de datos | Introducción | más adelante en el mismo tema: Replicación de bases de datos |
 
 
@@ -555,7 +554,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Autenticación JWT / OAuth2 | API Gateway | en el material complementario: seguridad (Autenticación) |
 | Dependencias Maven / starters de Spring Boot | Ejemplo 2: Spring Cloud Gateway | en un tema posterior: 2.1 (Spring (framework)) |
 | Publicar un puerto (contenedores) | Ejemplo 2: Spring Cloud Gateway | en un tema posterior: 4.2 |
-| Balanceador de carga | Descubrimiento de servicios | en un tema posterior: 5.2 (Balanceador de carga) |
+| Balanceador de carga | Descubrimiento de servicios | en un tema posterior: 5.5 (Qué aporta un balanceador) |
 | Docker Compose | Descubrimiento de servicios | en un tema posterior: 4.4 (Docker Compose) |
 | Imagen (de contenedor) | Configuración externalizada | en un tema posterior: 4.2 |
 | ConfigMaps y Secrets de Kubernetes | Configuración externalizada | en un tema posterior: 4.5 (Kubernetes) |
@@ -599,7 +598,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | UUID | BOLA: el fallo más común en APIs | en ningún tema |
 | Cabeceras de seguridad HSTS y CSP | Otras defensas | en ningún tema |
 | TLS / HTTPS | Principios | en un tema posterior: 5.5 (solo la terminación TLS; el protocolo no se explica) |
-| Sticky sessions | Sesiones o tokens | en un tema posterior: 5.2 (Balanceo por IP de origen (persistencia, sticky sessions)) |
+| Sticky sessions | Sesiones o tokens | en un tema posterior: 5.5 (Sticky sessions) |
 | Docker Compose | Ejemplo 2: un resource server | en un tema posterior: 4.4 (Docker Compose) |
 | Servidor de identidades / de autorización | ¿Por qué es más difícil? | más adelante en el mismo tema: OAuth 2: roles |
 | OAuth 2 | Principios | más adelante en el mismo tema: OAuth 2: roles |
@@ -621,7 +620,7 @@ El diagrama muestra qué presentaciones dependen de cuáles:
 
 Los datos salen de la revisión del [informe anterior](#informe-conceptos-que-se-usan-antes-de-definirse). Los conceptos que no se definen en ningún tema no tienen destino, así que no aparecen. Los que se definen más adelante dentro del mismo mazo tampoco, porque serían enlaces de un nodo a sí mismo.
 
-En total hay **205 enlaces**. Entre presentaciones del temario, 105 apuntan a una anterior, que es lo normal, y **52** a una **posterior**: el concepto se usa antes de que el curso lo explique. Los otros 48 tocan el material complementario (microservicios y seguridad): 32 salen de él, 13 llegan desde el temario y 3 van de uno a otro. Las presentaciones de las que más se depende son 2.3.1 (`rest.qmd`, 32 enlaces entrantes) y 2.1 (`spring.qmd`, 27). Las que más dependen de otras son 2.5 (`bd-spring.qmd`, 27 salientes) y el material de microservicios (`microservicios.qmd`, 24).
+En total hay **205 enlaces**. Entre presentaciones del temario, 104 apuntan a una anterior, que es lo normal, y **53** a una **posterior**: el concepto se usa antes de que el curso lo explique. Los otros 48 tocan el material complementario (microservicios y seguridad): 32 salen de él, 13 llegan desde el temario y 3 van de uno a otro. Las presentaciones de las que más se depende son 2.3.1 (`rest.qmd`, 32 enlaces entrantes) y 2.1 (`spring.qmd`, 27). Las que más dependen de otras son 2.5 (`bd-spring.qmd`, 27 salientes) y el material de microservicios (`microservicios.qmd`, 24).
 
 ### Graphviz
 
@@ -656,9 +655,9 @@ digraph dependencias {
     m16 [label=<<b>Tema 4.4 · compose.qmd</b><br/>salientes: 3 · entrantes: 3>, fillcolor="#a3287a"];
     m17 [label=<<b>Tema 4.5 · kubernetes.qmd</b><br/>salientes: 10 · entrantes: 5>, fillcolor="#0a7a7f"];
     m18 [label=<<b>Tema 5.1 · pruebas-carga.qmd</b><br/>salientes: 0 · entrantes: 6>, fillcolor="#8e6f14"];
-    m19 [label=<<b>Tema 5.2 · arquitecturas.qmd</b><br/>salientes: 8 · entrantes: 7>, fillcolor="#6028a3"];
+    m19 [label=<<b>Tema 5.2 · arquitecturas.qmd</b><br/>salientes: 9 · entrantes: 1>, fillcolor="#6028a3"];
     m20 [label=<<b>Tema 5.3 · bd-distribuidas.qmd</b><br/>salientes: 2 · entrantes: 2>, fillcolor="#0a7f1d"];
-    m21 [label=<<b>Tema 5.5 · balanceo.qmd</b><br/>salientes: 7 · entrantes: 6>, fillcolor="#8e1424"];
+    m21 [label=<<b>Tema 5.5 · balanceo.qmd</b><br/>salientes: 6 · entrantes: 12>, fillcolor="#8e1424"];
     m22 [label=<<b>Tema 5.8 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0>, fillcolor="#285ca3"];
     m23 [label=<<b>Material complementario · seguridad.qmd</b><br/>salientes: 11 · entrantes: 1>, fillcolor="#5d7f0a"];
     m24 [label=<<b>Material complementario · microservicios.qmd</b><br/>salientes: 24 · entrantes: 15>, fillcolor="#8e148e"];
@@ -780,7 +779,7 @@ digraph dependencias {
   m12 -> m1 [label="Throughput · diap. 47", color="#148e51", fontcolor="#148e51"];
   m13 -> m5 [label="API REST · diap. 27", color="#a34228", fontcolor="#a34228"];
   m13 -> m0 [label="Escalabilidad · diap. 28", color="#a34228", fontcolor="#a34228"];
-  m13 -> m19 [label="Balanceador de carga · diap. 35", color="#a34228", fontcolor="#a34228"];
+  m13 -> m21 [label="Balanceador de carga · diap. 35", color="#a34228", fontcolor="#a34228"];
   m13 -> m14 [label="Imagen de contenedor / repositori… · diap. 57", color="#a34228", fontcolor="#a34228"];
   m13 -> m14 [label="Imagen de contenedor / repositori… · diap. 57", color="#a34228", fontcolor="#a34228"];
   m13 -> m1 [label="Microservicios · diap. 59", color="#a34228", fontcolor="#a34228"];
@@ -805,7 +804,7 @@ digraph dependencias {
   m16 -> m3 [label="Configuración de Spring por varia… · diap. 23", color="#a3287a", fontcolor="#a3287a"];
   m16 -> m14 [label="Repositorio · diap. 46", color="#a3287a", fontcolor="#a3287a"];
   m17 -> m24 [label="Clúster de Kubernetes · diap. 2", color="#0a7a7f", fontcolor="#0a7a7f"];
-  m17 -> m19 [label="Balanceo de carga / balanceador · diap. 4", color="#0a7a7f", fontcolor="#0a7a7f"];
+  m17 -> m21 [label="Balanceo de carga / balanceador · diap. 4", color="#0a7a7f", fontcolor="#0a7a7f"];
   m17 -> m24 [label="Operador de Kubernetes · diap. 5", color="#0a7a7f", fontcolor="#0a7a7f"];
   m17 -> m9 [label="Aplicación sin estado / con estado · diap. 11", color="#0a7a7f", fontcolor="#0a7a7f"];
   m17 -> m9 [label="JPA · diap. 22", color="#0a7a7f", fontcolor="#0a7a7f"];
@@ -813,18 +812,18 @@ digraph dependencias {
   m17 -> m21 [label="TLS / terminación TLS · diap. 23", color="#0a7a7f", fontcolor="#0a7a7f"];
   m17 -> m0 [label="Elasticidad · diap. 25", color="#0a7a7f", fontcolor="#0a7a7f"];
   m17 -> m24 [label="Pipeline CI/CD · diap. 31", color="#0a7a7f", fontcolor="#0a7a7f"];
-  m17 -> m19 [label="Afinidad de sesión · diap. 36", color="#0a7a7f", fontcolor="#0a7a7f"];
+  m17 -> m21 [label="Afinidad de sesión · diap. 36", color="#0a7a7f", fontcolor="#0a7a7f"];
+  m19 -> m21 [label="Balanceador de carga · diap. 6", color="#6028a3", fontcolor="#6028a3"];
   m19 -> m0 [label="Elasticidad / autoescalado · diap. 7", color="#6028a3", fontcolor="#6028a3"];
   m19 -> m0 [label="Sharding · diap. 11", color="#6028a3", fontcolor="#6028a3"];
   m19 -> m24 [label="Métricas · diap. 12", color="#6028a3", fontcolor="#6028a3"];
   m19 -> m18 [label="JMeter · diap. 14", color="#6028a3", fontcolor="#6028a3"];
   m19 -> m0 [label="Tolerancia a fallos · diap. 16", color="#6028a3", fontcolor="#6028a3"];
   m19 -> m18 [label="Ley de Little · diap. 20", color="#6028a3", fontcolor="#6028a3"];
-  m19 -> m1 [label="Proxy · diap. 43", color="#6028a3", fontcolor="#6028a3"];
-  m19 -> m1 [label="Disponibilidad · diap. 68", color="#6028a3", fontcolor="#6028a3"];
+  m19 -> m1 [label="Disponibilidad · diap. 39", color="#6028a3", fontcolor="#6028a3"];
+  m19 -> m1 [label="Proxy · diap. 44", color="#6028a3", fontcolor="#6028a3"];
   m20 -> m0 [label="Elasticidad · diap. 5", color="#0a7f1d", fontcolor="#0a7f1d"];
   m20 -> m0 [label="Base de datos replicada / réplica… · diap. 6", color="#0a7f1d", fontcolor="#0a7f1d"];
-  m21 -> m19 [label="HAProxy · diap. 5", color="#8e1424", fontcolor="#8e1424"];
   m21 -> m24 [label="Service mesh · diap. 7", color="#8e1424", fontcolor="#8e1424"];
   m21 -> m4 [label="Sesión HTTP · diap. 17", color="#8e1424", fontcolor="#8e1424"];
   m21 -> m18 [label="Percentil de latencia · diap. 35", color="#8e1424", fontcolor="#8e1424"];
@@ -836,7 +835,7 @@ digraph dependencias {
   m23 -> m0 [label="Falacias de la computación distri… · diap. 4", color="#5d7f0a", fontcolor="#5d7f0a"];
   m23 -> m24 [label="Gateway · diap. 4", color="#5d7f0a", fontcolor="#5d7f0a"];
   m23 -> m21 [label="TLS / HTTPS · diap. 5", color="#5d7f0a", fontcolor="#5d7f0a"];
-  m23 -> m19 [label="Sticky sessions · diap. 10", color="#5d7f0a", fontcolor="#5d7f0a"];
+  m23 -> m21 [label="Sticky sessions · diap. 10", color="#5d7f0a", fontcolor="#5d7f0a"];
   m23 -> m16 [label="Docker Compose · diap. 22", color="#5d7f0a", fontcolor="#5d7f0a"];
   m23 -> m4 [label="@Configuration y @Bean · diap. 23", color="#5d7f0a", fontcolor="#5d7f0a"];
   m23 -> m7 [label="RestClient de Spring · diap. 29", color="#5d7f0a", fontcolor="#5d7f0a"];
@@ -860,7 +859,7 @@ digraph dependencias {
   m24 -> m23 [label="Autenticación JWT / OAuth2 · diap. 20", color="#8e148e", fontcolor="#8e148e"];
   m24 -> m3 [label="Dependencias Maven / starters de… · diap. 22", color="#8e148e", fontcolor="#8e148e"];
   m24 -> m14 [label="Publicar un puerto · diap. 22", color="#8e148e", fontcolor="#8e148e"];
-  m24 -> m19 [label="Balanceador de carga · diap. 23", color="#8e148e", fontcolor="#8e148e"];
+  m24 -> m21 [label="Balanceador de carga · diap. 23", color="#8e148e", fontcolor="#8e148e"];
   m24 -> m16 [label="Docker Compose · diap. 23", color="#8e148e", fontcolor="#8e148e"];
   m24 -> m14 [label="Imagen · diap. 24", color="#8e148e", fontcolor="#8e148e"];
   m24 -> m17 [label="ConfigMaps y Secrets de Kubernetes · diap. 24", color="#8e148e", fontcolor="#8e148e"];
@@ -902,9 +901,9 @@ flowchart LR
     m16["<b>Tema 4.4 · compose.qmd</b><br/>salientes: 3 · entrantes: 3"]
     m17["<b>Tema 4.5 · kubernetes.qmd</b><br/>salientes: 10 · entrantes: 5"]
     m18["<b>Tema 5.1 · pruebas-carga.qmd</b><br/>salientes: 0 · entrantes: 6"]
-    m19["<b>Tema 5.2 · arquitecturas.qmd</b><br/>salientes: 8 · entrantes: 7"]
+    m19["<b>Tema 5.2 · arquitecturas.qmd</b><br/>salientes: 9 · entrantes: 1"]
     m20["<b>Tema 5.3 · bd-distribuidas.qmd</b><br/>salientes: 2 · entrantes: 2"]
-    m21["<b>Tema 5.5 · balanceo.qmd</b><br/>salientes: 7 · entrantes: 6"]
+    m21["<b>Tema 5.5 · balanceo.qmd</b><br/>salientes: 6 · entrantes: 12"]
     m22["<b>Tema 5.8 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0"]
     m23["<b>Material complementario · seguridad.qmd</b><br/>salientes: 11 · entrantes: 1"]
     m24["<b>Material complementario · microservicios.qmd</b><br/>salientes: 24 · entrantes: 15"]
@@ -1026,7 +1025,7 @@ flowchart LR
     m12 -->|"Throughput · diap. 47"| m1
     m13 -->|"API REST · diap. 27"| m5
     m13 -->|"Escalabilidad · diap. 28"| m0
-    m13 -->|"Balanceador de carga · diap. 35"| m19
+    m13 -->|"Balanceador de carga · diap. 35"| m21
     m13 -->|"Imagen de contenedor / repositori… · diap. 57"| m14
     m13 -->|"Imagen de contenedor / repositori… · diap. 57"| m14
     m13 -->|"Microservicios · diap. 59"| m1
@@ -1051,7 +1050,7 @@ flowchart LR
     m16 -->|"Configuración de Spring por varia… · diap. 23"| m3
     m16 -->|"Repositorio · diap. 46"| m14
     m17 -->|"Clúster de Kubernetes · diap. 2"| m24
-    m17 -->|"Balanceo de carga / balanceador · diap. 4"| m19
+    m17 -->|"Balanceo de carga / balanceador · diap. 4"| m21
     m17 -->|"Operador de Kubernetes · diap. 5"| m24
     m17 -->|"Aplicación sin estado / con estado · diap. 11"| m9
     m17 -->|"JPA · diap. 22"| m9
@@ -1059,18 +1058,18 @@ flowchart LR
     m17 -->|"TLS / terminación TLS · diap. 23"| m21
     m17 -->|"Elasticidad · diap. 25"| m0
     m17 -->|"Pipeline CI/CD · diap. 31"| m24
-    m17 -->|"Afinidad de sesión · diap. 36"| m19
+    m17 -->|"Afinidad de sesión · diap. 36"| m21
+    m19 -->|"Balanceador de carga · diap. 6"| m21
     m19 -->|"Elasticidad / autoescalado · diap. 7"| m0
     m19 -->|"Sharding · diap. 11"| m0
     m19 -->|"Métricas · diap. 12"| m24
     m19 -->|"JMeter · diap. 14"| m18
     m19 -->|"Tolerancia a fallos · diap. 16"| m0
     m19 -->|"Ley de Little · diap. 20"| m18
-    m19 -->|"Proxy · diap. 43"| m1
-    m19 -->|"Disponibilidad · diap. 68"| m1
+    m19 -->|"Disponibilidad · diap. 39"| m1
+    m19 -->|"Proxy · diap. 44"| m1
     m20 -->|"Elasticidad · diap. 5"| m0
     m20 -->|"Base de datos replicada / réplica… · diap. 6"| m0
-    m21 -->|"HAProxy · diap. 5"| m19
     m21 -->|"Service mesh · diap. 7"| m24
     m21 -->|"Sesión HTTP · diap. 17"| m4
     m21 -->|"Percentil de latencia · diap. 35"| m18
@@ -1082,7 +1081,7 @@ flowchart LR
     m23 -->|"Falacias de la computación distri… · diap. 4"| m0
     m23 -->|"Gateway · diap. 4"| m24
     m23 -->|"TLS / HTTPS · diap. 5"| m21
-    m23 -->|"Sticky sessions · diap. 10"| m19
+    m23 -->|"Sticky sessions · diap. 10"| m21
     m23 -->|"Docker Compose · diap. 22"| m16
     m23 -->|"@Configuration y @Bean · diap. 23"| m4
     m23 -->|"RestClient de Spring · diap. 29"| m7
@@ -1106,7 +1105,7 @@ flowchart LR
     m24 -->|"Autenticación JWT / OAuth2 · diap. 20"| m23
     m24 -->|"Dependencias Maven / starters de… · diap. 22"| m3
     m24 -->|"Publicar un puerto · diap. 22"| m14
-    m24 -->|"Balanceador de carga · diap. 23"| m19
+    m24 -->|"Balanceador de carga · diap. 23"| m21
     m24 -->|"Docker Compose · diap. 23"| m16
     m24 -->|"Imagen · diap. 24"| m14
     m24 -->|"ConfigMaps y Secrets de Kubernetes · diap. 24"| m17
@@ -1298,9 +1297,9 @@ flowchart LR
     linkStyle 157 stroke:#6028a3,color:#6028a3
     linkStyle 158 stroke:#6028a3,color:#6028a3
     linkStyle 159 stroke:#6028a3,color:#6028a3
-    linkStyle 160 stroke:#0a7f1d,color:#0a7f1d
+    linkStyle 160 stroke:#6028a3,color:#6028a3
     linkStyle 161 stroke:#0a7f1d,color:#0a7f1d
-    linkStyle 162 stroke:#8e1424,color:#8e1424
+    linkStyle 162 stroke:#0a7f1d,color:#0a7f1d
     linkStyle 163 stroke:#8e1424,color:#8e1424
     linkStyle 164 stroke:#8e1424,color:#8e1424
     linkStyle 165 stroke:#8e1424,color:#8e1424
