@@ -95,11 +95,6 @@ format:
 
 ## Metodología docente
 
-- El profesor no "**dará clase" a partir del Tema 2.** Todo el material estará disponible como vídeos, presentaciones, ejercicios propuestos y resueltos
-- Se recomienda usar las **últimas versiones** de las **tecnologías, librerías y herramientas** si en los vídeos no aparece la última tecnología disponible
-
----
-
 - **Dedicación a la asignatura:** 6 créditos ECTS corresponden a 180h (58h clase / 122h fuera)
 - **Clase: 58h (29 sesiones de 2h)**
   - Hacer la práctica
