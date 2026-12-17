@@ -150,11 +150,8 @@ format:
 
 ## Evaluación
 
-- **Prácticas: 60%**
-  - Práctica 1: 20%
-  - Práctica 2: 20%
-  - Práctica 3: 20%
-- **Examen: 40%**
+- **Prácticas: 50%**
+- **Examen: 50%**
   - Presencial en fecha oficial
 
 ---
@@ -177,12 +174,12 @@ format:
 ---
 
 - **Examen:**
-  - **Parte práctica:** Programación (todos): 60 % (nota mínima: 5)
+  - **Parte práctica:** Programación (todos) (nota mínima: 5)
   - **Parte teórica:** preguntas cortas o tipo test
     - Se realizarán **3 exámenes parciales** tipo test a lo largo del curso (en horario de clase)
-      - Temas 1 y 2: 10% (nota mínima: 4)
-      - Tema 3: 10% (nota mínima: 4)
-      - Temas 4 y 5: 20% (10% por tema, nota mínima: 4 por tema)
+      - Temas 1 y 2 (nota mínima: 4)
+      - Tema 3 (nota mínima: 4)
+      - Temas 4 y 5 (nota mínima: 4 por tema)
 
 ---
 
