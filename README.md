@@ -825,11 +825,11 @@ digraph dependencias {
   m20 -> m0 [label="Elasticidad · diap. 5", color="#0a7f1d", fontcolor="#0a7f1d"];
   m20 -> m0 [label="Base de datos replicada / réplica… · diap. 6", color="#0a7f1d", fontcolor="#0a7f1d"];
   m21 -> m24 [label="Service mesh · diap. 7", color="#8e1424", fontcolor="#8e1424"];
-  m21 -> m4 [label="Sesión HTTP · diap. 17", color="#8e1424", fontcolor="#8e1424"];
-  m21 -> m18 [label="Percentil de latencia · diap. 35", color="#8e1424", fontcolor="#8e1424"];
-  m21 -> m24 [label="Kubernetes y HPA · diap. 37", color="#8e1424", fontcolor="#8e1424"];
-  m21 -> m17 [label="Pod · diap. 39", color="#8e1424", fontcolor="#8e1424"];
-  m21 -> m24 [label="Réplicas de lectura · diap. 39", color="#8e1424", fontcolor="#8e1424"];
+  m21 -> m4 [label="Sesión HTTP · diap. 25", color="#8e1424", fontcolor="#8e1424"];
+  m21 -> m17 [label="Pod · diap. 42", color="#8e1424", fontcolor="#8e1424"];
+  m21 -> m18 [label="Percentil de latencia · diap. 50", color="#8e1424", fontcolor="#8e1424"];
+  m21 -> m24 [label="Kubernetes y HPA · diap. 52", color="#8e1424", fontcolor="#8e1424"];
+  m21 -> m24 [label="Réplicas de lectura · diap. 54", color="#8e1424", fontcolor="#8e1424"];
   m22 -> m18 [label="Percentiles p95/p99 · diap. 14", color="#285ca3", fontcolor="#285ca3"];
   m23 -> m1 [label="Monolito · diap. 4", color="#5d7f0a", fontcolor="#5d7f0a"];
   m23 -> m0 [label="Falacias de la computación distri… · diap. 4", color="#5d7f0a", fontcolor="#5d7f0a"];
@@ -1071,11 +1071,11 @@ flowchart LR
     m20 -->|"Elasticidad · diap. 5"| m0
     m20 -->|"Base de datos replicada / réplica… · diap. 6"| m0
     m21 -->|"Service mesh · diap. 7"| m24
-    m21 -->|"Sesión HTTP · diap. 17"| m4
-    m21 -->|"Percentil de latencia · diap. 35"| m18
-    m21 -->|"Kubernetes y HPA · diap. 37"| m24
-    m21 -->|"Pod · diap. 39"| m17
-    m21 -->|"Réplicas de lectura · diap. 39"| m24
+    m21 -->|"Sesión HTTP · diap. 25"| m4
+    m21 -->|"Pod · diap. 42"| m17
+    m21 -->|"Percentil de latencia · diap. 50"| m18
+    m21 -->|"Kubernetes y HPA · diap. 52"| m24
+    m21 -->|"Réplicas de lectura · diap. 54"| m24
     m22 -->|"Percentiles p95/p99 · diap. 14"| m18
     m23 -->|"Monolito · diap. 4"| m1
     m23 -->|"Falacias de la computación distri… · diap. 4"| m0

@@ -1288,31 +1288,31 @@
    "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
    "destino": "parte_2/tema_2.2_web/slides/web.qmd",
    "concepto": "Sesión HTTP (HttpSession)",
-   "diapositiva": 17
+   "diapositiva": 25
   },
   {
    "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
    "destino": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
    "concepto": "Percentil de latencia (p95)",
-   "diapositiva": 35
+   "diapositiva": 50
   },
   {
    "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Kubernetes y HPA",
-   "diapositiva": 37
+   "diapositiva": 52
   },
   {
    "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
    "destino": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "concepto": "Pod",
-   "diapositiva": 39
+   "diapositiva": 42
   },
   {
    "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Réplicas de lectura",
-   "diapositiva": 39
+   "diapositiva": 54
   },
   {
    "origen": "parte_5/tema_5.8_observabilidad/slides/observabilidad.qmd",
