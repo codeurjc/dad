@@ -23,7 +23,7 @@ format:
 5. Aplicaciones con estado: StatefulSet y volúmenes · Ingress
 6. Escalado automático y actualizaciones sin parada
 7. Kustomize y despliegue continuo
-8. Ejercicio
+8. Ejercicios
 
 ::: {.ejemplo}
 **Código de los ejemplos**: carpeta [`parte_4/tema_4.5_kubernetes`](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes). Para probarlos basta un clúster local: [kind](https://kind.sigs.k8s.io/), [minikube](https://minikube.sigs.k8s.io/) o el de Docker Desktop.
@@ -597,6 +597,7 @@ Pipeline de ejemplo con GitHub Actions: [`k8s-ejem3/ci/github-actions.yml`](http
 | [k8s-ejem2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem2) | Aplicación con MySQL: StatefulSet, volumen persistente, Service *headless*, Secret e Ingress |
 | [k8s-ejem3](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem3) | HPA, *rolling update*, PDB, apagado ordenado, Kustomize (dev/prod) y pipeline de CI/CD |
 | [k8s-ejer1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejer1) | Solución del ejercicio 1: productor y consumidor con RabbitMQ en Kubernetes |
+| [k8s-ejer2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejer2) | Solución del ejercicio 2: el tablón de anuncios con MySQL, del Compose a Kubernetes |
 
 : {tbl-colwidths="[18,82]"}
 
@@ -606,7 +607,7 @@ docker build -t codeurjc/k8s-ejem1:v1 k8s-ejem1 && kind load docker-image codeur
 kubectl apply -f k8s-ejem1/k8s/
 ```
 
-# Ejercicio
+# Ejercicios
 
 ## Ejercicio 1: colas en Kubernetes (I)
 
@@ -635,6 +636,50 @@ Entrega un script que despliegue el entorno `dev` y compruebe automáticamente q
 
 ::: {.ejemplo}
 **Solución**: [k8s-ejer1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejer1) (inténtalo antes de mirarla)
+:::
+
+## Ejercicio 2: del Compose a Kubernetes (I)
+
+::: {.ejercicio}
+Despliega en Kubernetes el tablón de anuncios con MySQL del [ejercicio 1 del tema 4.3](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.3/ejercicio-1). Parte de su `docker-compose-healthcheck.yml` y traduce **cada** elemento a recursos de Kubernetes.
+:::
+
+```yaml
+services:
+  web:
+    build: .
+    ports: ["8080:8080"]
+    environment: [SPRING_DATASOURCE_URL=jdbc:mysql://db/test, SPRING_DATASOURCE_USERNAME=root, ...]
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: mysql:8.0
+    environment: [MYSQL_ROOT_PASSWORD=password, MYSQL_DATABASE=test]
+    volumes: ["./mysql:/var/lib/mysql"]
+    healthcheck: { test: ["CMD", "mysqladmin", "ping", ...] }
+```
+
+Requisitos:
+
+1. La aplicación se sigue conectando a `jdbc:mysql://db/test`: **sin cambiar** su código ni su configuración
+2. Los datos de MySQL sobreviven a que se borre su pod
+3. Las contraseñas no aparecen en los manifiestos de los contenedores
+4. Dos réplicas de la aplicación, que no arrancan hasta que MySQL está listo
+
+## Ejercicio 2: del Compose a Kubernetes (II)
+
+Haz una tabla con cada elemento del Compose y lo que lo sustituye en Kubernetes, y razona:
+
+* ¿Qué hace en Kubernetes el papel de `build: .`? ¿Y el de `ports`?
+* ¿Por qué el *bind mount* `./mysql` no sirve en un clúster? ¿Deployment o StatefulSet para MySQL?
+* `depends_on` no existe: ¿qué pasa si no haces nada? ¿Qué alternativas hay?
+* La aplicación no tiene Actuator: ¿qué sondas le pones?
+* Con dos réplicas, ¿quién reparte las peticiones entre ellas?
+
+Entrega un script que construya la imagen, despliegue la aplicación y compruebe que un anuncio sigue ahí después de borrar el pod de MySQL.
+
+::: {.ejemplo}
+**Solución**: [k8s-ejer2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejer2) (inténtalo antes de mirarla)
 :::
 
 ## Referencias
