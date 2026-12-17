@@ -29,8 +29,8 @@ format:
 - **Tipo:** Obligatoria
 - **Período de impartición:** Segundo semestre
 - **Créditos:** 6
-  - **Clase:** 29 clases de 2h → 58h
-  - **Trabajo total:** 180h (58h clase / 122h fuera)
+  - **Clase:** 28 clases de 2h → 56h
+  - **Trabajo total:** 180h (56h clase / 124h fuera)
 - **Web:** Aula Virtual
 
 ## Objetivos
@@ -90,27 +90,22 @@ format:
   - Para que tengan una base común y el profesor les pueda guiar
 - **Usando herramientas profesionales**
   - Para estar preparados para el "mundo real"
-- **Entrega por fases**
-  - Para recibir realimentación del profesor a modo de jefe (evaluando los aspectos técnicos) y a modo de cliente/usuario (evaluando las funcionalidades ofrecidas)
 
 ## Metodología docente
 
-- **Dedicación a la asignatura:** 6 créditos ECTS corresponden a 180h (58h clase / 122h fuera)
-- **Clase: 58h (29 sesiones de 2h)**
-  - Hacer la práctica
-  - Evaluación del progreso de la práctica
-  - Preguntar dudas / pedir ayuda
-- **Resto del tiempo: 122h**
-  - Ver los vídeos y las presentaciones
-  - Hacer ejercicios
-  - Hacer la práctica
-  - Estudiar para los exámenes
-
----
-
-- Software necesario: **Google Chrome**, **Visual Studio Code, Java, Eclipse STS, MySQL, Docker y Kubernetes** (en los vídeos se indica cuándo hace falta cada una)
-- Software libre
-- Se recomienda traer el **portátil a clase** (eso facilita trabajar en el aula y en casa)
+- Clases magistrales
+- Proyecto con entrega
+- Prácticas:
+  - Todos los martes comenzando el 9 ó 16 de febrero 
+  - Clases de prácticas en el Laboratorios 2, aula S10
+  - Un enunciado diferente cada día
+  - Opcionales, sirven para fijar lo explicado en el aula de teoría
+- **Software necesario**
+  - Google Chrome
+  - Java
+  - Docker
+  - VSCode o Eclipse STS
+- Tanto el contenido como el software utilizado están bajo licencias tipo "software libre"
 
 ## Temario
 
@@ -140,13 +135,18 @@ format:
 - **Tema 4: Despliegue y actualización de aplicaciones (15 horas de vídeos aprox.)**
   - Tema 4.1: Introducción
   - Tema 4.2: Docker
-  - Tema 4.2.1: Docker Compose
-  - Tema 4.3: Kubernetes
+  - Tema 4.3: Creación de imágenes Docker
+  - Tema 4.4: Docker compose
+  - Tema 4.5: Kubernetes
 
 ---
 
 - **Tema 5: Escalabilidad y tolerancia a fallos (4 horas de vídeos aprox.)**
-  - TODO
+  - Tema 5.1: Pruebas de carga
+  - Tema 5.2: Elasticidad y balanceo
+  - Tema 5.3: Bases de datos distribuidas
+  - Tema 5.4: Balanceo
+  - Tema 5.5: Observabilidad
 
 ## Evaluación
 
