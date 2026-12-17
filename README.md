@@ -4,6 +4,10 @@ En este repositorio se encuentra el código con ejemplos y ejercicios resueltos 
 
 El contenido del repositorio se distribuye bajo licencia [Apache-2.0](https://github.com/codeurjc/dad2425/blob/main/LICENSE).
 
+## Guía de la asignatura
+
+La presentación de la asignatura (datos, metodología, evaluación y calendario del curso 2026/27) está en [`guia/slides/guia.qmd`](guia/slides/guia.qmd).
+
 ## El temario de la asignatura se divide en 5 partes
 
 ### Tema 1: Patrones arquitectónicos de aplicaciones distribuidas

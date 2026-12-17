@@ -1,0 +1,36 @@
+/* Diapositivas con foto de fondo de la guia de la asignatura (en el .odp
+   original eran diapositivas oscuras con el texto en blanco). */
+
+/* Titulo grande a la izquierda, sobre la foto. */
+.reveal .slides section.foto-izquierda h2 {
+  color: #fff;
+  width: 45%;
+  margin-top: 60px;
+  font-size: 2.1em;
+  line-height: 1.25;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Titulo y subtitulo centrados, sobre la foto o sobre fondo negro. */
+.reveal .slides section.foto-centro {
+  text-align: center;
+}
+.reveal .slides section.foto-centro h2 {
+  color: #fff;
+  margin-top: 230px;
+  font-size: 2.4em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+.reveal .slides section.foto-centro p {
+  color: #fff;
+  font-size: 1.3em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Foto arriba y titulo en la banda oscura de abajo. */
+.reveal .slides section.foto-abajo h2 {
+  color: #fff;
+  margin-top: 500px;
+  font-weight: normal;
+  font-size: 1.9em;
+}
