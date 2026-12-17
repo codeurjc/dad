@@ -150,7 +150,7 @@ format:
 
 ## Evaluación
 
-- **Prácticas: 50%**
+- **Práctica obligatoria: 50%**
 - **Examen: 50%**
   - Presencial en fecha oficial
 
@@ -161,15 +161,16 @@ format:
 - Las pruebas superadas **se guardan para la convocatoria extraordinaria**
   - Pero no para cursos posteriores
 - Para aprobar la asignatura en junio se deberán realizar las pruebas no superadas durante la evaluación ordinaria
-- Si las prácticas están incompletas en mayo, se terminarán en la convocatoria extraordinaria
+- Si la práctica está incompleta en mayo, se terminará en la convocatoria extraordinaria
 
 ---
 
-- **Prácticas:**
-  - 3 prácticas (fases de una aplicación)
-  - Defensa de cada práctica en horario de clase (calendario ya fijado)
+- **Práctica obligatoria:**
+  - Una única práctica obligatoria
+  - Defensa de la práctica en horario de clase (calendario ya fijado)
   - Enunciado ya disponible
-  - Nota mínima por práctica: 5
+  - Nota mínima: 5
+- **Prácticas opcionales:** las del calendario, para practicar los conceptos vistos en las clases de teoría. No cuentan para la nota
 
 ---
 
@@ -203,11 +204,11 @@ format:
 | 4 febrero | Tema 1.4: Desarrollo con IA |
 | 9 febrero | Tema 2.1: Spring y Maven + Tema 2.2: Aplicaciones web con Spring |
 | 11 febrero | Tema 2.3: APIs REST con Spring |
-| 16 febrero | Práctica 2: REST |
+| 16 febrero | Práctica opcional: REST |
 | 18 febrero | Tema 2.4: Introducción a las bases de datos + Tema 2.5: Bases de datos SQL en Spring (H2) |
-| 23 febrero | Práctica 3: bases de datos con H2 |
+| 23 febrero | Práctica opcional: bases de datos con H2 |
 | 25 febrero | Tema 4.1: Introducción + Tema 4.2: Docker |
-| 2 marzo | Práctica: Docker |
+| 2 marzo | Práctica opcional: Docker |
 
 : {tbl-colwidths="[18,82]"}
 
@@ -216,15 +217,15 @@ format:
 | Día | Actividades de clase |
 |---|---|
 | 4 marzo | Tema 2.5: Bases de datos SQL en Spring (MySQL) + Tema 2.6: Construcción y despliegue |
-| 9 marzo | Práctica 4: MySQL y despliegue |
+| 9 marzo | Práctica opcional: MySQL y despliegue |
 | 11 marzo | Tema 3.1: Mensajes + Tema 3.2: Arquitecturas dirigidas por eventos |
-| 16 marzo | Práctica 5: RabbitMQ |
+| 16 marzo | Práctica opcional: RabbitMQ |
 | 18 marzo | Tema 4.3: Creación de imágenes Docker + Tema 4.4: Docker Compose |
 | 23 marzo | *Sin clase (Semana Santa)* |
 | 25 marzo | *Sin clase (Semana Santa)* |
-| 30 marzo | Práctica: creación de imágenes Docker y Docker Compose |
+| 30 marzo | Práctica opcional: creación de imágenes Docker y Docker Compose |
 | 1 abril | Tema 5.1: Pruebas de carga + Tema 5.2: Arquitecturas escalables |
-| 6 abril | Práctica: Kubernetes |
+| 6 abril | Práctica opcional: Kubernetes |
 
 : {tbl-colwidths="[18,82]"}
 
@@ -233,11 +234,11 @@ format:
 | Día | Actividades de clase |
 |---|---|
 | 8 abril | Tema 5.3: Separación servidor y base de datos + Tema 5.4: Servidor con caché y base de datos |
-| 13 abril | Práctica: caché |
+| 13 abril | Práctica opcional: caché |
 | 15 abril | Tema 5.5: Balanceadores de carga |
-| 20 abril | Práctica: balanceo de carga |
+| 20 abril | Práctica opcional: balanceo de carga |
 | 22 abril | Tema 5.6: Replicación de bases de datos |
-| 27 abril | Práctica: bases de datos replicadas con Spring |
+| 27 abril | Práctica opcional: bases de datos replicadas con Spring |
 | 29 abril | Tema 5.7: Otras soluciones arquitectónicas + Tema 5.8: Observabilidad en sistemas distribuidos |
 | 4 mayo | **Práctica obligatoria** |
 | 6 mayo | Ejemplos de exámenes |
