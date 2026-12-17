@@ -69,8 +69,8 @@
    "fichero": "parte_4/tema_4.4_compose/slides/compose.qmd"
   },
   {
-   "tema": "4.4",
-   "fichero": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd"
+   "tema": "4.5",
+   "fichero": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd"
   },
   {
    "tema": "5.1",
@@ -350,7 +350,7 @@
   },
   {
    "origen": "material_complementario/microservicios/slides/microservicios.qmd",
-   "destino": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "concepto": "ConfigMaps y Secrets de Kubernetes",
    "diapositiva": 24
   },
@@ -368,7 +368,7 @@
   },
   {
    "origen": "material_complementario/microservicios/slides/microservicios.qmd",
-   "destino": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "concepto": "Rolling update, blue/green, canary",
    "diapositiva": 36
   },
@@ -386,7 +386,7 @@
   },
   {
    "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
-   "destino": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "concepto": "etcd",
    "diapositiva": 49
   },
@@ -404,7 +404,7 @@
   },
   {
    "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
-   "destino": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "concepto": "Control plane de Kubernetes",
    "diapositiva": 66
   },
@@ -1159,55 +1159,55 @@
    "diapositiva": 46
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Clúster de Kubernetes",
    "diapositiva": 2
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
    "concepto": "Balanceo de carga / balanceador",
    "diapositiva": 4
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Operador de Kubernetes",
    "diapositiva": 5
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "parte_2/tema_2.5_db/slides/bd-spring.qmd",
    "concepto": "Aplicación sin estado / con estado",
    "diapositiva": 11
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "parte_2/tema_2.5_db/slides/bd-spring.qmd",
    "concepto": "JPA",
    "diapositiva": 22
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
    "concepto": "TLS / terminación TLS",
    "diapositiva": 23
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "concepto": "Elasticidad",
    "diapositiva": 25
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Pipeline CI/CD (despliegue continuo)",
    "diapositiva": 31
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
    "concepto": "Afinidad de sesión (sticky sessions)",
    "diapositiva": 36
@@ -1304,7 +1304,7 @@
   },
   {
    "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
-   "destino": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "concepto": "Pod",
    "diapositiva": 39
   },
@@ -1327,7 +1327,7 @@
    "diapositiva": 57
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
    "concepto": "TLS / terminación TLS",
    "diapositiva": 23

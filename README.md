@@ -42,8 +42,9 @@ Las transparencias, ejemplos y ejercicios del tema de arquitecturas dirigidas po
 
 * Tema 4.1: Introducción
 * Tema 4.2: Docker
-* Tema 4.2.1: Docker Compose
-* Tema 4.4: Kubernetes ([transparencias, ejemplos y ejercicios](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes))
+* Tema 4.3: Creación de imágenes Docker
+* Tema 4.4: Docker Compose
+* Tema 4.5: Kubernetes ([transparencias, ejemplos y ejercicios](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes))
 
 Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 4](https://github.com/codeurjc/dad2425/tree/main/parte_4)
 
@@ -122,7 +123,7 @@ Después, el tema 1.4 (microservicios) también pasó a [material complementario
 
 ### Cómo se ha hecho
 
-* **Orden del curso**: el de la numeración de los temas (1.1, 1.2... 5.8). Cuando dos mazos comparten número, primero el que viene del material original: el 4.4 de Docker Compose va antes que el 4.4 de Kubernetes. El material complementario queda fuera de ese orden.
+* **Orden del curso**: el de la numeración de los temas (1.1, 1.2... 5.8). El material complementario queda fuera de ese orden.
 * **Lo que se da por sabido**: Java y orientación a objetos, estructuras de datos, redes básicas (IP, TCP, UDP, puertos, cliente/servidor, DNS), terminal de Linux, git y vocabulario general de sistemas (proceso, hilo, memoria...). Todo lo demás cuenta si se usa sin explicar.
 * **Proceso**: primero se extrajo, mazo a mazo, qué conceptos define cada uno y cuáles usa sin definir. Después se cruzó todo en el orden del curso: un concepto sin definir no se anota si un tema anterior ya lo explica. Por último, se revisaron a mano los cruces dudosos y los términos clave se comprobaron en el texto de las diapositivas.
 * **Límites**: el texto de los diagramas SVG sí cuenta, pero el de las imágenes PNG no. Algún concepto puede estar explicado dentro de una imagen, sobre todo en los mazos que vienen de Impress. Además, decidir si una frase "define" un concepto es una cuestión de criterio, así que el informe es una guía para revisar, no una lista cerrada.
@@ -131,10 +132,10 @@ En total hay **272 casos**: **148** conceptos que no se definen en ningún tema,
 
 ### Lo más importante
 
-1. **El tema 1 adelanta tecnología de las partes 2 a 5.** El mazo de DDD (1.3), la parte de fundamentos del 1.1 y el material complementario de microservicios tienen ejemplos con Spring, JPA, Maven, H2, REST, JSON y códigos HTTP, y hablan de Docker Compose, imágenes de contenedor, Kubernetes, transacciones, ACID, consistencia eventual, sagas, balanceadores y caché. Todo eso no se presenta hasta los temas 2.1–2.5, 3.2, 4.2–4.4, 5.2–5.3 y 5.5. Las soluciones posibles son impartirlos después de la parte 2 o añadir al principio de cada uno una diapositiva con lo que se da por sabido y el tema donde se explica.
+1. **El tema 1 adelanta tecnología de las partes 2 a 5.** El mazo de DDD (1.3), la parte de fundamentos del 1.1 y el material complementario de microservicios tienen ejemplos con Spring, JPA, Maven, H2, REST, JSON y códigos HTTP, y hablan de Docker Compose, imágenes de contenedor, Kubernetes, transacciones, ACID, consistencia eventual, sagas, balanceadores y caché. Todo eso no se presenta hasta los temas 2.1–2.5, 3.2, 4.2–4.5, 5.2–5.3 y 5.5. Las soluciones posibles son impartirlos después de la parte 2 o añadir al principio de cada uno una diapositiva con lo que se da por sabido y el tema donde se explica.
 2. **El protocolo HTTP no se explica en ningún tema.** El 2.3.1 define los métodos y los códigos de estado, pero ya se usan antes, en 1.3 y 2.2, y en el material de microservicios. Las cabeceras, `Content-Type` y los tipos MIME, el cuerpo de la petición y de la respuesta y las cookies no se definen nunca, aunque aparecen en 1.3, 1.4, 2.2, 2.3.1 y 2.5, y en el material complementario de seguridad.
 3. **Faltan piezas básicas de Spring Boot.** `application.properties` se usa en 2.2, 2.5 y 2.6, y en el material complementario (microservicios y seguridad), sin presentarse nunca. Tampoco se explican `@SpringBootApplication`, `@RestController` (que aparece desde 2.3.1), `@RequestMapping`, `ResponseEntity` (2.2, 2.3.1 y 2.5) ni `@Scheduled` (1.1 y 3.2).
-4. **YAML no se presenta nunca.** Sin embargo, es el formato de la configuración de Spring Cloud Gateway (material de microservicios), de Docker Compose (4.4) y de los manifiestos de Kubernetes (4.4).
+4. **YAML no se presenta nunca.** Sin embargo, es el formato de la configuración de Spring Cloud Gateway (material de microservicios), de Docker Compose (4.4) y de los manifiestos de Kubernetes (4.5).
 5. **Docker aparece antes de la parte 4.** Hay `docker run`, imágenes o Docker Compose en 2.5, 2.6, 3.1 y 3.2, y en el material complementario (microservicios y seguridad). Docker se explica en 4.2 y Compose en 4.4.
 6. **El material complementario de seguridad da por sabida la criptografía y la seguridad web.** TLS/HTTPS y los certificados, el cifrado, las funciones hash, la criptografía asimétrica, HMAC, Base64, los atributos de las cookies, CORS, CSRF, XSS, SSO y LDAP se usan sin explicar. De TLS, solo la terminación se explica después, en 5.5.
 7. **Las pruebas automáticas no se presentan.** JUnit, MockMvc y los dobles de prueba aparecen en 1.1, 1.3, 2.1 y 2.5, y en el material de seguridad. El material de microservicios enumera los tipos de prueba, pero no explica las herramientas.
@@ -173,10 +174,10 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | @Scheduled (Spring) | ¿Y yo para qué necesito esto? | en ningún tema |
 | ACID | Linealizabilidad: un ejemplo | en un tema posterior: 5.3 (Propiedades ACID) |
 | Transacción | Linealizabilidad: un ejemplo | en un tema posterior: 2.5 (Transacción) |
-| etcd | PACELC | en un tema posterior: 4.4 (Plano de control y nodos de trabajo (kube-apiserver, etcd, scheduler, controller-manager, kubelet, kube-proxy)) |
+| etcd | PACELC | en un tema posterior: 4.5 (Plano de control y nodos de trabajo (kube-apiserver, etcd, scheduler, controller-manager, kubelet, kube-proxy)) |
 | Hash consistente | Particionado | en un tema posterior: 5.5 (Hash consistente (anillo, nodos virtuales)) |
 | Maven | Ejemplos del tema | en un tema posterior: 2.1 (Maven) |
-| Kubernetes | El problema del consenso | en el material complementario: microservicios (Descubrimiento de servicios); en el temario, en 4.4 |
+| Kubernetes | El problema del consenso | en el material complementario: microservicios (Descubrimiento de servicios); en el temario, en 4.5 |
 | Replicación de datos | Caracterización | más adelante en el mismo tema: Tres formas de replicar |
 | Líder (de un clúster) | ¿Caído o lento? | más adelante en el mismo tema: Tres formas de replicar |
 | Consenso | ¿Caído o lento? | más adelante en el mismo tema: El problema del consenso |
@@ -441,7 +442,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Volumen | Introducción | más adelante en el mismo tema: Introducción |
 
 
-#### Tema 4.4 · [`kubernetes.qmd`](parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd)
+#### Tema 4.5 · [`kubernetes.qmd`](parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd)
 
 | Concepto | Primera diapositiva que lo usa | Dónde se define |
 |---|---|---|
@@ -557,10 +558,10 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Balanceador de carga | Descubrimiento de servicios | en un tema posterior: 5.2 (Balanceador de carga) |
 | Docker Compose | Descubrimiento de servicios | en un tema posterior: 4.4 (Docker Compose) |
 | Imagen (de contenedor) | Configuración externalizada | en un tema posterior: 4.2 |
-| ConfigMaps y Secrets de Kubernetes | Configuración externalizada | en un tema posterior: 4.4 (Kubernetes) |
+| ConfigMaps y Secrets de Kubernetes | Configuración externalizada | en un tema posterior: 4.5 (Kubernetes) |
 | Caché | Patrones de resiliencia | en un tema posterior: 5.2 |
 | Operación idempotente | Reintentos: con cuidado | en un tema posterior: 3.2 (en el propio mazo solo se da la clave de idempotencia) |
-| Rolling update, blue/green, canary | Despliegue | en un tema posterior: 4.4 (Rolling update (maxSurge, maxUnavailable)) |
+| Rolling update, blue/green, canary | Despliegue | en un tema posterior: 4.5 (Rolling update (maxSurge, maxUnavailable)) |
 | Observabilidad | Ventajas y costes | más adelante en el mismo tema: Despliegue |
 | CI/CD | ¿Cuándo tiene sentido? | más adelante en el mismo tema: Despliegue |
 | API Gateway | Consultas y transacciones que cruzan servicios | más adelante en el mismo tema: API Gateway |
@@ -653,7 +654,7 @@ digraph dependencias {
     m14 [label=<<b>Tema 4.2 · docker.qmd</b><br/>salientes: 8 · entrantes: 13>, fillcolor="#0a147f"];
     m15 [label=<<b>Tema 4.3 · imagenes-docker.qmd</b><br/>salientes: 8 · entrantes: 0>, fillcolor="#428e14"];
     m16 [label=<<b>Tema 4.4 · compose.qmd</b><br/>salientes: 3 · entrantes: 3>, fillcolor="#a3287a"];
-    m17 [label=<<b>Tema 4.4 · kubernetes.qmd</b><br/>salientes: 10 · entrantes: 5>, fillcolor="#0a7a7f"];
+    m17 [label=<<b>Tema 4.5 · kubernetes.qmd</b><br/>salientes: 10 · entrantes: 5>, fillcolor="#0a7a7f"];
     m18 [label=<<b>Tema 5.1 · pruebas-carga.qmd</b><br/>salientes: 0 · entrantes: 6>, fillcolor="#8e6f14"];
     m19 [label=<<b>Tema 5.2 · arquitecturas.qmd</b><br/>salientes: 8 · entrantes: 7>, fillcolor="#6028a3"];
     m20 [label=<<b>Tema 5.3 · bd-distribuidas.qmd</b><br/>salientes: 2 · entrantes: 2>, fillcolor="#0a7f1d"];
@@ -899,7 +900,7 @@ flowchart LR
     m14["<b>Tema 4.2 · docker.qmd</b><br/>salientes: 8 · entrantes: 13"]
     m15["<b>Tema 4.3 · imagenes-docker.qmd</b><br/>salientes: 8 · entrantes: 0"]
     m16["<b>Tema 4.4 · compose.qmd</b><br/>salientes: 3 · entrantes: 3"]
-    m17["<b>Tema 4.4 · kubernetes.qmd</b><br/>salientes: 10 · entrantes: 5"]
+    m17["<b>Tema 4.5 · kubernetes.qmd</b><br/>salientes: 10 · entrantes: 5"]
     m18["<b>Tema 5.1 · pruebas-carga.qmd</b><br/>salientes: 0 · entrantes: 6"]
     m19["<b>Tema 5.2 · arquitecturas.qmd</b><br/>salientes: 8 · entrantes: 7"]
     m20["<b>Tema 5.3 · bd-distribuidas.qmd</b><br/>salientes: 2 · entrantes: 2"]

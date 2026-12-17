@@ -7,10 +7,10 @@ name: k8s-ejem3
 on:
   push:
     branches: [main]
-    paths: ["parte_4/tema_4.4_kubernetes/k8s-ejem3/**"]
+    paths: ["parte_4/tema_4.5_kubernetes/k8s-ejem3/**"]
 
 env:
-  EJEMPLO: parte_4/tema_4.4_kubernetes/k8s-ejem3
+  EJEMPLO: parte_4/tema_4.5_kubernetes/k8s-ejem3
   IMAGEN: ghcr.io/${{ github.repository_owner }}/k8s-ejem3
 
 jobs:

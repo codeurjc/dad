@@ -1,6 +1,6 @@
 ---
 title: "Kubernetes"
-subtitle: "Tema 4.4 · Desarrollo de Aplicaciones Distribuidas"
+subtitle: "Tema 4.5 · Desarrollo de Aplicaciones Distribuidas"
 institute: "ETSII · Universidad Rey Juan Carlos"
 lang: es
 # Trae su propia diapositiva de contenidos: sin indice automatico.
@@ -26,7 +26,7 @@ format:
 8. Ejercicio
 
 ::: {.ejemplo}
-**Código de los ejemplos**: carpeta [`parte_4/tema_4.4_kubernetes`](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes). Para probarlos basta un clúster local: [kind](https://kind.sigs.k8s.io/), [minikube](https://minikube.sigs.k8s.io/) o el de Docker Desktop.
+**Código de los ejemplos**: carpeta [`parte_4/tema_4.5_kubernetes`](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes). Para probarlos basta un clúster local: [kind](https://kind.sigs.k8s.io/), [minikube](https://minikube.sigs.k8s.io/) o el de Docker Desktop.
 :::
 
 # De Compose a Kubernetes
@@ -119,7 +119,7 @@ Este modelo hace que los ficheros YAML se puedan guardar en Git y aplicar autom�
 ## Ejemplo 1: Deployment
 
 ::: {.ejemplo}
-**[k8s-ejem1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem1)**: aplicación Spring Boot que responde con un mensaje, su versión y el **nombre del pod**.
+**[k8s-ejem1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem1)**: aplicación Spring Boot que responde con un mensaje, su versión y el **nombre del pod**.
 :::
 
 ::: columns
@@ -357,7 +357,7 @@ Una base de datos no es intercambiable: necesita **identidad estable** y **sus d
 ## Ejemplo 2: aplicación con MySQL
 
 ::: {.ejemplo}
-**[k8s-ejem2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem2)**: API de notas (Spring + JPA, 2 réplicas) con MySQL en un StatefulSet.
+**[k8s-ejem2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem2)**: API de notas (Spring + JPA, 2 réplicas) con MySQL en un StatefulSet.
 :::
 
 ::: columns
@@ -523,7 +523,7 @@ spring.lifecycle.timeout-per-shutdown-phase=20s
 ## Ejemplo 3: escalado y actualizaciones
 
 ::: {.ejemplo}
-**[k8s-ejem3](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem3)**: servicio que calcula números primos (CPU) con HPA, *rolling update*, PDB y apagado ordenado.
+**[k8s-ejem3](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem3)**: servicio que calcula números primos (CPU) con HPA, *rolling update*, PDB y apagado ordenado.
 :::
 
 ```bash
@@ -575,7 +575,7 @@ Integrado en `kubectl` (`apply -k`). `configMapGenerator` añade un *hash* al no
 * ***GitOps*** (Argo CD, Flux): el clúster **se sincroniza** con un repositorio de manifiestos; el pipeline solo hace un commit con la nueva etiqueta. Git es la fuente de verdad y queda auditado
 
 ::: {.ejemplo}
-Pipeline de ejemplo con GitHub Actions: [`k8s-ejem3/ci/github-actions.yml`](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem3/ci/github-actions.yml)
+Pipeline de ejemplo con GitHub Actions: [`k8s-ejem3/ci/github-actions.yml`](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem3/ci/github-actions.yml)
 :::
 
 ## Resumen
@@ -593,10 +593,10 @@ Pipeline de ejemplo con GitHub Actions: [`k8s-ejem3/ci/github-actions.yml`](http
 
 | Proyecto | Contenido |
 |---|---|
-| [k8s-ejem1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem1) | Deployment, Service, ConfigMap, Secret, sondas y recursos con una aplicación Spring Boot mínima |
-| [k8s-ejem2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem2) | Aplicación con MySQL: StatefulSet, volumen persistente, Service *headless*, Secret e Ingress |
-| [k8s-ejem3](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem3) | HPA, *rolling update*, PDB, apagado ordenado, Kustomize (dev/prod) y pipeline de CI/CD |
-| [k8s-ejer1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejer1) | Solución del ejercicio 1: productor y consumidor con RabbitMQ en Kubernetes |
+| [k8s-ejem1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem1) | Deployment, Service, ConfigMap, Secret, sondas y recursos con una aplicación Spring Boot mínima |
+| [k8s-ejem2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem2) | Aplicación con MySQL: StatefulSet, volumen persistente, Service *headless*, Secret e Ingress |
+| [k8s-ejem3](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem3) | HPA, *rolling update*, PDB, apagado ordenado, Kustomize (dev/prod) y pipeline de CI/CD |
+| [k8s-ejer1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejer1) | Solución del ejercicio 1: productor y consumidor con RabbitMQ en Kubernetes |
 
 : {tbl-colwidths="[18,82]"}
 
@@ -634,7 +634,7 @@ Comprueba y razona:
 Entrega un script que despliegue el entorno `dev` y compruebe automáticamente que los mensajes llegan.
 
 ::: {.ejemplo}
-**Solución**: [k8s-ejer1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejer1) (inténtalo antes de mirarla)
+**Solución**: [k8s-ejer1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejer1) (inténtalo antes de mirarla)
 :::
 
 ## Referencias
