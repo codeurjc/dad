@@ -1,6 +1,6 @@
 ---
 title: "Balanceo de carga y elasticidad"
-subtitle: "Tema 5.5 · Desarrollo de Aplicaciones Distribuidas"
+subtitle: "Tema 5.4 · Desarrollo de Aplicaciones Distribuidas"
 institute: "ETSII · Universidad Rey Juan Carlos"
 lang: es
 # Trae su propia diapositiva de contenidos: sin indice automatico.
@@ -29,7 +29,7 @@ format:
 11. Ejercicio
 
 ::: {.ejemplo}
-**Código de los ejemplos**: carpeta [`parte_5/tema_5.5_balanceo`](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo) del repositorio de la asignatura.
+**Código de los ejemplos**: carpeta [`parte_5/tema_5.4_balanceo`](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo) del repositorio de la asignatura.
 :::
 
 # ¿Por qué balancear?
@@ -126,7 +126,7 @@ public synchronized Backend choose(List<Backend> healthy, String clientKey) {
 ```
 
 ::: {.ejercicio}
-Este código forma parte de la solución del ejercicio del tema ([balanceo-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejer1)).
+Este código forma parte de la solución del ejercicio del tema ([balanceo-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejer1)).
 :::
 
 ## Hash consistente
@@ -279,7 +279,7 @@ Sin apagado ordenado, **cada vez que el autoescalado quita una instancia** algun
 ## Ejemplo 1: round robin con sesión en memoria
 
 ::: {.ejemplo}
-**[balanceo-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem1)**: tres instancias detrás de HAProxy; cada una cuenta las visitas del usuario en su `HttpSession`.
+**[balanceo-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem1)**: tres instancias detrás de HAProxy; cada una cuenta las visitas del usuario en su `HttpSession`.
 :::
 
 ```java
@@ -348,7 +348,7 @@ Las *sticky sessions* son un parche útil para aplicaciones con estado heredadas
 ## Ejemplo 2: sesión en Redis
 
 ::: {.ejemplo}
-**[balanceo-ejem2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem2)**: el **mismo controlador** que el ejemplo 1, con Spring Session guardando la `HttpSession` en Redis. Round robin, sin *sticky sessions*.
+**[balanceo-ejem2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem2)**: el **mismo controlador** que el ejemplo 1, con Spring Session guardando la `HttpSession` en Redis. Round robin, sin *sticky sessions*.
 :::
 
 ```xml
@@ -451,7 +451,7 @@ Precio: el balanceador **no ve nada** de la petición. Nada de enrutado por ruta
 ## Ejemplo 3: SSL passthrough con HAProxy
 
 ::: {.ejemplo}
-**[balanceo-ejem3](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem3)**: la misma aplicación con los tres modos (`haproxy-passthrough.cfg`, `haproxy-terminacion.cfg`, `haproxy-recifrado.cfg`).
+**[balanceo-ejem3](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem3)**: la misma aplicación con los tres modos (`haproxy-passthrough.cfg`, `haproxy-terminacion.cfg`, `haproxy-recifrado.cfg`).
 :::
 
 ```haproxy
@@ -600,7 +600,7 @@ Con conexiones persistentes (HTTP *keep-alive*, gRPC sobre HTTP/2) un cliente se
 ![](images/elasticidad-simulacion.svg){fig-align="center" width="95%"}
 
 ::: {.small}
-Simulación de [balanceo-ejem4](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem4) (`ElasticitySimulation`): cada réplica atiende 100 pet/s, objetivo 60 % de CPU, las réplicas tardan 2 minutos en estar listas.
+Simulación de [balanceo-ejem4](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem4) (`ElasticitySimulation`): cada réplica atiende 100 pet/s, objetivo 60 % de CPU, las réplicas tardan 2 minutos en estar listas.
 :::
 
 ## Cómo conseguir elasticidad (I): la aplicación
@@ -750,16 +750,16 @@ La elasticidad no es gratis: **instancias sin estado**, buenas **métricas** (te
 
 | Proyecto | Contenido |
 |---|---|
-| [balanceo-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem1) | HAProxy con round robin y con *sticky sessions*; descubrimiento de réplicas por DNS |
-| [balanceo-ejem2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem2) | Sesión en Redis con Spring Session: instancias sin estado |
-| [balanceo-ejem3](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem3) | *SSL passthrough*, terminación y re-cifrado |
-| [balanceo-ejem4](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem4) | Elasticidad: algoritmo de autoescalado, simulación y HPA de Kubernetes |
-| [ejem3-cache-distribuida](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/ejem3-cache-distribuida) | Sesiones compartidas entre instancias con Spring Session JDBC |
-| [ejem3-cache-distribuida2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/ejem3-cache-distribuida2) | Variante con una aplicación de libros y autenticación |
-| [ejem4-haproxy](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/ejem4-haproxy) | Tablón de anuncios detrás de HAProxy, con y sin TLS |
-| [ejem4b-haproxy-ssl-passthrough](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/ejem4b-haproxy-ssl-passthrough) | HAProxy en modo *SSL passthrough* |
+| [balanceo-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem1) | HAProxy con round robin y con *sticky sessions*; descubrimiento de réplicas por DNS |
+| [balanceo-ejem2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem2) | Sesión en Redis con Spring Session: instancias sin estado |
+| [balanceo-ejem3](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem3) | *SSL passthrough*, terminación y re-cifrado |
+| [balanceo-ejem4](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem4) | Elasticidad: algoritmo de autoescalado, simulación y HPA de Kubernetes |
+| [ejem3-cache-distribuida](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/ejem3-cache-distribuida) | Sesiones compartidas entre instancias con Spring Session JDBC |
+| [ejem3-cache-distribuida2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/ejem3-cache-distribuida2) | Variante con una aplicación de libros y autenticación |
+| [ejem4-haproxy](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/ejem4-haproxy) | Tablón de anuncios detrás de HAProxy, con y sin TLS |
+| [ejem4b-haproxy-ssl-passthrough](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/ejem4b-haproxy-ssl-passthrough) | HAProxy en modo *SSL passthrough* |
 | [ejem1-jmeter](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.2_arquitecturas/ejem1-jmeter) (tema 5.2) | HAProxy con caché en memoria y con caché en Redis |
-| [balanceo-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejer1) | Solución del ejercicio 1: balanceador de carga HTTP en Java |
+| [balanceo-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejer1) | Solución del ejercicio 1: balanceador de carga HTTP en Java |
 
 : {tbl-colwidths="[22,78]"}
 
@@ -798,7 +798,7 @@ Para pensar:
 * ¿Qué tendrías que cambiar para soportar **SSL passthrough**?
 
 ::: {.ejemplo}
-**Solución**: [balanceo-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejer1) (inténtalo antes de mirarla)
+**Solución**: [balanceo-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejer1) (inténtalo antes de mirarla)
 :::
 
 ## Referencias

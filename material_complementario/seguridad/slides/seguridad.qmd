@@ -464,7 +464,7 @@ Contraseñas de BD, secretos de clientes OAuth, claves de APIs, certificados...
 
 ## Otras defensas
 
-* **TLS en todas partes**: HTTPS hacia fuera; dentro, mTLS o al menos TLS (tema 5.5: terminación y *passthrough*)
+* **TLS en todas partes**: HTTPS hacia fuera; dentro, mTLS o al menos TLS (tema 5.4: terminación y *passthrough*)
 * **Limitar el consumo**: *rate limiting* en el gateway, tamaño máximo de peticiones, paginación obligatoria
 * **Validar todas las entradas** (`@Valid`), y consultas parametrizadas (inyección SQL)
 * **DTOs** de entrada y salida: no aceptar ni devolver campos que no tocan (asignación masiva)

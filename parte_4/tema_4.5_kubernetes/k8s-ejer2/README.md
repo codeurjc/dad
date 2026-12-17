@@ -53,4 +53,4 @@ Decisiones:
   arrancar y Kubernetes la reinicia hasta que la base de datos está lista, pero los reinicios
   ensucian los registros y retrasan el arranque (*back-off*)
 * **Dos réplicas** de la aplicación: el `Service` reparte las peticiones entre ellas sin necesidad
-  de un balanceador aparte (tema 5.5)
+  de un balanceador aparte (tema 5.4)

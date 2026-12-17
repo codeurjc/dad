@@ -35,11 +35,11 @@ hs_err_pid*
 .vscode
 
 **/mysql
-parte_5/tema_5.5_balanceo/ejem4-haproxy/mydomain.pem
-parte_5/tema_5.5_balanceo/ejem4-haproxy/mydomain.key
+parte_5/tema_5.4_balanceo/ejem4-haproxy/mydomain.pem
+parte_5/tema_5.4_balanceo/ejem4-haproxy/mydomain.key
 .gitignore
-parte_5/tema_5.5_balanceo/ejem4-haproxy/mydomain.crt
-parte_5/tema_5.5_balanceo/ejem4-haproxy/mydomain.csr
+parte_5/tema_5.4_balanceo/ejem4-haproxy/mydomain.crt
+parte_5/tema_5.4_balanceo/ejem4-haproxy/mydomain.csr
 
 # Quarto: transparencias generadas
 **/slides/*.html

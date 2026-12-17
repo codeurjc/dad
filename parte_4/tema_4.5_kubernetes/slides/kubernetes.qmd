@@ -434,7 +434,7 @@ spec:
 ```
 :::
 ::: {.column width="50%"}
-* Necesita un **controlador** instalado (NGINX, Traefik, HAProxy, Envoy...): es un balanceador (tema 5.5) configurado automáticamente
+* Necesita un **controlador** instalado (NGINX, Traefik, HAProxy, Envoy...): es un balanceador (tema 5.4) configurado automáticamente
 * `minikube addons enable ingress`
 * TLS: sección `tls` con un Secret con el certificado (o **cert-manager** con Let's Encrypt)
 * Su sucesor es la **Gateway API** (`Gateway`, `HTTPRoute`), más expresiva y ya estable
@@ -471,7 +471,7 @@ spec:
 ```
 :::
 ::: {.column width="45%"}
-* Es la **elasticidad** del tema 5.5, hecha por la plataforma
+* Es la **elasticidad** del tema 5.4, hecha por la plataforma
 * El % se calcula sobre los **requests**
 * Solo funciona bien si la aplicación es **sin estado** y arranca rápido
 * `behavior` para no subir y bajar continuamente (ventana de estabilización)
@@ -629,7 +629,7 @@ Comprueba y razona:
 
 * Borra el pod de RabbitMQ: ¿se pierden los mensajes en cola? ¿Qué hacen mientras el productor y los consumidores?
 * Escala el consumidor a 3 réplicas: ¿cómo se reparten los mensajes? ¿Qué ve cada navegador en la página web?
-* La página usa un **WebSocket**: ¿hace falta afinidad de sesión (*sticky sessions*, tema 5.5) en el Ingress?
+* La página usa un **WebSocket**: ¿hace falta afinidad de sesión (*sticky sessions*, tema 5.4) en el Ingress?
 * ¿Tendría sentido un HPA para el consumidor? ¿Qué métrica usarías: CPU o la longitud de la cola?
 
 Entrega un script que despliegue el entorno `dev` y compruebe automáticamente que los mensajes llegan.

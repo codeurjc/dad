@@ -143,10 +143,11 @@ format:
 
 - **Tema 5: Escalabilidad y tolerancia a fallos (4 horas de vídeos aprox.)**
   - Tema 5.1: Pruebas de carga
-  - Tema 5.2: Elasticidad y balanceo
-  - Tema 5.3: Bases de datos distribuidas
-  - Tema 5.4: Balanceo
-  - Tema 5.5: Observabilidad
+  - Tema 5.2: Arquitecturas escalables
+  - Tema 5.3: Replicación de bases de datos
+  - Tema 5.4: Balanceo de carga y elasticidad
+  - Tema 5.5: Bases de datos distribuidas
+  - Tema 5.8: Observabilidad
 
 ## Evaluación
 
@@ -233,13 +234,13 @@ format:
 
 | Día | Actividades de clase |
 |---|---|
-| 8 abril | Tema 5.3: Separación servidor y base de datos + Tema 5.4: Servidor con caché y base de datos |
+| 8 abril | Tema 5.2: Arquitecturas escalables (separación de servidor y base de datos, caché) |
 | 13 abril | Práctica opcional: caché |
-| 15 abril | Tema 5.5: Balanceadores de carga |
+| 15 abril | Tema 5.4: Balanceo de carga y elasticidad |
 | 20 abril | Práctica opcional: balanceo de carga |
-| 22 abril | Tema 5.6: Replicación de bases de datos |
+| 22 abril | Tema 5.3: Replicación de bases de datos |
 | 27 abril | Práctica opcional: bases de datos replicadas con Spring |
-| 29 abril | Tema 5.7: Otras soluciones arquitectónicas + Tema 5.8: Observabilidad en sistemas distribuidos |
+| 29 abril | Otras soluciones arquitectónicas (tema 5.2) + Tema 5.8: Observabilidad en sistemas distribuidos |
 | 4 mayo | **Práctica obligatoria** |
 | 6 mayo | Ejemplos de exámenes |
 | 11 mayo | **Práctica obligatoria** |

@@ -10,7 +10,7 @@
   <text x="200" y="135" class="c">Cookie: JSESSIONID=8F3A</text>
   <text x="30" y="250" class="n">✔ Revocar es inmediato (borrar la sesión)</text>
   <text x="30" y="275" class="n">✔ La cookie no lleva información</text>
-  <text x="30" y="300" class="n">✘ Estado compartido o sticky sessions (tema 5.5)</text>
+  <text x="30" y="300" class="n">✘ Estado compartido o sticky sessions (tema 5.4)</text>
   <text x="30" y="325" class="n">✘ Un acceso al almacén en cada petición</text>
   <text x="30" y="350" class="n">✘ Cookies → hay que protegerse del CSRF</text>
   <line x1="500" y1="20" x2="500" y2="360" stroke="#ddd" stroke-width="2"/>
