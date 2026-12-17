@@ -167,7 +167,7 @@ format:
 
 - **Práctica obligatoria:**
   - Una única práctica obligatoria
-  - Defensa de la práctica en horario de clase (calendario ya fijado)
+  - Se entrega a través del Aula Virtual
   - Enunciado ya disponible
   - Nota mínima: 5
 - **Prácticas opcionales:** las del calendario, para practicar los conceptos vistos en las clases de teoría. No cuentan para la nota
