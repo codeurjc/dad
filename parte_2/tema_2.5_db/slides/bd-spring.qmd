@@ -2382,7 +2382,7 @@ ejem18
 
 - La serialización por defecto en SpringBoot \> 1 no es muy adecuada, se puede implementar un conversión a JSON personalizada
 
-## 
+---
 
 ::: {.etiqueta-ejemplo}
 ejem19

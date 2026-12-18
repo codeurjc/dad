@@ -219,7 +219,7 @@ Creación de imágenes
 
 [https://docs.docker.com/build/building/multi-stage/](https://docs.docker.com/build/building/multi-stage/)
 
-## 
+---
 
 ```
 # Imagen base para el contenedor de compilación
@@ -294,7 +294,7 @@ Creación de imágenes
 
 ![](images/p024-out-24_2.jpg){width=94%}
 
-## 
+---
 
 ```
 # Imagen base para el contenedor de compilación
