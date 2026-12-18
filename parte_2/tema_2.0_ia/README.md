@@ -10,3 +10,9 @@ quarto render ia.qmd     # genera ia.html
 ```
 
 La carpeta `original/`, que no se versiona, guarda la exportación original (HTML y PDF) y las herramientas de conversión.
+
+## Ejemplos
+
+| Proyecto | Contenido |
+|---|---|
+| [ia-ejem1-multiagente](ia-ejem1-multiagente) | Planificador, arquitecto y revisor de Claude Code diseñan la arquitectura de un gestor de VMs de un centro de datos (solo la arquitectura, sin código) |

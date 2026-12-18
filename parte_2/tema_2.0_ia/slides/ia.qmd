@@ -3199,6 +3199,83 @@ Claude Code: `.claude/agents/`. OpenCode: `.opencode/agent/`. GitHub Copilot: `.
 Así se define un agente en Claude Code: un fichero Markdown en .claude/agents con una cabecera y las instrucciones. OpenCode y GitHub Copilot usan ficheros muy parecidos en sus carpetas. La description es lo más importante: el agente principal la lee para decidir cuándo delegar, así que tiene que decir para qué sirve y cuándo usarlo. En tools se limitan las herramientas: este revisor puede leer, buscar y ejecutar los tests, pero no editar. En model se elige el modelo: uno barato para tareas mecánicas y el mejor para planificar o revisar. Y como está en el repositorio, todo el equipo trabaja con los mismos agentes.
 :::
 
+## Ejemplo: la arquitectura de un gestor de VMs
+
+[**Bloque 8** · Desarrollo multiagente]{.kicker}
+
+:::: d-split
+::: d-file
+``` {.text code-line-numbers="false" filename="ia-ejem1-multiagente/"}
+├── AGENTS.md        normas y flujo de trabajo
+├── CLAUDE.md        importa AGENTS.md
+├── PROMPT.md        el encargo y la petición
+├── .claude/
+│   ├── agents/
+│   │   ├── planificador.md
+│   │   ├── arquitecto.md
+│   │   └── revisor.md
+│   ├── skills/
+│   │   ├── adr/SKILL.md
+│   │   └── diagramas-c4/SKILL.md
+│   ├── commands/arquitectura.md
+│   └── settings.json
+└── docs/            aquí aparece el resultado
+```
+:::
+
+::: d-steps
+1. **Planificador** (sonnet): del encargo a requisitos, casos de uso y atributos de calidad medibles → `docs/plan.md`
+2. **Arquitecto** (opus): diagramas C4, datos, REST y mensajes, despliegue en Kubernetes y un ADR por decisión → `docs/arquitectura.md` y `docs/adr/`
+3. **Revisor** (sonnet): comprueba la arquitectura contra el plan y da un veredicto → `docs/revision.md`
+4. Si hay problemas **bloqueantes**, el arquitecto corrige y el revisor vuelve a revisar (dos vueltas como mucho)
+:::
+::::
+
+::: sources
+Ejemplo: [ia-ejem1-multiagente](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.0_ia/ia-ejem1-multiagente). No se implementa nada: el resultado son documentos Markdown con diagramas Mermaid
+:::
+
+::: notes
+Un ejemplo completo para verlo funcionar en clase. El encargo es VMDC, una aplicación para gestionar las máquinas virtuales de un centro de datos: unos 200 servidores físicos y 5000 VMs, usuarios con proyectos y cuotas, crear, parar y migrar VMs, auditoría y métricas. No se implementa nada: solo queremos la arquitectura. La carpeta tiene todo lo necesario: el AGENTS.md con las normas y el flujo de trabajo, un CLAUDE.md que lo importa porque Claude Code lee ese nombre, los tres agentes, dos skills que fijan el formato de las decisiones y de los diagramas, un comando y el prompt. El planificador convierte el encargo en requisitos y atributos de calidad medibles, sin elegir tecnologías. El arquitecto diseña con las tecnologías de la asignatura y deja cada decisión en un ADR. El revisor, que no ha visto cómo pensó el arquitecto, comprueba la arquitectura contra el plan. Si encuentra problemas bloqueantes, el arquitecto los corrige y el revisor vuelve a mirar, como mucho dos veces.
+:::
+
+## Ejemplo: cómo se ejecuta
+
+[**Bloque 8** · Desarrollo multiagente]{.kicker}
+
+:::: d-split
+::: d-file
+``` {.text code-line-numbers="false" filename="PROMPT.md (final)"}
+Trabaja como dice AGENTS.md, usando los subagentes
+del proyecto:
+
+1. Lanza el subagente planificador para que escriba
+   docs/plan.md a partir de este encargo.
+2. Lanza el subagente arquitecto para que escriba
+   docs/arquitectura.md y los ADR en docs/adr/.
+3. Lanza el subagente revisor para que escriba
+   docs/revision.md.
+4. Si la revisión tiene problemas bloqueantes, vuelve
+   a lanzar el arquitecto para que los corrija y
+   después el revisor. Como mucho, dos vueltas.
+
+No escribas tú ningún documento de docs/.
+```
+:::
+
+::: d-steps
+1. En la carpeta del ejemplo, abre **claude**
+2. Escribe **/arquitectura** (o pega PROMPT.md)
+3. Mira cómo se lanza cada subagente y qué ficheros aparecen en `docs/`
+4. Lee las **preguntas abiertas** del plan: lo que el encargo no dice y la IA no puede adivinar
+5. Lee la revisión: ¿estás de acuerdo con el revisor? Para repetirlo, `git clean -fdx docs/`
+:::
+::::
+
+::: notes
+Para ejecutarlo: abrid Claude Code en la carpeta del ejemplo y escribid /arquitectura, que le pide que lea y siga PROMPT.md; también se puede pegar el prompt. Aquí se ve el final del prompt: el agente principal solo coordina y lanza los subagentes en orden. Tarda unos minutos. Mientras tanto, fijaos en tres cosas: cada subagente trabaja con su contexto y solo devuelve un resumen; se comunican por los ficheros de docs, no por el chat; y el revisor encuentra cosas que el arquitecto no vio, porque no comparte su contexto. Al final, leed las preguntas abiertas del plan: son lo que habría que preguntar al cliente, y es donde más se nota que el agente no puede adivinar lo que nadie le ha dicho. Y leed la revisión con ojo crítico: el que firma la arquitectura sois vosotros.
+:::
+
 ## Recomendaciones (I)
 
 [**Bloque 8** · Desarrollo multiagente]{.kicker}
