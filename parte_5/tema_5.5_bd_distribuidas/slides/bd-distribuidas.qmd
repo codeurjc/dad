@@ -405,33 +405,154 @@ Si ni a → b ni b → a, los eventos son **concurrentes** (a ∥ b): ninguno pu
 No importa la hora a la que pasaron: importa **si uno pudo saber del otro**. Esta es la noción de orden que necesitan los sistemas distribuidos.
 :::
 
-## Relojes de Lamport y relojes vectoriales
+## Relojes lógicos: el escenario
 
 ![](images/relojes.svg){fig-align="center" width="95%"}
 
-## Ejemplo 1: los dos relojes en Java
+Tres procesos (A, B y C), cuatro eventos locales y dos mensajes. En las siguientes diapositivas vemos **cómo se calcula** cada valor de L y de [..].
 
-::: {.ejemplo}
-**[fund-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_bd_distribuidas/fund-ejem1)**: `LamportClock`, `VectorClock` y la simulación del diagrama anterior.
+## Reloj de Lamport: cómo se construye
+
+Cada proceso guarda **un único contador** `L`, que empieza en 0. Solo cambia cuando el proceso hace algo:
+
+1. **Evento local**: `L = L + 1`
+2. **Envío de un mensaje**: `L = L + 1`, y el mensaje lleva ese valor `t = L`
+3. **Recepción de un mensaje con `t`**: `L = max(L, t) + 1`
+
+::: {.callout-note}
+`L` no mide el tiempo: entre dos eventos no cambia, aunque pasen horas. Lo único que garantiza es que **cada evento tiene un valor mayor que todo lo que el proceso ya ha visto**, suyo o de otros.
 :::
+
+## Reloj de Lamport: paso a paso
+
+| Evento | Proceso | Qué pasa | Cálculo | L |
+|---|---|---|---|---|
+| a1 | A | envía m1 | 0 + 1 | **1** (m1 lleva t = 1) |
+| b1 | B | evento local | 0 + 1 | **1** |
+| c1 | C | evento local | 0 + 1 | **1** |
+| b2 | B | recibe m1 (t = 1) | max(1, 1) + 1 | **2** |
+| b3 | B | envía m2 | 2 + 1 | **3** (m2 lleva t = 3) |
+| c2 | C | recibe m2 (t = 3) | max(1, 3) + 1 | **4** |
+
+: {tbl-colwidths="[12,12,26,25,25]"}
+
+::: {.callout-tip}
+**¿Y si B no hubiera tenido b1?** Al recibir m1, B tendría L = 0 y b2 valdría max(0, 1) + 1 = **2**: lo mismo. Y si B hubiera hecho 5 eventos antes, valdría max(5, 1) + 1 = **6**. El `max` hace que la recepción quede siempre **por encima del envío**, pero `L` no cuenta cuántos eventos hubo ni de quién.
+:::
+
+## Reloj de Lamport en Java
 
 ::: columns
-::: {.column width="45%"}
-```java
-// Lamport: un contador por proceso
-public synchronized long receive(long remote) {
-    time = Math.max(time, remote) + 1;
-    return time;
-}
-```
-
-* a → b ⇒ L(a) < L(b)
-* Pero L(a) < L(b) **no** implica a → b
-* Útil para un **orden total** coherente (desempatando por id de proceso)
-:::
 ::: {.column width="55%"}
 ```java
-// Vectorial: un contador por CADA proceso
+public class LamportClock {
+
+    private long time;
+
+    // evento local
+    public synchronized long tick() {
+        return ++time;
+    }
+
+    // envío
+    public synchronized long send() {
+        return ++time;
+    }
+
+    // recepción
+    public synchronized long receive(long remoteTime) {
+        time = Math.max(time, remoteTime) + 1;
+        return time;
+    }
+
+    public synchronized long time() {
+        return time;
+    }
+}
+```
+:::
+::: {.column width="45%"}
+```java
+LamportClock la = new LamportClock();
+LamportClock lb = new LamportClock();
+
+long a1 = la.send();      // 1
+long b1 = lb.tick();      // 1
+long b2 = lb.receive(a1); // 2
+long b3 = lb.send();      // 3
+```
+
+* Si a → b, entonces L(a) < L(b)
+* Pero L(a) < L(b) **no** implica a → b: c1 (1) y b3 (3) son **concurrentes**
+* Desempatando por id de proceso da un **orden total** coherente con "ocurre antes"
+:::
+:::
+
+## Reloj vectorial: cómo se construye
+
+Con N procesos, cada proceso `i` guarda un **vector de N contadores**, todos a 0:
+
+* `V[i]`: cuántos eventos ha hecho **él mismo**
+* `V[k]`: cuántos eventos de `k` **conoce** (directamente o a través de otros)
+
+Reglas para el proceso `i`:
+
+1. **Evento local**: `V[i] = V[i] + 1`
+2. **Envío**: `V[i] = V[i] + 1`, y el mensaje lleva **el vector entero**
+3. **Recepción de un mensaje con `W`**: `V[k] = max(V[k], W[k])` para cada `k`, y después `V[i] = V[i] + 1`
+
+::: {.callout-note}
+A diferencia de Lamport, cada proceso solo incrementa **su** componente. Las demás solo crecen al recibir mensajes: el vector resume **qué sabe** el proceso de cada uno de los demás.
+:::
+
+## Reloj vectorial: paso a paso
+
+| Evento | Proceso | Qué pasa | Cálculo | V = [A, B, C] |
+|---|---|---|---|---|
+| a1 | A | envía m1 | A + 1 | **[1, 0, 0]** (viaja en m1) |
+| b1 | B | evento local | B + 1 | **[0, 1, 0]** |
+| c1 | C | evento local | C + 1 | **[0, 0, 1]** |
+| b2 | B | recibe m1 = [1, 0, 0] | max([0, 1, 0], [1, 0, 0]) = [1, 1, 0]; B + 1 | **[1, 2, 0]** |
+| b3 | B | envía m2 | B + 1 | **[1, 3, 0]** (viaja en m2) |
+| c2 | C | recibe m2 = [1, 3, 0] | max([0, 0, 1], [1, 3, 0]) = [1, 3, 1]; C + 1 | **[1, 3, 2]** |
+
+: {tbl-colwidths="[10,10,22,38,20]"}
+
+::: {.callout-tip}
+**¿Y si B no hubiera tenido b1?** Ahora sí cambia: b2 valdría max([0, 0, 0], [1, 0, 0]) + B = **[1, 1, 0]**. El vector sí cuenta los eventos: B ha hecho uno (b2) y conoce uno de A (a1).
+:::
+
+## Comparar relojes vectoriales
+
+* V ≤ W si **todas** las componentes de V son ≤ que las de W
+* V < W si V ≤ W y son distintos. Entonces el evento de V **ocurre antes** que el de W
+* Si ni V ≤ W ni W ≤ V, los eventos son **concurrentes**
+
+| Eventos | Vectores | Resultado |
+|---|---|---|
+| a1 y c2 | [1, 0, 0] y [1, 3, 2] | todas ≤ → a1 **ocurre antes** que c2 (a través de m1 y m2) |
+| b1 y b3 | [0, 1, 0] y [1, 3, 0] | todas ≤ → b1 **ocurre antes** que b3 (mismo proceso) |
+| c1 y b3 | [0, 0, 1] y [1, 3, 0] | C: 1 > 0, pero A: 0 < 1 → **concurrentes** |
+
+: {tbl-colwidths="[16,30,54]"}
+
+::: {.callout-important}
+Lamport da 1 < 3 para c1 y b3, pero **no puede saber** que son concurrentes. El vector sí: a → b **si y solo si** V(a) < V(b).
+:::
+
+## Reloj vectorial en Java
+
+::: columns
+::: {.column width="50%"}
+```java
+/** Evento local (o envío) en el proceso i. */
+public VectorClock tick(int i) {
+    long[] c = counters.clone();
+    c[i]++;
+    return new VectorClock(c);
+}
+
+/** Recepción en el proceso i de un mensaje con reloj "remote". */
 public VectorClock merge(int i, VectorClock remote) {
     long[] c = new long[counters.length];
     for (int k = 0; k < c.length; k++) {
@@ -441,17 +562,64 @@ public VectorClock merge(int i, VectorClock remote) {
     return new VectorClock(c);
 }
 ```
+:::
+::: {.column width="50%"}
+```java
+public Order compareTo(VectorClock other) {
+    boolean less = false;
+    boolean greater = false;
+    for (int k = 0; k < counters.length; k++) {
+        if (counters[k] < other.counters[k]) {
+            less = true;
+        } else if (counters[k] > other.counters[k]) {
+            greater = true;
+        }
+    }
+    if (less && greater) {
+        return Order.CONCURRENT;
+    }
+    if (less) {
+        return Order.BEFORE;
+    }
+    if (greater) {
+        return Order.AFTER;
+    }
+    return Order.EQUAL;
+}
+```
+:::
+:::
 
-* a → b ⇔ V(a) < V(b)
-* Si no son comparables: **concurrentes**
-* Detecta **conflictos** de escritura (Dynamo, Riak)
+`VectorClock` es **inmutable**: cada operación devuelve un reloj nuevo, así que el valor que viaja en un mensaje no cambia después.
+
+## Ejemplo 1: los dos relojes en Java
+
+::: {.ejemplo}
+**[fund-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_bd_distribuidas/fund-ejem1)**: `LamportClock`, `VectorClock` y la simulación del escenario, con tests.
 :::
-:::
+
+```java
+va = va.tick(a);  long a1 = la.send();  VectorClock m1 = va;  // a1: envía m1
+vb = vb.tick(b);  long b1 = lb.tick();  VectorClock vb1 = vb;  // b1: evento local
+vc = vc.tick(c);  long c1 = lc.tick();  VectorClock vc1 = vc;  // c1: evento local
+vb = vb.merge(b, m1);  long b2 = lb.receive(a1); VectorClock vb2 = vb; // b2: recibe m1
+vb = vb.tick(b);  long b3 = lb.send();  VectorClock m2 = vb;  // b3: envía m2
+vc = vc.merge(c, m2);  long c2 = lc.receive(b3); VectorClock vc2 = vc; // c2: recibe m2
+```
 
 ```text
-a1 vs c2: BEFORE      -> a1 ocurre antes que c2 (a través de m1 y m2)
+a1  L=1  V=[1, 0, 0]
+b1  L=1  V=[0, 1, 0]
+c1  L=1  V=[0, 0, 1]
+b2  L=2  V=[1, 2, 0]
+b3  L=3  V=[1, 3, 0]
+c2  L=4  V=[1, 3, 2]
+
+a1 vs c2: BEFORE  -> a1 ocurre antes que c2 (a través de m1 y m2)
 c1 vs b3: CONCURRENT  -> aunque Lamport dé 1 < 3: Lamport ordena, pero no detecta la concurrencia
 ```
+
+* Lamport: **un número**, barato; sirve para un orden total. Vectorial: **N números**, detecta **conflictos** de escritura (Dynamo, Riak)
 
 # Consistencia
 

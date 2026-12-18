@@ -19,14 +19,17 @@ public class LamportClock {
 
 	private long time;
 
+	// evento local
 	public synchronized long tick() {
 		return ++time;
 	}
 
+	// envío
 	public synchronized long send() {
 		return ++time;
 	}
 
+	// recepción
 	public synchronized long receive(long remoteTime) {
 		time = Math.max(time, remoteTime) + 1;
 		return time;
