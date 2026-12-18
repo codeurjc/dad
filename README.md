@@ -117,7 +117,7 @@ También ese día, el contenido del tema 1.5 (fundamentos: fallos, relojes, cons
 
 Después, el tema 1.4 (microservicios) también pasó a [material complementario](material_complementario/microservicios): quedan 24 presentaciones en el temario. Su tabla va al apartado del material complementario. Los dos conceptos que 1.1 y 1.2 tomaban de él como tema posterior (Kubernetes y CI/CD) constan ahora como del material complementario; Kubernetes, además, se explica en el 4.4. Otros temas lo usaban como tema anterior: Idempotencia (3.1), Proyecciones CQRS (3.2), Kubernetes (4.1), Contenedor (4.3), Clúster y operador de Kubernetes y pipeline CI/CD (4.4), Métricas (5.2), y Service mesh, Kubernetes y HPA y réplicas de lectura (5.5). Parte de esos conceptos se explica también en otro tema del temario (Kubernetes en 4.4, los contenedores en 4.2 y la idempotencia en 3.2); el resto queda solo en el material complementario. El informe no se ha rehecho para esos casos, pero el diagrama de dependencias conserva los enlaces.
 
-El 17 de diciembre de 2026 se renumeraron las partes 4 y 5. Kubernetes pasó del 4.4 al 4.5. En la parte 5, el balanceo de carga salió del 5.2 (lo que el 5.5 no tenía se llevó allí), la replicación de bases de datos salió del 5.2 a un tema nuevo, el 5.3, el balanceo pasó al 5.4 y las bases de datos distribuidas al 5.5: quedan 25 presentaciones en el temario. El 18 de diciembre, observabilidad pasó del 5.8 al 5.6. Los párrafos anteriores conservan la numeración de su fecha.
+El 17 de diciembre de 2026 se renumeraron las partes 4 y 5. Kubernetes pasó del 4.4 al 4.5. En la parte 5, el balanceo de carga salió del 5.2 (lo que el 5.5 no tenía se llevó allí), la replicación de bases de datos salió del 5.2 a un tema nuevo, el 5.3, el balanceo pasó al 5.4 y las bases de datos distribuidas al 5.5: quedan 25 presentaciones en el temario. El 18 de diciembre, observabilidad pasó del 5.8 al 5.6, y la parte de fundamentos del 1.1 (de «Modelos de fallo y de red» al final, con sus ejemplos y su ejercicio) pasó al final del 5.5. Los conceptos de esa parte que se usaban antes de definirse se cuentan ahora en el 5.5; los que el 5.5 ya define antes (ACID) o que se definen en temas anteriores (transacción, etcd, hash consistente, Maven, Kubernetes, replicación asíncrona) dejan de ser casos. Los párrafos anteriores conservan la numeración de su fecha.
 
 ### Cómo se ha hecho
 
@@ -126,24 +126,24 @@ El 17 de diciembre de 2026 se renumeraron las partes 4 y 5. Kubernetes pasó del
 * **Proceso**: primero se extrajo, mazo a mazo, qué conceptos define cada uno y cuáles usa sin definir. Después se cruzó todo en el orden del curso: un concepto sin definir no se anota si un tema anterior ya lo explica. Por último, se revisaron a mano los cruces dudosos y los términos clave se comprobaron en el texto de las diapositivas.
 * **Límites**: el texto de los diagramas SVG sí cuenta, pero el de las imágenes PNG no. Algún concepto puede estar explicado dentro de una imagen, sobre todo en los mazos que vienen de Impress. Además, decidir si una frase "define" un concepto es una cuestión de criterio, así que el informe es una guía para revisar, no una lista cerrada.
 
-En total hay **271 casos**: **147** conceptos que no se definen en ningún tema, **75** que se definen en un tema posterior al primero que los usa, **3** que solo se explican en el material complementario y **46** que se usan antes de definirse dentro del mismo mazo.
+En total hay **266 casos**: **147** conceptos que no se definen en ningún tema, **73** que se definen en un tema posterior al primero que los usa, **2** que solo se explican en el material complementario y **44** que se usan antes de definirse dentro del mismo mazo.
 
 ### Lo más importante
 
-1. **El tema 1 adelanta tecnología de las partes 2 a 5.** El mazo de DDD (1.3), la parte de fundamentos del 1.1 y el material complementario de microservicios tienen ejemplos con Spring, JPA, Maven, H2, REST, JSON y códigos HTTP, y hablan de Docker Compose, imágenes de contenedor, Kubernetes, transacciones, ACID, consistencia eventual, sagas, balanceadores y caché. Todo eso no se presenta hasta los temas 2.1–2.5, 3.2, 4.2–4.5, 5.2, 5.4 y 5.5. Las soluciones posibles son impartirlos después de la parte 2 o añadir al principio de cada uno una diapositiva con lo que se da por sabido y el tema donde se explica.
+1. **El tema 1 adelanta tecnología de las partes 2 a 5.** El mazo de DDD (1.3) y el material complementario de microservicios tienen ejemplos con Spring, JPA, Maven, H2, REST, JSON y códigos HTTP, y hablan de Docker Compose, imágenes de contenedor, Kubernetes, transacciones, ACID, consistencia eventual, sagas, balanceadores y caché. Todo eso no se presenta hasta los temas 2.1–2.5, 3.2, 4.2–4.5, 5.2, 5.4 y 5.5. Las soluciones posibles son impartirlos después de la parte 2 o añadir al principio de cada uno una diapositiva con lo que se da por sabido y el tema donde se explica.
 2. **El protocolo HTTP no se explica en ningún tema.** El 2.3.1 define los métodos y los códigos de estado, pero ya se usan antes, en 1.3 y 2.2, y en el material de microservicios. Las cabeceras, `Content-Type` y los tipos MIME, el cuerpo de la petición y de la respuesta y las cookies no se definen nunca, aunque aparecen en 1.3, 1.4, 2.2, 2.3.1 y 2.5, y en el material complementario de seguridad.
-3. **Faltan piezas básicas de Spring Boot.** `application.properties` se usa en 2.2, 2.5 y 2.6, y en el material complementario (microservicios y seguridad), sin presentarse nunca. Tampoco se explican `@SpringBootApplication`, `@RestController` (que aparece desde 2.3.1), `@RequestMapping`, `ResponseEntity` (2.2, 2.3.1 y 2.5) ni `@Scheduled` (1.1 y 3.2).
+3. **Faltan piezas básicas de Spring Boot.** `application.properties` se usa en 2.2, 2.5 y 2.6, y en el material complementario (microservicios y seguridad), sin presentarse nunca. Tampoco se explican `@SpringBootApplication`, `@RestController` (que aparece desde 2.3.1), `@RequestMapping`, `ResponseEntity` (2.2, 2.3.1 y 2.5) ni `@Scheduled` (3.2 y 5.5).
 4. **YAML no se presenta nunca.** Sin embargo, es el formato de la configuración de Spring Cloud Gateway (material de microservicios), de Docker Compose (4.4) y de los manifiestos de Kubernetes (4.5).
 5. **Docker aparece antes de la parte 4.** Hay `docker run`, imágenes o Docker Compose en 2.5, 2.6, 3.1 y 3.2, y en el material complementario (microservicios y seguridad). Docker se explica en 4.2 y Compose en 4.4.
 6. **El material complementario de seguridad da por sabida la criptografía y la seguridad web.** TLS/HTTPS y los certificados, el cifrado, las funciones hash, la criptografía asimétrica, HMAC, Base64, los atributos de las cookies, CORS, CSRF, XSS, SSO y LDAP se usan sin explicar. De TLS, solo la terminación se explica después, en 5.4.
-7. **Las pruebas automáticas no se presentan.** JUnit, MockMvc y los dobles de prueba aparecen en 1.1, 1.3, 2.1 y 2.5, y en el material de seguridad. El material de microservicios enumera los tipos de prueba, pero no explica las herramientas.
+7. **Las pruebas automáticas no se presentan.** JUnit, MockMvc y los dobles de prueba aparecen en 1.3, 2.1, 2.5 y 5.5, y en el material de seguridad. El material de microservicios enumera los tipos de prueba, pero no explica las herramientas.
 8. **La mensajería va por delante de su tema.** Las colas y la publicación/suscripción se usan en 1.2 y 2.4 (y en el material de microservicios), antes del 3.1. Dentro del propio 3.1, la publicación/suscripción, los consumidores competidores y los *topics* se nombran, pero solo se explican en 3.2. Los WebSockets aparecen de pasada en 2.1, 3.1 y 3.2 y no se explican en ningún mazo. El tema de WebSockets ya no forma parte del temario.
 9. **La parte de cliente web no tiene base.** HTML, JavaScript, AJAX, SPA, `fetch` y jQuery se usan en 2.2, 2.3.1 y 2.3.3, y en el material de seguridad, sin explicarse.
 10. **Otros huecos que se repiten en varios temas:**
     * *endpoint* (2.3.1 y el material de microservicios);
     * clave primaria y clave ajena (2.5);
-    * clúster (1.1 y 4.1);
-    * transacción distribuida y 2PC (1.1 y 3.2, y el material de microservicios);
+    * clúster (4.1 y 5.5);
+    * transacción distribuida y 2PC (3.2 y 5.5, y el material de microservicios);
     * Redis (5.4);
     * punto único de fallo (5.4).
 
@@ -153,7 +153,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 
 
 <details>
-<summary><strong>Tema 1: Patrones arquitectónicos</strong> (55 casos)</summary>
+<summary><strong>Tema 1: Patrones arquitectónicos</strong> (37 casos)</summary>
 
 #### Tema 1.1 · [`introduccion.qmd`](parte_1/tema_1.1_introduccion/slides/introduccion.qmd)
 
@@ -163,25 +163,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Servicios web | ¿Por qué construir apps distribuidas? | en ningún tema |
 | RPC | Caracterización | en ningún tema |
 | DoS / DDoS | Caracterización | en ningún tema |
-| Cerrojo distribuido | Linealizabilidad: un ejemplo | en ningún tema |
-| Clúster | Linealizabilidad: un ejemplo | en ningún tema |
-| Entrega diferida a réplicas caídas (hinted handoff) | Ejemplo 2: un almacén sin líder | en ningún tema |
-| Transacción distribuida | El problema del consenso | en ningún tema (3.2 nombra el 2PC sin explicarlo) |
-| Latido (heartbeat) | Raft: elección de líder | en ningún tema |
-| JUnit (@ParameterizedTest, @ValueSource) | Raft en el código | en ningún tema |
-| @Scheduled (Spring) | ¿Y yo para qué necesito esto? | en ningún tema |
-| ACID | Linealizabilidad: un ejemplo | en un tema posterior: 5.5 (Propiedades ACID) |
-| Transacción | Linealizabilidad: un ejemplo | en un tema posterior: 2.5 (Transacción) |
-| etcd | PACELC | en un tema posterior: 4.5 (Plano de control y nodos de trabajo (kube-apiserver, etcd, scheduler, controller-manager, kubelet, kube-proxy)) |
-| Hash consistente | Particionado | en un tema posterior: 5.4 (Hash consistente (anillo, nodos virtuales)) |
-| Maven | Ejemplos del tema | en un tema posterior: 2.1 (Maven) |
-| Kubernetes | El problema del consenso | en el material complementario: microservicios (Descubrimiento de servicios); en el temario, en 4.5 |
-| Replicación de datos | Caracterización | más adelante en el mismo tema: Tres formas de replicar |
-| Líder (de un clúster) | ¿Caído o lento? | más adelante en el mismo tema: Tres formas de replicar |
-| Consenso | ¿Caído o lento? | más adelante en el mismo tema: El problema del consenso |
-| Orden total | Ejemplo 1: los dos relojes en Java | más adelante en el mismo tema: Ejercicio 1: chat con entrega causal (II) |
-| Réplica / replicación asíncrona | Linealizabilidad: un ejemplo | más adelante en el mismo tema: Replicación síncrona y asíncrona |
-| Log replicado / state machine replication | El problema del consenso | más adelante en el mismo tema: Raft: replicación del log |
+| Replicación de datos | Caracterización | en un tema posterior: 5.3 (Replicación de bases de datos) |
 
 
 #### Tema 1.2 · [`patrones.qmd`](parte_1/tema_1.2_patrones/slides/patrones.qmd)
@@ -401,7 +383,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 
 
 <details>
-<summary><strong>Tema 4: Despliegue</strong> (25 casos)</summary>
+<summary><strong>Tema 4: Despliegue</strong> (26 casos)</summary>
 
 #### Tema 4.1 · [`introduccion.qmd`](parte_4/tema_4.1_introduccion/slides/introduccion.qmd)
 
@@ -452,6 +434,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 | Balanceo de carga / balanceador | Lo que Docker Compose no resuelve | en un tema posterior: 5.4 (Qué aporta un balanceador) |
 | Afinidad de sesión (sticky sessions) | Ejercicio 1: colas en Kubernetes (II) | en un tema posterior: 5.4 (Sticky sessions) |
 | TLS / terminación TLS | — | en un tema posterior: 5.4 |
+| Raft / consenso (etcd) | Estado deseado y bucles de control | en un tema posterior: 5.5 (Raft: elección de líder) |
 | Réplica | Lo que Docker Compose no resuelve | más adelante en el mismo tema: Pod y Deployment |
 | kubectl apply | Estado deseado y bucles de control | más adelante en el mismo tema: kubectl: lo imprescindible |
 | Rolling update | Pod y Deployment | más adelante en el mismo tema: Actualizaciones progresivas (rolling update) |
@@ -462,7 +445,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 
 
 <details>
-<summary><strong>Tema 5: Escalabilidad y tolerancia a fallos</strong> (26 casos)</summary>
+<summary><strong>Tema 5: Escalabilidad y tolerancia a fallos</strong> (38 casos)</summary>
 
 #### Tema 5.1 · [`pruebas-carga.qmd`](parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd)
 
@@ -477,6 +460,7 @@ En cada tabla, la diapositiva es la primera que usa el concepto. Primero van los
 |---|---|---|
 | Balanceador de carga | Introducción | en un tema posterior: 5.4 (Qué aporta un balanceador) |
 | Replicación de bases de datos | Introducción | en un tema posterior: 5.3 (Replicación de bases de datos) |
+| Sharding | Introducción | en un tema posterior: 5.3 (Sharding) |
 
 
 #### Tema 5.3 · [`replicacion.qmd`](parte_5/tema_5.3_replicacion/slides/replicacion.qmd)
@@ -507,6 +491,17 @@ Sin casos: los conceptos que usa se explican en el propio mazo o en temas anteri
 | Herramientas de sincronización / variables sincronizadas | Consistencia basada en los datos | en ningún tema |
 | Notación WS(x1;x2) (conjunto de escrituras) | Consistencia basada en el cliente | en ningún tema |
 | Conflictos escritura-escritura | Consistencia basada en el cliente | en ningún tema |
+| Cerrojo distribuido | Linealizabilidad: un ejemplo | en ningún tema |
+| Clúster | Linealizabilidad: un ejemplo | en ningún tema |
+| Entrega diferida a réplicas caídas (hinted handoff) | Ejemplo 2: un almacén sin líder | en ningún tema |
+| Transacción distribuida | El problema del consenso | en ningún tema (3.2 nombra el 2PC sin explicarlo) |
+| Latido (heartbeat) | Raft: elección de líder | en ningún tema |
+| JUnit (@ParameterizedTest, @ValueSource) | Raft en el código | en ningún tema |
+| @Scheduled (Spring) | ¿Y yo para qué necesito esto? | en ningún tema |
+| Líder (de un clúster) | ¿Caído o lento? | más adelante en el mismo tema: Tres formas de replicar |
+| Consenso | ¿Caído o lento? | más adelante en el mismo tema: El problema del consenso |
+| Orden total | Ejemplo 1: los dos relojes en Java | más adelante en el mismo tema: Ejercicio 1: chat con entrega causal (II) |
+| Log replicado / state machine replication | El problema del consenso | más adelante en el mismo tema: Raft: replicación del log |
 
 
 #### Tema 5.6 · [`observabilidad.qmd`](parte_5/tema_5.6_observabilidad/slides/observabilidad.qmd)
@@ -623,7 +618,7 @@ El diagrama muestra qué presentaciones dependen de cuáles:
 
 Los datos salen de la revisión del [informe anterior](#informe-conceptos-que-se-usan-antes-de-definirse). Los conceptos que no se definen en ningún tema no tienen destino, así que no aparecen. Los que se definen más adelante dentro del mismo mazo tampoco, porque serían enlaces de un nodo a sí mismo.
 
-En total hay **206 enlaces**. Entre presentaciones del temario, 104 apuntan a una anterior, que es lo normal, y **54** a una **posterior**: el concepto se usa antes de que el curso lo explique. Los otros 48 tocan el material complementario (microservicios y seguridad): 32 salen de él, 13 llegan desde el temario y 3 van de uno a otro. Las presentaciones de las que más se depende son 2.3.1 (`rest.qmd`, 32 enlaces entrantes) y 2.1 (`spring.qmd`, 27). Las que más dependen de otras son 2.5 (`bd-spring.qmd`, 27 salientes) y el material de microservicios (`microservicios.qmd`, 24).
+En total hay **207 enlaces**. Entre presentaciones del temario, 108 apuntan a una anterior, que es lo normal, y **51** a una **posterior**: el concepto se usa antes de que el curso lo explique. Los otros 48 tocan el material complementario (microservicios y seguridad): 32 salen de él, 13 llegan desde el temario y 3 van de uno a otro. Las presentaciones de las que más se depende son 2.3.1 (`rest.qmd`, 32 enlaces entrantes) y 2.1 (`spring.qmd`, 27). Las que más dependen de otras son 2.5 (`bd-spring.qmd`, 27 salientes) y el material de microservicios (`microservicios.qmd`, 24).
 
 ### Graphviz
 
@@ -639,7 +634,7 @@ digraph dependencias {
   graph [rankdir=LR, newrank=true, fontname="Helvetica", fontsize=22, nodesep=0.5, ranksep=2.2, splines=true, overlap=false, labelloc=t, layout=sfdp, start=7, sep="+60", K=4, repulsiveforce=1.6, label="Dependencias entre transparencias: concepto usado en el origen y definido en el destino"];
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, fontcolor=white, penwidth=0, margin="0.25,0.12"];
   edge [fontname="Helvetica", fontsize=10, arrowsize=0.7, penwidth=1.1];
-    m0 [label=<<b>Tema 1.1 · introduccion.qmd</b><br/>salientes: 7 · entrantes: 14>, fillcolor="#8e1414"];
+    m0 [label=<<b>Tema 1.1 · introduccion.qmd</b><br/>salientes: 1 · entrantes: 13>, fillcolor="#8e1414"];
     m1 [label=<<b>Tema 1.2 · patrones.qmd</b><br/>salientes: 6 · entrantes: 7>, fillcolor="#284ca3"];
     m2 [label=<<b>Tema 1.3 · ddd.qmd</b><br/>salientes: 15 · entrantes: 6>, fillcolor="#4e7f0a"];
     m3 [label=<<b>Tema 2.1 · spring.qmd</b><br/>salientes: 3 · entrantes: 27>, fillcolor="#8e147f"];
@@ -656,22 +651,16 @@ digraph dependencias {
     m14 [label=<<b>Tema 4.2 · docker.qmd</b><br/>salientes: 8 · entrantes: 13>, fillcolor="#0a147f"];
     m15 [label=<<b>Tema 4.3 · imagenes-docker.qmd</b><br/>salientes: 8 · entrantes: 0>, fillcolor="#428e14"];
     m16 [label=<<b>Tema 4.4 · compose.qmd</b><br/>salientes: 3 · entrantes: 3>, fillcolor="#a3287a"];
-    m17 [label=<<b>Tema 4.5 · kubernetes.qmd</b><br/>salientes: 10 · entrantes: 5>, fillcolor="#0a7a7f"];
+    m17 [label=<<b>Tema 4.5 · kubernetes.qmd</b><br/>salientes: 11 · entrantes: 5>, fillcolor="#0a7a7f"];
     m18 [label=<<b>Tema 5.1 · pruebas-carga.qmd</b><br/>salientes: 0 · entrantes: 6>, fillcolor="#8e6f14"];
     m19 [label=<<b>Tema 5.2 · arquitecturas.qmd</b><br/>salientes: 8 · entrantes: 1>, fillcolor="#6028a3"];
-    m20 [label=<<b>Tema 5.3 · replicacion.qmd</b><br/>salientes: 2 · entrantes: 1>, fillcolor="#0a7f1d"];
+    m20 [label=<<b>Tema 5.3 · replicacion.qmd</b><br/>salientes: 2 · entrantes: 3>, fillcolor="#0a7f1d"];
     m21 [label=<<b>Tema 5.4 · balanceo.qmd</b><br/>salientes: 6 · entrantes: 12>, fillcolor="#8e1424"];
-    m22 [label=<<b>Tema 5.5 · bd-distribuidas.qmd</b><br/>salientes: 2 · entrantes: 2>, fillcolor="#285ca3"];
+    m22 [label=<<b>Tema 5.5 · bd-distribuidas.qmd</b><br/>salientes: 8 · entrantes: 2>, fillcolor="#285ca3"];
     m23 [label=<<b>Tema 5.6 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0>, fillcolor="#5d7f0a"];
     m24 [label=<<b>Material complementario · seguridad.qmd</b><br/>salientes: 11 · entrantes: 1>, fillcolor="#8e148e"];
     m25 [label=<<b>Material complementario · microservicios.qmd</b><br/>salientes: 24 · entrantes: 15>, fillcolor="#28a37f"];
-  m0 -> m22 [label="ACID · diap. 47", color="#8e1414", fontcolor="#8e1414"];
-  m0 -> m9 [label="Transacción · diap. 47", color="#8e1414", fontcolor="#8e1414"];
-  m0 -> m17 [label="etcd · diap. 49", color="#8e1414", fontcolor="#8e1414"];
-  m0 -> m21 [label="Hash consistente · diap. 57", color="#8e1414", fontcolor="#8e1414"];
-  m0 -> m25 [label="Kubernetes · diap. 61", color="#8e1414", fontcolor="#8e1414"];
-  m0 -> m17 [label="Control plane de Kubernetes · diap. 66", color="#8e1414", fontcolor="#8e1414"];
-  m0 -> m3 [label="Maven · diap. 68", color="#8e1414", fontcolor="#8e1414"];
+  m0 -> m20 [label="Replicación de datos · diap. 21", color="#8e1414", fontcolor="#8e1414"];
   m1 -> m0 [label="Escalabilidad · diap. 39", color="#284ca3", fontcolor="#284ca3"];
   m1 -> m11 [label="Colas de mensajes · diap. 54", color="#284ca3", fontcolor="#284ca3"];
   m1 -> m12 [label="Publish/subscribe · diap. 54", color="#284ca3", fontcolor="#284ca3"];
@@ -810,6 +799,7 @@ digraph dependencias {
   m17 -> m25 [label="Clúster de Kubernetes · diap. 2", color="#0a7a7f", fontcolor="#0a7a7f"];
   m17 -> m21 [label="Balanceo de carga / balanceador · diap. 4", color="#0a7a7f", fontcolor="#0a7a7f"];
   m17 -> m25 [label="Operador de Kubernetes · diap. 5", color="#0a7a7f", fontcolor="#0a7a7f"];
+  m17 -> m22 [label="Raft · diap. 8", color="#0a7a7f", fontcolor="#0a7a7f"];
   m17 -> m9 [label="Aplicación sin estado / con estado · diap. 11", color="#0a7a7f", fontcolor="#0a7a7f"];
   m17 -> m9 [label="JPA · diap. 22", color="#0a7a7f", fontcolor="#0a7a7f"];
   m17 -> m21 [label="TLS / terminación TLS · diap. 23", color="#0a7a7f", fontcolor="#0a7a7f"];
@@ -820,7 +810,7 @@ digraph dependencias {
   m19 -> m21 [label="Balanceador de carga · diap. 6", color="#6028a3", fontcolor="#6028a3"];
   m19 -> m0 [label="Elasticidad / autoescalado · diap. 7", color="#6028a3", fontcolor="#6028a3"];
   m19 -> m20 [label="Replicación de bases de datos · diap. 11", color="#6028a3", fontcolor="#6028a3"];
-  m19 -> m0 [label="Sharding · diap. 11", color="#6028a3", fontcolor="#6028a3"];
+  m19 -> m20 [label="Sharding · diap. 11", color="#6028a3", fontcolor="#6028a3"];
   m19 -> m25 [label="Métricas · diap. 12", color="#6028a3", fontcolor="#6028a3"];
   m19 -> m18 [label="JMeter · diap. 14", color="#6028a3", fontcolor="#6028a3"];
   m19 -> m0 [label="Tolerancia a fallos · diap. 16", color="#6028a3", fontcolor="#6028a3"];
@@ -835,6 +825,12 @@ digraph dependencias {
   m21 -> m25 [label="Réplicas de lectura · diap. 54", color="#8e1424", fontcolor="#8e1424"];
   m22 -> m0 [label="Elasticidad · diap. 5", color="#285ca3", fontcolor="#285ca3"];
   m22 -> m0 [label="Base de datos replicada / réplica… · diap. 6", color="#285ca3", fontcolor="#285ca3"];
+  m22 -> m9 [label="Transacción · diap. 56", color="#285ca3", fontcolor="#285ca3"];
+  m22 -> m17 [label="etcd · diap. 58", color="#285ca3", fontcolor="#285ca3"];
+  m22 -> m21 [label="Hash consistente · diap. 65", color="#285ca3", fontcolor="#285ca3"];
+  m22 -> m25 [label="Kubernetes · diap. 68", color="#285ca3", fontcolor="#285ca3"];
+  m22 -> m17 [label="Control plane de Kubernetes · diap. 73", color="#285ca3", fontcolor="#285ca3"];
+  m22 -> m3 [label="Maven · diap. 75", color="#285ca3", fontcolor="#285ca3"];
   m23 -> m18 [label="Percentiles p95/p99 · diap. 14", color="#5d7f0a", fontcolor="#5d7f0a"];
   m24 -> m1 [label="Monolito · diap. 4", color="#8e148e", fontcolor="#8e148e"];
   m24 -> m0 [label="Falacias de la computación distri… · diap. 4", color="#8e148e", fontcolor="#8e148e"];
@@ -887,7 +883,7 @@ Con tantos enlaces, Mermaid reparte los nodos por un lienzo muy grande, parte la
 
 ```mermaid
 flowchart LR
-    m0["<b>Tema 1.1 · introduccion.qmd</b><br/>salientes: 7 · entrantes: 14"]
+    m0["<b>Tema 1.1 · introduccion.qmd</b><br/>salientes: 1 · entrantes: 13"]
     m1["<b>Tema 1.2 · patrones.qmd</b><br/>salientes: 6 · entrantes: 7"]
     m2["<b>Tema 1.3 · ddd.qmd</b><br/>salientes: 15 · entrantes: 6"]
     m3["<b>Tema 2.1 · spring.qmd</b><br/>salientes: 3 · entrantes: 27"]
@@ -904,22 +900,16 @@ flowchart LR
     m14["<b>Tema 4.2 · docker.qmd</b><br/>salientes: 8 · entrantes: 13"]
     m15["<b>Tema 4.3 · imagenes-docker.qmd</b><br/>salientes: 8 · entrantes: 0"]
     m16["<b>Tema 4.4 · compose.qmd</b><br/>salientes: 3 · entrantes: 3"]
-    m17["<b>Tema 4.5 · kubernetes.qmd</b><br/>salientes: 10 · entrantes: 5"]
+    m17["<b>Tema 4.5 · kubernetes.qmd</b><br/>salientes: 11 · entrantes: 5"]
     m18["<b>Tema 5.1 · pruebas-carga.qmd</b><br/>salientes: 0 · entrantes: 6"]
     m19["<b>Tema 5.2 · arquitecturas.qmd</b><br/>salientes: 8 · entrantes: 1"]
-    m20["<b>Tema 5.3 · replicacion.qmd</b><br/>salientes: 2 · entrantes: 1"]
+    m20["<b>Tema 5.3 · replicacion.qmd</b><br/>salientes: 2 · entrantes: 3"]
     m21["<b>Tema 5.4 · balanceo.qmd</b><br/>salientes: 6 · entrantes: 12"]
-    m22["<b>Tema 5.5 · bd-distribuidas.qmd</b><br/>salientes: 2 · entrantes: 2"]
+    m22["<b>Tema 5.5 · bd-distribuidas.qmd</b><br/>salientes: 8 · entrantes: 2"]
     m23["<b>Tema 5.6 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0"]
     m24["<b>Material complementario · seguridad.qmd</b><br/>salientes: 11 · entrantes: 1"]
     m25["<b>Material complementario · microservicios.qmd</b><br/>salientes: 24 · entrantes: 15"]
-    m0 -->|"ACID · diap. 47"| m22
-    m0 -->|"Transacción · diap. 47"| m9
-    m0 -->|"etcd · diap. 49"| m17
-    m0 -->|"Hash consistente · diap. 57"| m21
-    m0 -->|"Kubernetes · diap. 61"| m25
-    m0 -->|"Control plane de Kubernetes · diap. 66"| m17
-    m0 -->|"Maven · diap. 68"| m3
+    m0 -->|"Replicación de datos · diap. 21"| m20
     m1 -->|"Escalabilidad · diap. 39"| m0
     m1 -->|"Colas de mensajes · diap. 54"| m11
     m1 -->|"Publish/subscribe · diap. 54"| m12
@@ -1058,6 +1048,7 @@ flowchart LR
     m17 -->|"Clúster de Kubernetes · diap. 2"| m25
     m17 -->|"Balanceo de carga / balanceador · diap. 4"| m21
     m17 -->|"Operador de Kubernetes · diap. 5"| m25
+    m17 -->|"Raft · diap. 8"| m22
     m17 -->|"Aplicación sin estado / con estado · diap. 11"| m9
     m17 -->|"JPA · diap. 22"| m9
     m17 -->|"TLS / terminación TLS · diap. 23"| m21
@@ -1068,7 +1059,7 @@ flowchart LR
     m19 -->|"Balanceador de carga · diap. 6"| m21
     m19 -->|"Elasticidad / autoescalado · diap. 7"| m0
     m19 -->|"Replicación de bases de datos · diap. 11"| m20
-    m19 -->|"Sharding · diap. 11"| m0
+    m19 -->|"Sharding · diap. 11"| m20
     m19 -->|"Métricas · diap. 12"| m25
     m19 -->|"JMeter · diap. 14"| m18
     m19 -->|"Tolerancia a fallos · diap. 16"| m0
@@ -1083,6 +1074,12 @@ flowchart LR
     m21 -->|"Réplicas de lectura · diap. 54"| m25
     m22 -->|"Elasticidad · diap. 5"| m0
     m22 -->|"Base de datos replicada / réplica… · diap. 6"| m0
+    m22 -->|"Transacción · diap. 56"| m9
+    m22 -->|"etcd · diap. 58"| m17
+    m22 -->|"Hash consistente · diap. 65"| m21
+    m22 -->|"Kubernetes · diap. 68"| m25
+    m22 -->|"Control plane de Kubernetes · diap. 73"| m17
+    m22 -->|"Maven · diap. 75"| m3
     m23 -->|"Percentiles p95/p99 · diap. 14"| m18
     m24 -->|"Monolito · diap. 4"| m1
     m24 -->|"Falacias de la computación distri… · diap. 4"| m0
@@ -1146,18 +1143,18 @@ flowchart LR
     style m24 fill:#8e148e,stroke:#8e148e,color:#ffffff
     style m25 fill:#28a37f,stroke:#28a37f,color:#ffffff
     linkStyle 0 stroke:#8e1414,color:#8e1414
-    linkStyle 1 stroke:#8e1414,color:#8e1414
-    linkStyle 2 stroke:#8e1414,color:#8e1414
-    linkStyle 3 stroke:#8e1414,color:#8e1414
-    linkStyle 4 stroke:#8e1414,color:#8e1414
-    linkStyle 5 stroke:#8e1414,color:#8e1414
-    linkStyle 6 stroke:#8e1414,color:#8e1414
-    linkStyle 7 stroke:#284ca3,color:#284ca3
-    linkStyle 8 stroke:#284ca3,color:#284ca3
-    linkStyle 9 stroke:#284ca3,color:#284ca3
-    linkStyle 10 stroke:#284ca3,color:#284ca3
-    linkStyle 11 stroke:#284ca3,color:#284ca3
-    linkStyle 12 stroke:#284ca3,color:#284ca3
+    linkStyle 1 stroke:#284ca3,color:#284ca3
+    linkStyle 2 stroke:#284ca3,color:#284ca3
+    linkStyle 3 stroke:#284ca3,color:#284ca3
+    linkStyle 4 stroke:#284ca3,color:#284ca3
+    linkStyle 5 stroke:#284ca3,color:#284ca3
+    linkStyle 6 stroke:#284ca3,color:#284ca3
+    linkStyle 7 stroke:#4e7f0a,color:#4e7f0a
+    linkStyle 8 stroke:#4e7f0a,color:#4e7f0a
+    linkStyle 9 stroke:#4e7f0a,color:#4e7f0a
+    linkStyle 10 stroke:#4e7f0a,color:#4e7f0a
+    linkStyle 11 stroke:#4e7f0a,color:#4e7f0a
+    linkStyle 12 stroke:#4e7f0a,color:#4e7f0a
     linkStyle 13 stroke:#4e7f0a,color:#4e7f0a
     linkStyle 14 stroke:#4e7f0a,color:#4e7f0a
     linkStyle 15 stroke:#4e7f0a,color:#4e7f0a
@@ -1167,37 +1164,37 @@ flowchart LR
     linkStyle 19 stroke:#4e7f0a,color:#4e7f0a
     linkStyle 20 stroke:#4e7f0a,color:#4e7f0a
     linkStyle 21 stroke:#4e7f0a,color:#4e7f0a
-    linkStyle 22 stroke:#4e7f0a,color:#4e7f0a
-    linkStyle 23 stroke:#4e7f0a,color:#4e7f0a
-    linkStyle 24 stroke:#4e7f0a,color:#4e7f0a
-    linkStyle 25 stroke:#4e7f0a,color:#4e7f0a
-    linkStyle 26 stroke:#4e7f0a,color:#4e7f0a
-    linkStyle 27 stroke:#4e7f0a,color:#4e7f0a
-    linkStyle 28 stroke:#8e147f,color:#8e147f
-    linkStyle 29 stroke:#8e147f,color:#8e147f
-    linkStyle 30 stroke:#8e147f,color:#8e147f
-    linkStyle 31 stroke:#28a38e,color:#28a38e
-    linkStyle 32 stroke:#28a38e,color:#28a38e
-    linkStyle 33 stroke:#28a38e,color:#28a38e
-    linkStyle 34 stroke:#28a38e,color:#28a38e
-    linkStyle 35 stroke:#7f490a,color:#7f490a
-    linkStyle 36 stroke:#7f490a,color:#7f490a
+    linkStyle 22 stroke:#8e147f,color:#8e147f
+    linkStyle 23 stroke:#8e147f,color:#8e147f
+    linkStyle 24 stroke:#8e147f,color:#8e147f
+    linkStyle 25 stroke:#28a38e,color:#28a38e
+    linkStyle 26 stroke:#28a38e,color:#28a38e
+    linkStyle 27 stroke:#28a38e,color:#28a38e
+    linkStyle 28 stroke:#28a38e,color:#28a38e
+    linkStyle 29 stroke:#7f490a,color:#7f490a
+    linkStyle 30 stroke:#7f490a,color:#7f490a
+    linkStyle 31 stroke:#32148e,color:#32148e
+    linkStyle 32 stroke:#32148e,color:#32148e
+    linkStyle 33 stroke:#32148e,color:#32148e
+    linkStyle 34 stroke:#32148e,color:#32148e
+    linkStyle 35 stroke:#32148e,color:#32148e
+    linkStyle 36 stroke:#32148e,color:#32148e
     linkStyle 37 stroke:#32148e,color:#32148e
     linkStyle 38 stroke:#32148e,color:#32148e
     linkStyle 39 stroke:#32148e,color:#32148e
     linkStyle 40 stroke:#32148e,color:#32148e
     linkStyle 41 stroke:#32148e,color:#32148e
-    linkStyle 42 stroke:#32148e,color:#32148e
-    linkStyle 43 stroke:#32148e,color:#32148e
-    linkStyle 44 stroke:#32148e,color:#32148e
-    linkStyle 45 stroke:#32148e,color:#32148e
-    linkStyle 46 stroke:#32148e,color:#32148e
-    linkStyle 47 stroke:#32148e,color:#32148e
-    linkStyle 48 stroke:#2ea328,color:#2ea328
-    linkStyle 49 stroke:#2ea328,color:#2ea328
-    linkStyle 50 stroke:#7f0a31,color:#7f0a31
-    linkStyle 51 stroke:#7f0a31,color:#7f0a31
-    linkStyle 52 stroke:#7f0a31,color:#7f0a31
+    linkStyle 42 stroke:#2ea328,color:#2ea328
+    linkStyle 43 stroke:#2ea328,color:#2ea328
+    linkStyle 44 stroke:#7f0a31,color:#7f0a31
+    linkStyle 45 stroke:#7f0a31,color:#7f0a31
+    linkStyle 46 stroke:#7f0a31,color:#7f0a31
+    linkStyle 47 stroke:#14618e,color:#14618e
+    linkStyle 48 stroke:#14618e,color:#14618e
+    linkStyle 49 stroke:#14618e,color:#14618e
+    linkStyle 50 stroke:#14618e,color:#14618e
+    linkStyle 51 stroke:#14618e,color:#14618e
+    linkStyle 52 stroke:#14618e,color:#14618e
     linkStyle 53 stroke:#14618e,color:#14618e
     linkStyle 54 stroke:#14618e,color:#14618e
     linkStyle 55 stroke:#14618e,color:#14618e
@@ -1219,30 +1216,30 @@ flowchart LR
     linkStyle 71 stroke:#14618e,color:#14618e
     linkStyle 72 stroke:#14618e,color:#14618e
     linkStyle 73 stroke:#14618e,color:#14618e
-    linkStyle 74 stroke:#14618e,color:#14618e
-    linkStyle 75 stroke:#14618e,color:#14618e
-    linkStyle 76 stroke:#14618e,color:#14618e
-    linkStyle 77 stroke:#14618e,color:#14618e
-    linkStyle 78 stroke:#14618e,color:#14618e
-    linkStyle 79 stroke:#14618e,color:#14618e
-    linkStyle 80 stroke:#99a328,color:#99a328
-    linkStyle 81 stroke:#99a328,color:#99a328
-    linkStyle 82 stroke:#99a328,color:#99a328
-    linkStyle 83 stroke:#99a328,color:#99a328
-    linkStyle 84 stroke:#99a328,color:#99a328
-    linkStyle 85 stroke:#99a328,color:#99a328
+    linkStyle 74 stroke:#99a328,color:#99a328
+    linkStyle 75 stroke:#99a328,color:#99a328
+    linkStyle 76 stroke:#99a328,color:#99a328
+    linkStyle 77 stroke:#99a328,color:#99a328
+    linkStyle 78 stroke:#99a328,color:#99a328
+    linkStyle 79 stroke:#99a328,color:#99a328
+    linkStyle 80 stroke:#660a7f,color:#660a7f
+    linkStyle 81 stroke:#660a7f,color:#660a7f
+    linkStyle 82 stroke:#660a7f,color:#660a7f
+    linkStyle 83 stroke:#660a7f,color:#660a7f
+    linkStyle 84 stroke:#660a7f,color:#660a7f
+    linkStyle 85 stroke:#660a7f,color:#660a7f
     linkStyle 86 stroke:#660a7f,color:#660a7f
     linkStyle 87 stroke:#660a7f,color:#660a7f
     linkStyle 88 stroke:#660a7f,color:#660a7f
     linkStyle 89 stroke:#660a7f,color:#660a7f
     linkStyle 90 stroke:#660a7f,color:#660a7f
     linkStyle 91 stroke:#660a7f,color:#660a7f
-    linkStyle 92 stroke:#660a7f,color:#660a7f
-    linkStyle 93 stroke:#660a7f,color:#660a7f
-    linkStyle 94 stroke:#660a7f,color:#660a7f
-    linkStyle 95 stroke:#660a7f,color:#660a7f
-    linkStyle 96 stroke:#660a7f,color:#660a7f
-    linkStyle 97 stroke:#660a7f,color:#660a7f
+    linkStyle 92 stroke:#148e51,color:#148e51
+    linkStyle 93 stroke:#148e51,color:#148e51
+    linkStyle 94 stroke:#148e51,color:#148e51
+    linkStyle 95 stroke:#148e51,color:#148e51
+    linkStyle 96 stroke:#148e51,color:#148e51
+    linkStyle 97 stroke:#148e51,color:#148e51
     linkStyle 98 stroke:#148e51,color:#148e51
     linkStyle 99 stroke:#148e51,color:#148e51
     linkStyle 100 stroke:#148e51,color:#148e51
@@ -1255,68 +1252,68 @@ flowchart LR
     linkStyle 107 stroke:#148e51,color:#148e51
     linkStyle 108 stroke:#148e51,color:#148e51
     linkStyle 109 stroke:#148e51,color:#148e51
-    linkStyle 110 stroke:#148e51,color:#148e51
-    linkStyle 111 stroke:#148e51,color:#148e51
-    linkStyle 112 stroke:#148e51,color:#148e51
-    linkStyle 113 stroke:#148e51,color:#148e51
-    linkStyle 114 stroke:#148e51,color:#148e51
-    linkStyle 115 stroke:#148e51,color:#148e51
+    linkStyle 110 stroke:#a34228,color:#a34228
+    linkStyle 111 stroke:#a34228,color:#a34228
+    linkStyle 112 stroke:#a34228,color:#a34228
+    linkStyle 113 stroke:#a34228,color:#a34228
+    linkStyle 114 stroke:#a34228,color:#a34228
+    linkStyle 115 stroke:#a34228,color:#a34228
     linkStyle 116 stroke:#a34228,color:#a34228
-    linkStyle 117 stroke:#a34228,color:#a34228
-    linkStyle 118 stroke:#a34228,color:#a34228
-    linkStyle 119 stroke:#a34228,color:#a34228
-    linkStyle 120 stroke:#a34228,color:#a34228
-    linkStyle 121 stroke:#a34228,color:#a34228
-    linkStyle 122 stroke:#a34228,color:#a34228
+    linkStyle 117 stroke:#0a147f,color:#0a147f
+    linkStyle 118 stroke:#0a147f,color:#0a147f
+    linkStyle 119 stroke:#0a147f,color:#0a147f
+    linkStyle 120 stroke:#0a147f,color:#0a147f
+    linkStyle 121 stroke:#0a147f,color:#0a147f
+    linkStyle 122 stroke:#0a147f,color:#0a147f
     linkStyle 123 stroke:#0a147f,color:#0a147f
     linkStyle 124 stroke:#0a147f,color:#0a147f
-    linkStyle 125 stroke:#0a147f,color:#0a147f
-    linkStyle 126 stroke:#0a147f,color:#0a147f
-    linkStyle 127 stroke:#0a147f,color:#0a147f
-    linkStyle 128 stroke:#0a147f,color:#0a147f
-    linkStyle 129 stroke:#0a147f,color:#0a147f
-    linkStyle 130 stroke:#0a147f,color:#0a147f
+    linkStyle 125 stroke:#428e14,color:#428e14
+    linkStyle 126 stroke:#428e14,color:#428e14
+    linkStyle 127 stroke:#428e14,color:#428e14
+    linkStyle 128 stroke:#428e14,color:#428e14
+    linkStyle 129 stroke:#428e14,color:#428e14
+    linkStyle 130 stroke:#428e14,color:#428e14
     linkStyle 131 stroke:#428e14,color:#428e14
     linkStyle 132 stroke:#428e14,color:#428e14
-    linkStyle 133 stroke:#428e14,color:#428e14
-    linkStyle 134 stroke:#428e14,color:#428e14
-    linkStyle 135 stroke:#428e14,color:#428e14
-    linkStyle 136 stroke:#428e14,color:#428e14
-    linkStyle 137 stroke:#428e14,color:#428e14
-    linkStyle 138 stroke:#428e14,color:#428e14
-    linkStyle 139 stroke:#a3287a,color:#a3287a
-    linkStyle 140 stroke:#a3287a,color:#a3287a
-    linkStyle 141 stroke:#a3287a,color:#a3287a
+    linkStyle 133 stroke:#a3287a,color:#a3287a
+    linkStyle 134 stroke:#a3287a,color:#a3287a
+    linkStyle 135 stroke:#a3287a,color:#a3287a
+    linkStyle 136 stroke:#0a7a7f,color:#0a7a7f
+    linkStyle 137 stroke:#0a7a7f,color:#0a7a7f
+    linkStyle 138 stroke:#0a7a7f,color:#0a7a7f
+    linkStyle 139 stroke:#0a7a7f,color:#0a7a7f
+    linkStyle 140 stroke:#0a7a7f,color:#0a7a7f
+    linkStyle 141 stroke:#0a7a7f,color:#0a7a7f
     linkStyle 142 stroke:#0a7a7f,color:#0a7a7f
     linkStyle 143 stroke:#0a7a7f,color:#0a7a7f
     linkStyle 144 stroke:#0a7a7f,color:#0a7a7f
     linkStyle 145 stroke:#0a7a7f,color:#0a7a7f
     linkStyle 146 stroke:#0a7a7f,color:#0a7a7f
-    linkStyle 147 stroke:#0a7a7f,color:#0a7a7f
-    linkStyle 148 stroke:#0a7a7f,color:#0a7a7f
-    linkStyle 149 stroke:#0a7a7f,color:#0a7a7f
-    linkStyle 150 stroke:#0a7a7f,color:#0a7a7f
-    linkStyle 151 stroke:#0a7a7f,color:#0a7a7f
+    linkStyle 147 stroke:#6028a3,color:#6028a3
+    linkStyle 148 stroke:#6028a3,color:#6028a3
+    linkStyle 149 stroke:#6028a3,color:#6028a3
+    linkStyle 150 stroke:#6028a3,color:#6028a3
+    linkStyle 151 stroke:#6028a3,color:#6028a3
     linkStyle 152 stroke:#6028a3,color:#6028a3
     linkStyle 153 stroke:#6028a3,color:#6028a3
     linkStyle 154 stroke:#6028a3,color:#6028a3
-    linkStyle 155 stroke:#6028a3,color:#6028a3
-    linkStyle 156 stroke:#6028a3,color:#6028a3
-    linkStyle 157 stroke:#6028a3,color:#6028a3
-    linkStyle 158 stroke:#6028a3,color:#6028a3
-    linkStyle 159 stroke:#6028a3,color:#6028a3
-    linkStyle 160 stroke:#0a7f1d,color:#0a7f1d
-    linkStyle 161 stroke:#0a7f1d,color:#0a7f1d
+    linkStyle 155 stroke:#0a7f1d,color:#0a7f1d
+    linkStyle 156 stroke:#0a7f1d,color:#0a7f1d
+    linkStyle 157 stroke:#8e1424,color:#8e1424
+    linkStyle 158 stroke:#8e1424,color:#8e1424
+    linkStyle 159 stroke:#8e1424,color:#8e1424
+    linkStyle 160 stroke:#8e1424,color:#8e1424
+    linkStyle 161 stroke:#8e1424,color:#8e1424
     linkStyle 162 stroke:#8e1424,color:#8e1424
-    linkStyle 163 stroke:#8e1424,color:#8e1424
-    linkStyle 164 stroke:#8e1424,color:#8e1424
-    linkStyle 165 stroke:#8e1424,color:#8e1424
-    linkStyle 166 stroke:#8e1424,color:#8e1424
-    linkStyle 167 stroke:#8e1424,color:#8e1424
+    linkStyle 163 stroke:#285ca3,color:#285ca3
+    linkStyle 164 stroke:#285ca3,color:#285ca3
+    linkStyle 165 stroke:#285ca3,color:#285ca3
+    linkStyle 166 stroke:#285ca3,color:#285ca3
+    linkStyle 167 stroke:#285ca3,color:#285ca3
     linkStyle 168 stroke:#285ca3,color:#285ca3
     linkStyle 169 stroke:#285ca3,color:#285ca3
-    linkStyle 170 stroke:#5d7f0a,color:#5d7f0a
-    linkStyle 171 stroke:#8e148e,color:#8e148e
+    linkStyle 170 stroke:#285ca3,color:#285ca3
+    linkStyle 171 stroke:#5d7f0a,color:#5d7f0a
     linkStyle 172 stroke:#8e148e,color:#8e148e
     linkStyle 173 stroke:#8e148e,color:#8e148e
     linkStyle 174 stroke:#8e148e,color:#8e148e
@@ -1327,7 +1324,7 @@ flowchart LR
     linkStyle 179 stroke:#8e148e,color:#8e148e
     linkStyle 180 stroke:#8e148e,color:#8e148e
     linkStyle 181 stroke:#8e148e,color:#8e148e
-    linkStyle 182 stroke:#28a37f,color:#28a37f
+    linkStyle 182 stroke:#8e148e,color:#8e148e
     linkStyle 183 stroke:#28a37f,color:#28a37f
     linkStyle 184 stroke:#28a37f,color:#28a37f
     linkStyle 185 stroke:#28a37f,color:#28a37f
@@ -1351,6 +1348,7 @@ flowchart LR
     linkStyle 203 stroke:#28a37f,color:#28a37f
     linkStyle 204 stroke:#28a37f,color:#28a37f
     linkStyle 205 stroke:#28a37f,color:#28a37f
+    linkStyle 206 stroke:#28a37f,color:#28a37f
 ```
 
 </details>

@@ -107,6 +107,12 @@
  ],
  "enlaces": [
   {
+   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
+   "destino": "parte_5/tema_5.3_replicacion/slides/replicacion.qmd",
+   "concepto": "Replicación de datos",
+   "diapositiva": 21
+  },
+  {
    "origen": "parte_1/tema_1.2_patrones/slides/patrones.qmd",
    "destino": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "concepto": "Escalabilidad",
@@ -377,46 +383,40 @@
    "diapositiva": 36
   },
   {
-   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
-   "destino": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd",
-   "concepto": "ACID",
-   "diapositiva": 47
-  },
-  {
-   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
+   "origen": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd",
    "destino": "parte_2/tema_2.5_db/slides/bd-spring.qmd",
    "concepto": "Transacción",
-   "diapositiva": 47
+   "diapositiva": 56
   },
   {
-   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
+   "origen": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd",
    "destino": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "concepto": "etcd",
-   "diapositiva": 49
+   "diapositiva": 58
   },
   {
-   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
+   "origen": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd",
    "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "concepto": "Hash consistente",
-   "diapositiva": 57
+   "diapositiva": 65
   },
   {
-   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
+   "origen": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Kubernetes",
-   "diapositiva": 61
+   "diapositiva": 68
   },
   {
-   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
+   "origen": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd",
    "destino": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "concepto": "Control plane de Kubernetes",
-   "diapositiva": 66
+   "diapositiva": 73
   },
   {
-   "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
+   "origen": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd",
    "destino": "parte_2/tema_2.1_spring/slides/spring.qmd",
    "concepto": "Maven",
-   "diapositiva": 68
+   "diapositiva": 75
   },
   {
    "origen": "parte_2/tema_2.1_spring/slides/spring.qmd",
@@ -1236,7 +1236,7 @@
   },
   {
    "origen": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
-   "destino": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
+   "destino": "parte_5/tema_5.3_replicacion/slides/replicacion.qmd",
    "concepto": "Sharding",
    "diapositiva": 11
   },
@@ -1341,6 +1341,12 @@
    "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "concepto": "TLS / terminación TLS",
    "diapositiva": 23
+  },
+  {
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd",
+   "concepto": "Raft (consenso)",
+   "diapositiva": 8
   }
  ]
 }
