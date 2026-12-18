@@ -1,6 +1,6 @@
 ---
 title: "Observabilidad en sistemas distribuidos"
-subtitle: "Tema 5.8 · Desarrollo de Aplicaciones Distribuidas"
+subtitle: "Tema 5.6 · Desarrollo de Aplicaciones Distribuidas"
 institute: "ETSII · Universidad Rey Juan Carlos"
 lang: es
 # Trae su propia diapositiva de contenidos: sin indice automatico.
@@ -27,7 +27,7 @@ format:
 9. Ejercicio
 
 ::: {.ejemplo}
-**Código de los ejemplos**: carpeta [`parte_5/tema_5.8_observabilidad`](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.8_observabilidad) del repositorio de la asignatura.
+**Código de los ejemplos**: carpeta [`parte_5/tema_5.6_observabilidad`](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.6_observabilidad) del repositorio de la asignatura.
 :::
 
 # Monitorización y observabilidad
@@ -112,7 +112,7 @@ con la tarjeta y ha fallado
 ## Logs estructurados en Spring Boot
 
 ::: {.ejemplo}
-**[obs-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.8_observabilidad/obs-ejem1)**: logs JSON (formato ECS), pares clave-valor e identificador de correlación.
+**[obs-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.6_observabilidad/obs-ejem1)**: logs JSON (formato ECS), pares clave-valor e identificador de correlación.
 :::
 
 ```properties
@@ -201,7 +201,7 @@ contenedor ──stdout──▶ agente (Promtail, Fluent Bit, OTel Collector)
 ## Ejemplo 2: métricas de negocio
 
 ::: {.ejemplo}
-**[obs-ejem2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.8_observabilidad/obs-ejem2)**: tienda con métricas propias, Prometheus con reglas de alerta y Grafana con un panel ya configurado.
+**[obs-ejem2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.6_observabilidad/obs-ejem2)**: tienda con métricas propias, Prometheus con reglas de alerta y Grafana con un panel ya configurado.
 :::
 
 ```java
@@ -323,7 +323,7 @@ Panel y fuente de datos **como código** (ficheros en el repositorio): se revisa
 ## Ejemplo 3: trazas en Spring Boot 4
 
 ::: {.ejemplo}
-**[obs-ejem3](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.8_observabilidad/obs-ejem3)**: `tienda` llama a `inventario` por cada producto; trazas y métricas a `grafana/otel-lgtm`.
+**[obs-ejem3](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.6_observabilidad/obs-ejem3)**: `tienda` llama a `inventario` por cada producto; trazas y métricas a `grafana/otel-lgtm`.
 :::
 
 ::: {.small}
@@ -465,10 +465,10 @@ management.tracing.sampling.probability=0.1
 
 | Proyecto | Contenido |
 |---|---|
-| [obs-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.8_observabilidad/obs-ejem1) | Logs estructurados (ECS) con pares clave-valor e identificador de correlación en el MDC |
-| [obs-ejem2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.8_observabilidad/obs-ejem2) | Métricas de negocio con Micrometer, Prometheus con reglas de alerta y panel de Grafana |
-| [obs-ejem3](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.8_observabilidad/obs-ejem3) | Trazas distribuidas con OpenTelemetry entre `tienda` e `inventario`, con spans propios |
-| [obs-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.8_observabilidad/obs-ejer1) | Solución del ejercicio 1: encontrar el cuello de botella entre `pedidos` y `pagos` |
+| [obs-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.6_observabilidad/obs-ejem1) | Logs estructurados (ECS) con pares clave-valor e identificador de correlación en el MDC |
+| [obs-ejem2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.6_observabilidad/obs-ejem2) | Métricas de negocio con Micrometer, Prometheus con reglas de alerta y panel de Grafana |
+| [obs-ejem3](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.6_observabilidad/obs-ejem3) | Trazas distribuidas con OpenTelemetry entre `tienda` e `inventario`, con spans propios |
+| [obs-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.6_observabilidad/obs-ejer1) | Solución del ejercicio 1: encontrar el cuello de botella entre `pedidos` y `pagos` |
 
 : {tbl-colwidths="[20,80]"}
 
@@ -501,7 +501,7 @@ Para pensar:
 * ¿Qué alerta habría avisado del problema antes que los clientes?
 
 ::: {.ejemplo}
-**Solución**: [obs-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.8_observabilidad/obs-ejer1) (inténtalo antes de mirarla)
+**Solución**: [obs-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.6_observabilidad/obs-ejer1) (inténtalo antes de mirarla)
 :::
 
 ## Referencias

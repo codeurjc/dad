@@ -1,4 +1,4 @@
-# Tema 5.8: Observabilidad en sistemas distribuidos
+# Tema 5.6: Observabilidad en sistemas distribuidos
 
 ## Transparencias
 
