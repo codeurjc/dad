@@ -1,4 +1,4 @@
-# Tema 5.5: Balanceo de carga y elasticidad
+# Tema 5.4: Balanceo de carga y elasticidad
 
 ## Transparencias
 

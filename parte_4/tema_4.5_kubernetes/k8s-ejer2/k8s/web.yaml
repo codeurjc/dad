@@ -1,0 +1,79 @@
+# Servicio `web` del docker-compose.yml.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 2                # en Compose habría que usar --scale; aquí es parte del manifiesto
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      # `depends_on: condition: service_healthy` no existe en Kubernetes. Este
+      # initContainer hace lo mismo: el contenedor de la aplicación no arranca hasta
+      # que MySQL responde. Aunque se quitara, Kubernetes reiniciaría la aplicación
+      # hasta que la base de datos estuviera lista (como `restart: on-failure`).
+      initContainers:
+        - name: espera-bd
+          image: mysql:8.0
+          command: ["sh", "-c", "until mysqladmin ping -h db --silent; do echo 'esperando a MySQL'; sleep 2; done"]
+      containers:
+        - name: web
+          # `build: .` no existe en Kubernetes: la imagen se construye antes y el clúster
+          # la descarga de un registro (o se carga a mano con kind / minikube)
+          image: codeurjc/k8s-ejer2:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mysql://db/test
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: tablon-bd
+                  key: MYSQL_USER
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: tablon-bd
+                  key: MYSQL_PASSWORD
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+          # La aplicación no tiene Actuator: la página principal consulta la base de
+          # datos, así que sirve para saber si la réplica está lista
+          startupProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 10
+---
+# `ports: - 8080:8080` publicaba el puerto en la máquina. En el clúster, el Service da
+# un nombre y una IP estables y reparte las peticiones entre las réplicas
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 8080

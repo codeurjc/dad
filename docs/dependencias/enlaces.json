@@ -69,8 +69,8 @@
    "fichero": "parte_4/tema_4.4_compose/slides/compose.qmd"
   },
   {
-   "tema": "4.4",
-   "fichero": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd"
+   "tema": "4.5",
+   "fichero": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd"
   },
   {
    "tema": "5.1",
@@ -82,11 +82,15 @@
   },
   {
    "tema": "5.3",
-   "fichero": "parte_5/tema_5.3_bd_distribuidas/slides/bd-distribuidas.qmd"
+   "fichero": "parte_5/tema_5.3_replicacion/slides/replicacion.qmd"
+  },
+  {
+   "tema": "5.4",
+   "fichero": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd"
   },
   {
    "tema": "5.5",
-   "fichero": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd"
+   "fichero": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd"
   },
   {
    "tema": "5.8",
@@ -128,7 +132,7 @@
   },
   {
    "origen": "parte_1/tema_1.2_patrones/slides/patrones.qmd",
-   "destino": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
+   "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "concepto": "Escalado horizontal",
    "diapositiva": 62
   },
@@ -302,7 +306,7 @@
   },
   {
    "origen": "material_complementario/microservicios/slides/microservicios.qmd",
-   "destino": "parte_5/tema_5.3_bd_distribuidas/slides/bd-distribuidas.qmd",
+   "destino": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd",
    "concepto": "ACID",
    "diapositiva": 16
   },
@@ -332,7 +336,7 @@
   },
   {
    "origen": "material_complementario/microservicios/slides/microservicios.qmd",
-   "destino": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
+   "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "concepto": "Balanceador de carga",
    "diapositiva": 23
   },
@@ -350,7 +354,7 @@
   },
   {
    "origen": "material_complementario/microservicios/slides/microservicios.qmd",
-   "destino": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "concepto": "ConfigMaps y Secrets de Kubernetes",
    "diapositiva": 24
   },
@@ -368,13 +372,13 @@
   },
   {
    "origen": "material_complementario/microservicios/slides/microservicios.qmd",
-   "destino": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "concepto": "Rolling update, blue/green, canary",
    "diapositiva": 36
   },
   {
    "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
-   "destino": "parte_5/tema_5.3_bd_distribuidas/slides/bd-distribuidas.qmd",
+   "destino": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd",
    "concepto": "ACID",
    "diapositiva": 47
   },
@@ -386,13 +390,13 @@
   },
   {
    "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
-   "destino": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "concepto": "etcd",
    "diapositiva": 49
   },
   {
    "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
-   "destino": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
+   "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "concepto": "Hash consistente",
    "diapositiva": 57
   },
@@ -404,7 +408,7 @@
   },
   {
    "origen": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
-   "destino": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "concepto": "Control plane de Kubernetes",
    "diapositiva": 66
   },
@@ -782,13 +786,13 @@
   },
   {
    "origen": "material_complementario/seguridad/slides/seguridad.qmd",
-   "destino": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
+   "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "concepto": "TLS / HTTPS",
    "diapositiva": 5
   },
   {
    "origen": "material_complementario/seguridad/slides/seguridad.qmd",
-   "destino": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
+   "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "concepto": "Sticky sessions",
    "diapositiva": 10
   },
@@ -962,7 +966,7 @@
   },
   {
    "origen": "parte_3/tema_3.2_eventos/slides/eventos.qmd",
-   "destino": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
+   "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "concepto": "Escalado horizontal",
    "diapositiva": 21
   },
@@ -1022,7 +1026,7 @@
   },
   {
    "origen": "parte_4/tema_4.1_introduccion/slides/introduccion.qmd",
-   "destino": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
+   "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "concepto": "Balanceador de carga",
    "diapositiva": 35
   },
@@ -1159,58 +1163,70 @@
    "diapositiva": 46
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Clúster de Kubernetes",
    "diapositiva": 2
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
-   "destino": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "concepto": "Balanceo de carga / balanceador",
    "diapositiva": 4
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Operador de Kubernetes",
    "diapositiva": 5
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "parte_2/tema_2.5_db/slides/bd-spring.qmd",
    "concepto": "Aplicación sin estado / con estado",
    "diapositiva": 11
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "parte_2/tema_2.5_db/slides/bd-spring.qmd",
    "concepto": "JPA",
    "diapositiva": 22
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
-   "destino": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "concepto": "TLS / terminación TLS",
    "diapositiva": 23
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "concepto": "Elasticidad",
    "diapositiva": 25
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Pipeline CI/CD (despliegue continuo)",
    "diapositiva": 31
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
-   "destino": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "concepto": "Afinidad de sesión (sticky sessions)",
    "diapositiva": 36
+  },
+  {
+   "origen": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
+   "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
+   "concepto": "Balanceador de carga",
+   "diapositiva": 6
+  },
+  {
+   "origen": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
+   "destino": "parte_5/tema_5.3_replicacion/slides/replicacion.qmd",
+   "concepto": "Replicación de bases de datos",
+   "diapositiva": 11
   },
   {
    "origen": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
@@ -1249,70 +1265,64 @@
    "diapositiva": 14
   },
   {
-   "origen": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
+   "origen": "parte_5/tema_5.3_replicacion/slides/replicacion.qmd",
    "destino": "parte_1/tema_1.2_patrones/slides/patrones.qmd",
    "concepto": "Proxy",
-   "diapositiva": 43
+   "diapositiva": 9
   },
   {
-   "origen": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
+   "origen": "parte_5/tema_5.3_replicacion/slides/replicacion.qmd",
    "destino": "parte_1/tema_1.2_patrones/slides/patrones.qmd",
    "concepto": "Disponibilidad",
-   "diapositiva": 68
+   "diapositiva": 4
   },
   {
-   "origen": "parte_5/tema_5.3_bd_distribuidas/slides/bd-distribuidas.qmd",
+   "origen": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd",
    "destino": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "concepto": "Elasticidad",
    "diapositiva": 5
   },
   {
-   "origen": "parte_5/tema_5.3_bd_distribuidas/slides/bd-distribuidas.qmd",
+   "origen": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd",
    "destino": "parte_1/tema_1.1_introduccion/slides/introduccion.qmd",
    "concepto": "Base de datos replicada / réplica / nodo",
    "diapositiva": 6
   },
   {
-   "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
-   "destino": "parte_5/tema_5.2_arquitecturas/slides/arquitecturas.qmd",
-   "concepto": "HAProxy",
-   "diapositiva": 5
-  },
-  {
-   "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
+   "origen": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Service mesh",
    "diapositiva": 7
   },
   {
-   "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
+   "origen": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "destino": "parte_2/tema_2.2_web/slides/web.qmd",
    "concepto": "Sesión HTTP (HttpSession)",
-   "diapositiva": 17
+   "diapositiva": 25
   },
   {
-   "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
+   "origen": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "destino": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
    "concepto": "Percentil de latencia (p95)",
-   "diapositiva": 35
+   "diapositiva": 50
   },
   {
-   "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
+   "origen": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Kubernetes y HPA",
-   "diapositiva": 37
+   "diapositiva": 52
   },
   {
-   "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
-   "destino": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
+   "origen": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
+   "destino": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
    "concepto": "Pod",
-   "diapositiva": 39
+   "diapositiva": 42
   },
   {
-   "origen": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
+   "origen": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "destino": "material_complementario/microservicios/slides/microservicios.qmd",
    "concepto": "Réplicas de lectura",
-   "diapositiva": 39
+   "diapositiva": 54
   },
   {
    "origen": "parte_5/tema_5.8_observabilidad/slides/observabilidad.qmd",
@@ -1327,8 +1337,8 @@
    "diapositiva": 57
   },
   {
-   "origen": "parte_4/tema_4.4_kubernetes/slides/kubernetes.qmd",
-   "destino": "parte_5/tema_5.5_balanceo/slides/balanceo.qmd",
+   "origen": "parte_4/tema_4.5_kubernetes/slides/kubernetes.qmd",
+   "destino": "parte_5/tema_5.4_balanceo/slides/balanceo.qmd",
    "concepto": "TLS / terminación TLS",
    "diapositiva": 23
   }

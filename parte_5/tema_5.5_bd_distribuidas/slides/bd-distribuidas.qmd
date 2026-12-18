@@ -1,5 +1,5 @@
 ---
-title: "Tema 5.3: Bases de datos distribuidas"
+title: "Tema 5.5: Bases de datos distribuidas"
 subtitle: "Desarrollo de Aplicaciones Distribuidas · Tema 4"
 author:
   - "Francisco Gortázar"

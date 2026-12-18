@@ -1,6 +1,6 @@
 ---
 title: "Balanceo de carga y elasticidad"
-subtitle: "Tema 5.5 · Desarrollo de Aplicaciones Distribuidas"
+subtitle: "Tema 5.4 · Desarrollo de Aplicaciones Distribuidas"
 institute: "ETSII · Universidad Rey Juan Carlos"
 lang: es
 # Trae su propia diapositiva de contenidos: sin indice automatico.
@@ -19,15 +19,17 @@ format:
 1. ¿Por qué balancear la carga?
 2. Dónde se balancea: DNS, capa 4, capa 7 y en el cliente
 3. Algoritmos de balanceo
-4. Comprobaciones de salud
-5. El problema del estado: *sticky sessions* y sesiones externalizadas
-6. TLS en el balanceador: terminación, *SSL passthrough* y re-cifrado
-7. Alta disponibilidad del propio balanceador
-8. Elasticidad: qué es y cómo conseguirla
-9. Ejercicio
+4. HAProxy: configuración y página de estadísticas
+5. Comprobaciones de salud
+6. El problema del estado: *sticky sessions*, sesiones y cachés externalizadas
+7. TLS en el balanceador: terminación, *SSL passthrough* y re-cifrado
+8. Alta disponibilidad del propio balanceador
+9. Balanceo en Kubernetes: por qué no hace falta un balanceador aparte
+10. Elasticidad: qué es y cómo conseguirla
+11. Ejercicio
 
 ::: {.ejemplo}
-**Código de los ejemplos**: carpeta [`parte_5/tema_5.5_balanceo`](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo) del repositorio de la asignatura.
+**Código de los ejemplos**: carpeta [`parte_5/tema_5.4_balanceo`](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo) del repositorio de la asignatura.
 :::
 
 # ¿Por qué balancear?
@@ -68,7 +70,7 @@ Un **balanceador de carga** recibe las peticiones de los clientes y las reparte 
 * **Enrutado**: `/api` a un servicio, `/static` a otro (capa 7)
 
 ::: {.ejemplo}
-En el tema 5 ya montamos HAProxy delante de varias instancias (`ejem4-haproxy`). Aquí profundizamos en cómo funciona y en sus problemas.
+En el tema 5.2 la topología con balanceador aparece como un paso más en la evolución de una arquitectura. Aquí vemos cómo funciona y sus problemas, con HAProxy como balanceador de ejemplo.
 :::
 
 # Dónde se balancea
@@ -124,12 +126,117 @@ public synchronized Backend choose(List<Backend> healthy, String clientKey) {
 ```
 
 ::: {.ejercicio}
-Este código forma parte de la solución del ejercicio del tema ([balanceo-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejer1)).
+Este código forma parte de la solución del ejercicio del tema ([balanceo-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejer1)).
 :::
 
 ## Hash consistente
 
 ![](images/hash-consistente.svg){fig-align="center" width="95%"}
+
+## Otros algoritmos
+
+* **Menor latencia**: al servidor que más rápido está respondiendo
+    - Útil con servidores en varias regiones, o si uno está muy cargado y tarda en responder
+* **Menor ancho de banda**: al servidor con menos tráfico en curso
+* **Prioridad**: a la instancia viva de mayor prioridad; el resto queda de respaldo (`backup` en HAProxy)
+* **Por URL o por sus parámetros** (capa 7): cada ruta o valor de parámetro a un grupo de servidores (`balance uri`, `balance url_param`, o `use_backend` con ACLs)
+
+# HAProxy
+
+## HAProxy
+
+:::: columns
+::: {.column width="65%"}
+* Balanceador **de código abierto**, muy usado en producción
+* Funciona en **capa 4** (`mode tcp`) y en **capa 7** (`mode http`)
+* Tiene una **página de estadísticas**
+* Lo usaremos en Docker, con la imagen oficial (`haproxy`)
+:::
+::: {.column width="35%"}
+![](images/haproxy-logo.png){width=80%}
+:::
+::::
+
+## Página de estadísticas
+
+* Cuántos servidores ve HAProxy y en qué estado están: caídos en **rojo**, los que responden en **verde**
+* HAProxy sabe si un servidor está vivo gracias a las **comprobaciones de salud** (`check`)
+
+![](images/haproxy-stats.png){fig-align="center" width="95%"}
+
+## Configuración: `haproxy.cfg` (I)
+
+::: {.ejemplo}
+**[ejem1-jmeter/haproxy.cfg](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.2_arquitecturas/ejem1-jmeter/haproxy.cfg)**: balanceador delante de varias instancias de una aplicación Spring, arrancadas con Docker Compose.
+:::
+
+Configuración global y opciones por defecto:
+
+```haproxy
+global
+    log stdout format raw local0      # log por la salida estándar
+
+defaults
+    log     global
+    mode    http                      # http → capa 7; tcp → capa 4
+    option  httplog                   # log de las peticiones HTTP
+    option  dontlognull               # sin líneas para conexiones vacías
+    timeout connect 5000              # ms para conectar con un servidor
+    timeout client  50000             # ms sin datos del cliente
+    timeout server  50000             # ms sin datos del servidor
+```
+
+## Configuración: los *timeouts*
+
+* **`timeout connect`**: cuánto espera HAProxy al conectar con un servidor
+    - Si se agota, lo da por caído y busca otro al que enviar la petición
+* **`timeout client`** y **`timeout server`**: cuánto mantiene abierta una conexión (con el cliente o con el servidor) sin recibir datos
+    - Pasado ese tiempo, la conexión se libera
+    - Imprescindible para no agotar recursos con conexiones abandonadas
+
+## Configuración: `haproxy.cfg` (II)
+
+Resolver de Docker, para que HAProxy **descubra las instancias** por DNS:
+
+```haproxy
+resolvers docker_dns
+    nameserver dns1 127.0.0.11:53     # DNS interno de Docker
+    resolve_retries 3
+    timeout retry   1s
+    hold valid      10s               # tiempo que da por buena una IP antes de volver a preguntar
+```
+
+Página de estadísticas:
+
+```haproxy
+frontend stats
+    bind *:8404                       # http://localhost:8404/stats
+    stats enable
+    stats uri /stats
+    stats refresh 5s
+    stats admin if LOCALHOST          # permite gestionar los servidores desde la web
+```
+
+## Configuración: `haproxy.cfg` (III)
+
+Cada punto de entrada es un `frontend`; los servidores entre los que se reparte, un `backend`:
+
+```haproxy
+frontend http-in
+    bind *:80
+    default_backend spring_apps
+
+backend spring_apps
+    balance roundrobin                        # algoritmo de balanceo
+    option httpchk GET /actuator/health       # comprobación de salud (Spring Boot Actuator)
+    # Hasta 6 instancias del servicio spring-app, descubiertas por DNS.
+    # 'init-addr last,libc,none': no falla si la aplicación aún no ha arrancado
+    server-template app- 6 spring-app:8080 check resolvers docker_dns init-addr last,libc,none
+```
+
+::: {.small}
+Con `docker compose up --scale spring-app=3`, HAProxy encuentra las tres instancias sin tocar la configuración.
+:::
 
 # Comprobaciones de salud
 
@@ -172,7 +279,7 @@ Sin apagado ordenado, **cada vez que el autoescalado quita una instancia** algun
 ## Ejemplo 1: round robin con sesión en memoria
 
 ::: {.ejemplo}
-**[balanceo-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem1)**: tres instancias detrás de HAProxy; cada una cuenta las visitas del usuario en su `HttpSession`.
+**[balanceo-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem1)**: tres instancias detrás de HAProxy; cada una cuenta las visitas del usuario en su `HttpSession`.
 :::
 
 ```java
@@ -241,7 +348,7 @@ Las *sticky sessions* son un parche útil para aplicaciones con estado heredadas
 ## Ejemplo 2: sesión en Redis
 
 ::: {.ejemplo}
-**[balanceo-ejem2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem2)**: el **mismo controlador** que el ejemplo 1, con Spring Session guardando la `HttpSession` en Redis. Round robin, sin *sticky sessions*.
+**[balanceo-ejem2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem2)**: el **mismo controlador** que el ejemplo 1, con Spring Session guardando la `HttpSession` en Redis. Round robin, sin *sticky sessions*.
 :::
 
 ```xml
@@ -267,6 +374,44 @@ $ for i in 1 2 3 4; do curl -s -b c.txt -c c.txt localhost:8080; echo; done
 ```
 
 * Las instancias son **intercambiables** (*stateless*): requisito para la **elasticidad**
+
+## La caché local también es estado
+
+::: {.ejemplo}
+**[ejem1-jmeter](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.2_arquitecturas/ejem1-jmeter)**, `docker-compose-ejem3-lb.yml`: HAProxy delante de varias instancias de una aplicación con **caché en memoria** (`ejem-2-cache`).
+:::
+
+Con varias instancias, cada una tiene **su propia caché**:
+
+* **Lecturas**: si leo de la instancia 1 y luego de la 2, la 1 tiene el dato en caché pero la 2 no
+* **Escrituras**: si escribo en la instancia 1, invalida su caché, pero la 2 sigue sirviendo el dato **antiguo**
+
+## Caché distribuida
+
+* Solución: una caché **compartida** por todas las instancias (Redis, Memcached)
+* La aplicación mira primero en Redis:
+    - Si el dato está, lo devuelve
+    - Si no, hace la consulta, guarda el resultado en Redis y lo devuelve
+* En Spring, el código con `@Cacheable` no cambia: solo la configuración
+
+```java
+@Configuration
+@EnableCaching
+public class CacheConfiguration {
+    @Bean
+    public RedisCacheConfiguration redisCacheManager() {
+        return RedisCacheConfiguration.defaultCacheConfig()
+            .entryTtl(Duration.ofMinutes(10))            // los datos viven 10 min en caché
+            .disableCachingNullValues()
+            .serializeValuesWith(RedisSerializationContext.SerializationPair
+                .fromSerializer(new GenericJacksonJsonRedisSerializer(new ObjectMapper())));
+    }
+}
+```
+
+::: {.ejemplo}
+**[ejem1-jmeter](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.2_arquitecturas/ejem1-jmeter)**, `docker-compose-ejem4-lb-redis.yml`: la misma topología con la caché en Redis (`ejem-2-cache-redis`).
+:::
 
 # TLS en el balanceador
 
@@ -306,7 +451,7 @@ Precio: el balanceador **no ve nada** de la petición. Nada de enrutado por ruta
 ## Ejemplo 3: SSL passthrough con HAProxy
 
 ::: {.ejemplo}
-**[balanceo-ejem3](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem3)**: la misma aplicación con los tres modos (`haproxy-passthrough.cfg`, `haproxy-terminacion.cfg`, `haproxy-recifrado.cfg`).
+**[balanceo-ejem3](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem3)**: la misma aplicación con los tres modos (`haproxy-passthrough.cfg`, `haproxy-terminacion.cfg`, `haproxy-recifrado.cfg`).
 :::
 
 ```haproxy
@@ -370,6 +515,71 @@ $ curl -k https://localhost:8443/          # compara la respuesta en cada modo
 * En la nube: balanceadores gestionados (AWS ELB, Google Cloud Load Balancing...) ya replicados
 * Varios balanceadores **activos** a la vez: DNS con varias IPs o *anycast*
 
+# Balanceo en Kubernetes
+
+## En Kubernetes no se despliega un balanceador
+
+Con Docker Compose poníamos un HAProxy delante de las réplicas. En Kubernetes **no hace falta**: el balanceo es parte de la plataforma.
+
+* Un **Service** tiene un nombre DNS y una IP virtual estables, y reparte el tráfico entre los pods que selecciona
+* Solo entre los pods **listos** (*readiness*): los que arrancan, fallan o se apagan salen solos del reparto
+* La lista de pods (**EndpointSlices**) se actualiza sola al escalar o al desplegar una versión nueva
+* **kube-proxy**, en cada nodo, convierte el Service en reglas del núcleo (iptables, IPVS o nftables)
+    - No hay un proceso balanceador por el que pase todo el tráfico: el reparto se hace en el nodo de origen
+    - Por eso no hay un **punto único de fallo** que proteger
+
+## El Service es el balanceador
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector:
+    app: web              # reparte entre todos los pods con esta etiqueta...
+  ports:
+    - port: 80
+      targetPort: 8080
+# ...que estén listos según su readinessProbe (el "option httpchk" de HAProxy)
+```
+
+```bash
+$ kubectl scale deployment web --replicas=5          # sin tocar ninguna configuración
+$ kubectl get endpointslices -l kubernetes.io/service-name=web
+NAME        ADDRESSTYPE   PORTS   ENDPOINTS                                       AGE
+web-7xk2p   IPv4          8080    10.244.1.7,10.244.2.4,10.244.1.9 + 2 more...    3m
+```
+
+::: {.small}
+Lo vimos en el tema 4.5 (Kubernetes): [k8s-ejem2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem2) reparte las peticiones entre dos réplicas sin ningún balanceador.
+:::
+
+## De HAProxy a Kubernetes
+
+| Con HAProxy | En Kubernetes |
+|---|---|
+| `backend` con `server-template` y el DNS de Docker | **Service** + EndpointSlices |
+| `option httpchk` (comprobaciones de salud) | **readinessProbe** de cada pod |
+| `frontend` en el puerto 80: rutas, *hosts*, TLS (capa 7) | **Ingress** o **Gateway API** |
+| Balanceador del proveedor delante de todo | Service `type: LoadBalancer` |
+| `cookie SERVERID` (*sticky sessions*) | `sessionAffinity: ClientIP` o afinidad por cookie en el Ingress |
+| Sacar un servidor antes de apagarlo | El pod que termina sale de los *endpoints* (+ `preStop`) |
+
+: {tbl-colwidths="[50,50]"}
+
+## Entonces, ¿ya no hay balanceador?
+
+Sí lo hay, pero **lo pone la plataforma**:
+
+* El **controlador de Ingress** (NGINX, Traefik, Envoy, HAProxy...) es un balanceador de **capa 7** que reparte directamente entre los pods
+* Para entrar desde fuera del clúster sigue haciendo falta una puerta: el balanceador del proveedor de la nube (`LoadBalancer`) o el Ingress
+* El Service de kube-proxy balancea en **capa 4**: reparte **conexiones**, no peticiones
+
+::: {.aviso}
+Con conexiones persistentes (HTTP *keep-alive*, gRPC sobre HTTP/2) un cliente se queda **pegado** a un pod y el reparto puede ser muy desigual. Para balancear petición a petición hace falta capa 7: un Ingress, una *service mesh* o balanceo en el cliente.
+:::
+
 # Elasticidad
 
 ## Escalabilidad vs elasticidad
@@ -390,7 +600,7 @@ $ curl -k https://localhost:8443/          # compara la respuesta en cada modo
 ![](images/elasticidad-simulacion.svg){fig-align="center" width="95%"}
 
 ::: {.small}
-Simulación de [balanceo-ejem4](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem4) (`ElasticitySimulation`): cada réplica atiende 100 pet/s, objetivo 60 % de CPU, las réplicas tardan 2 minutos en estar listas.
+Simulación de [balanceo-ejem4](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem4) (`ElasticitySimulation`): cada réplica atiende 100 pet/s, objetivo 60 % de CPU, las réplicas tardan 2 minutos en estar listas.
 :::
 
 ## Cómo conseguir elasticidad (I): la aplicación
@@ -531,18 +741,25 @@ La elasticidad no es gratis: **instancias sin estado**, buenas **métricas** (te
 * **Capa 4** reparte conexiones; **capa 7** entiende HTTP (rutas, cabeceras, cookies)
 * **Comprobaciones de salud** y **apagado ordenado** para que las instancias entren y salgan sin errores
 * **Sticky sessions**: afinidad por cookie o IP; útiles, pero el objetivo es tener instancias **sin estado**
+* **Sesión y caché compartidas** (Redis) para que cualquier instancia pueda atender cualquier petición
 * **SSL passthrough**: cifrado de extremo a extremo a costa de perder la capa 7
+* **Kubernetes** trae el balanceo: el Service reparte entre los pods listos y el Ingress añade la capa 7
 * **Elasticidad**: ajustar automáticamente las instancias a la demanda (medir → decidir → actuar)
 
 ## Ejemplos del tema
 
 | Proyecto | Contenido |
 |---|---|
-| [balanceo-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem1) | HAProxy con round robin y con *sticky sessions*; descubrimiento de réplicas por DNS |
-| [balanceo-ejem2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem2) | Sesión en Redis con Spring Session: instancias sin estado |
-| [balanceo-ejem3](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem3) | *SSL passthrough*, terminación y re-cifrado |
-| [balanceo-ejem4](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejem4) | Elasticidad: algoritmo de autoescalado, simulación y HPA de Kubernetes |
-| [balanceo-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejer1) | Solución del ejercicio 1: balanceador de carga HTTP en Java |
+| [balanceo-ejem1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem1) | HAProxy con round robin y con *sticky sessions*; descubrimiento de réplicas por DNS |
+| [balanceo-ejem2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem2) | Sesión en Redis con Spring Session: instancias sin estado |
+| [balanceo-ejem3](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem3) | *SSL passthrough*, terminación y re-cifrado |
+| [balanceo-ejem4](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejem4) | Elasticidad: algoritmo de autoescalado, simulación y HPA de Kubernetes |
+| [ejem3-cache-distribuida](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/ejem3-cache-distribuida) | Sesiones compartidas entre instancias con Spring Session JDBC |
+| [ejem3-cache-distribuida2](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/ejem3-cache-distribuida2) | Variante con una aplicación de libros y autenticación |
+| [ejem4-haproxy](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/ejem4-haproxy) | Tablón de anuncios detrás de HAProxy, con y sin TLS |
+| [ejem4b-haproxy-ssl-passthrough](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/ejem4b-haproxy-ssl-passthrough) | HAProxy en modo *SSL passthrough* |
+| [ejem1-jmeter](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.2_arquitecturas/ejem1-jmeter) (tema 5.2) | HAProxy con caché en memoria y con caché en Redis |
+| [balanceo-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejer1) | Solución del ejercicio 1: balanceador de carga HTTP en Java |
 
 : {tbl-colwidths="[22,78]"}
 
@@ -581,7 +798,7 @@ Para pensar:
 * ¿Qué tendrías que cambiar para soportar **SSL passthrough**?
 
 ::: {.ejemplo}
-**Solución**: [balanceo-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.5_balanceo/balanceo-ejer1) (inténtalo antes de mirarla)
+**Solución**: [balanceo-ejer1](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo/balanceo-ejer1) (inténtalo antes de mirarla)
 :::
 
 ## Referencias

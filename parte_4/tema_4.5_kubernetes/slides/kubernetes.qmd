@@ -1,6 +1,6 @@
 ---
 title: "Kubernetes"
-subtitle: "Tema 4.4 · Desarrollo de Aplicaciones Distribuidas"
+subtitle: "Tema 4.5 · Desarrollo de Aplicaciones Distribuidas"
 institute: "ETSII · Universidad Rey Juan Carlos"
 lang: es
 # Trae su propia diapositiva de contenidos: sin indice automatico.
@@ -23,10 +23,10 @@ format:
 5. Aplicaciones con estado: StatefulSet y volúmenes · Ingress
 6. Escalado automático y actualizaciones sin parada
 7. Kustomize y despliegue continuo
-8. Ejercicio
+8. Ejercicios
 
 ::: {.ejemplo}
-**Código de los ejemplos**: carpeta [`parte_4/tema_4.4_kubernetes`](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes). Para probarlos basta un clúster local: [kind](https://kind.sigs.k8s.io/), [minikube](https://minikube.sigs.k8s.io/) o el de Docker Desktop.
+**Código de los ejemplos**: carpeta [`parte_4/tema_4.5_kubernetes`](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes). Para probarlos basta un clúster local: [kind](https://kind.sigs.k8s.io/), [minikube](https://minikube.sigs.k8s.io/) o el de Docker Desktop.
 :::
 
 # De Compose a Kubernetes
@@ -119,7 +119,7 @@ Este modelo hace que los ficheros YAML se puedan guardar en Git y aplicar autom�
 ## Ejemplo 1: Deployment
 
 ::: {.ejemplo}
-**[k8s-ejem1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem1)**: aplicación Spring Boot que responde con un mensaje, su versión y el **nombre del pod**.
+**[k8s-ejem1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem1)**: aplicación Spring Boot que responde con un mensaje, su versión y el **nombre del pod**.
 :::
 
 ::: columns
@@ -357,7 +357,7 @@ Una base de datos no es intercambiable: necesita **identidad estable** y **sus d
 ## Ejemplo 2: aplicación con MySQL
 
 ::: {.ejemplo}
-**[k8s-ejem2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem2)**: API de notas (Spring + JPA, 2 réplicas) con MySQL en un StatefulSet.
+**[k8s-ejem2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem2)**: API de notas (Spring + JPA, 2 réplicas) con MySQL en un StatefulSet.
 :::
 
 ::: columns
@@ -434,7 +434,7 @@ spec:
 ```
 :::
 ::: {.column width="50%"}
-* Necesita un **controlador** instalado (NGINX, Traefik, HAProxy, Envoy...): es un balanceador (tema 5.5) configurado automáticamente
+* Necesita un **controlador** instalado (NGINX, Traefik, HAProxy, Envoy...): es un balanceador (tema 5.4) configurado automáticamente
 * `minikube addons enable ingress`
 * TLS: sección `tls` con un Secret con el certificado (o **cert-manager** con Let's Encrypt)
 * Su sucesor es la **Gateway API** (`Gateway`, `HTTPRoute`), más expresiva y ya estable
@@ -471,7 +471,7 @@ spec:
 ```
 :::
 ::: {.column width="45%"}
-* Es la **elasticidad** del tema 5.5, hecha por la plataforma
+* Es la **elasticidad** del tema 5.4, hecha por la plataforma
 * El % se calcula sobre los **requests**
 * Solo funciona bien si la aplicación es **sin estado** y arranca rápido
 * `behavior` para no subir y bajar continuamente (ventana de estabilización)
@@ -523,7 +523,7 @@ spring.lifecycle.timeout-per-shutdown-phase=20s
 ## Ejemplo 3: escalado y actualizaciones
 
 ::: {.ejemplo}
-**[k8s-ejem3](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem3)**: servicio que calcula números primos (CPU) con HPA, *rolling update*, PDB y apagado ordenado.
+**[k8s-ejem3](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem3)**: servicio que calcula números primos (CPU) con HPA, *rolling update*, PDB y apagado ordenado.
 :::
 
 ```bash
@@ -575,7 +575,7 @@ Integrado en `kubectl` (`apply -k`). `configMapGenerator` añade un *hash* al no
 * ***GitOps*** (Argo CD, Flux): el clúster **se sincroniza** con un repositorio de manifiestos; el pipeline solo hace un commit con la nueva etiqueta. Git es la fuente de verdad y queda auditado
 
 ::: {.ejemplo}
-Pipeline de ejemplo con GitHub Actions: [`k8s-ejem3/ci/github-actions.yml`](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem3/ci/github-actions.yml)
+Pipeline de ejemplo con GitHub Actions: [`k8s-ejem3/ci/github-actions.yml`](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem3/ci/github-actions.yml)
 :::
 
 ## Resumen
@@ -593,10 +593,11 @@ Pipeline de ejemplo con GitHub Actions: [`k8s-ejem3/ci/github-actions.yml`](http
 
 | Proyecto | Contenido |
 |---|---|
-| [k8s-ejem1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem1) | Deployment, Service, ConfigMap, Secret, sondas y recursos con una aplicación Spring Boot mínima |
-| [k8s-ejem2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem2) | Aplicación con MySQL: StatefulSet, volumen persistente, Service *headless*, Secret e Ingress |
-| [k8s-ejem3](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejem3) | HPA, *rolling update*, PDB, apagado ordenado, Kustomize (dev/prod) y pipeline de CI/CD |
-| [k8s-ejer1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejer1) | Solución del ejercicio 1: productor y consumidor con RabbitMQ en Kubernetes |
+| [k8s-ejem1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem1) | Deployment, Service, ConfigMap, Secret, sondas y recursos con una aplicación Spring Boot mínima |
+| [k8s-ejem2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem2) | Aplicación con MySQL: StatefulSet, volumen persistente, Service *headless*, Secret e Ingress |
+| [k8s-ejem3](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejem3) | HPA, *rolling update*, PDB, apagado ordenado, Kustomize (dev/prod) y pipeline de CI/CD |
+| [k8s-ejer1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejer1) | Solución del ejercicio 1: productor y consumidor con RabbitMQ en Kubernetes |
+| [k8s-ejer2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejer2) | Solución del ejercicio 2: el tablón de anuncios con MySQL, del Compose a Kubernetes |
 
 : {tbl-colwidths="[18,82]"}
 
@@ -606,7 +607,7 @@ docker build -t codeurjc/k8s-ejem1:v1 k8s-ejem1 && kind load docker-image codeur
 kubectl apply -f k8s-ejem1/k8s/
 ```
 
-# Ejercicio
+# Ejercicios
 
 ## Ejercicio 1: colas en Kubernetes (I)
 
@@ -628,13 +629,57 @@ Comprueba y razona:
 
 * Borra el pod de RabbitMQ: ¿se pierden los mensajes en cola? ¿Qué hacen mientras el productor y los consumidores?
 * Escala el consumidor a 3 réplicas: ¿cómo se reparten los mensajes? ¿Qué ve cada navegador en la página web?
-* La página usa un **WebSocket**: ¿hace falta afinidad de sesión (*sticky sessions*, tema 5.5) en el Ingress?
+* La página usa un **WebSocket**: ¿hace falta afinidad de sesión (*sticky sessions*, tema 5.4) en el Ingress?
 * ¿Tendría sentido un HPA para el consumidor? ¿Qué métrica usarías: CPU o la longitud de la cola?
 
 Entrega un script que despliegue el entorno `dev` y compruebe automáticamente que los mensajes llegan.
 
 ::: {.ejemplo}
-**Solución**: [k8s-ejer1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.4_kubernetes/k8s-ejer1) (inténtalo antes de mirarla)
+**Solución**: [k8s-ejer1](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejer1) (inténtalo antes de mirarla)
+:::
+
+## Ejercicio 2: del Compose a Kubernetes (I)
+
+::: {.ejercicio}
+Despliega en Kubernetes el tablón de anuncios con MySQL del [ejercicio 1 del tema 4.3](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.3/ejercicio-1). Parte de su `docker-compose-healthcheck.yml` y traduce **cada** elemento a recursos de Kubernetes.
+:::
+
+```yaml
+services:
+  web:
+    build: .
+    ports: ["8080:8080"]
+    environment: [SPRING_DATASOURCE_URL=jdbc:mysql://db/test, SPRING_DATASOURCE_USERNAME=root, ...]
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: mysql:8.0
+    environment: [MYSQL_ROOT_PASSWORD=password, MYSQL_DATABASE=test]
+    volumes: ["./mysql:/var/lib/mysql"]
+    healthcheck: { test: ["CMD", "mysqladmin", "ping", ...] }
+```
+
+Requisitos:
+
+1. La aplicación se sigue conectando a `jdbc:mysql://db/test`: **sin cambiar** su código ni su configuración
+2. Los datos de MySQL sobreviven a que se borre su pod
+3. Las contraseñas no aparecen en los manifiestos de los contenedores
+4. Dos réplicas de la aplicación, que no arrancan hasta que MySQL está listo
+
+## Ejercicio 2: del Compose a Kubernetes (II)
+
+Haz una tabla con cada elemento del Compose y lo que lo sustituye en Kubernetes, y razona:
+
+* ¿Qué hace en Kubernetes el papel de `build: .`? ¿Y el de `ports`?
+* ¿Por qué el *bind mount* `./mysql` no sirve en un clúster? ¿Deployment o StatefulSet para MySQL?
+* `depends_on` no existe: ¿qué pasa si no haces nada? ¿Qué alternativas hay?
+* La aplicación no tiene Actuator: ¿qué sondas le pones?
+* Con dos réplicas, ¿quién reparte las peticiones entre ellas?
+
+Entrega un script que construya la imagen, despliegue la aplicación y compruebe que un anuncio sigue ahí después de borrar el pod de MySQL.
+
+::: {.ejemplo}
+**Solución**: [k8s-ejer2](https://github.com/codeurjc/dad/tree/main/parte_4/tema_4.5_kubernetes/k8s-ejer2) (inténtalo antes de mirarla)
 :::
 
 ## Referencias

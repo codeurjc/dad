@@ -1,0 +1,65 @@
+# Servicio `db` del docker-compose.yml.
+# En Compose, el nombre del servicio ("db") es también su nombre DNS. Aquí ese papel lo
+# hace un Service: la aplicación se conecta a jdbc:mysql://db/test sin cambiar nada.
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+spec:
+  clusterIP: None            # headless: cada pod tiene un nombre estable (db-0.db)
+  selector:
+    app: db
+  ports:
+    - port: 3306
+---
+# StatefulSet en vez de Deployment: identidad estable y un volumen propio por pod.
+# Sustituye al bind mount ./mysql:/var/lib/mysql, que en un clúster no tiene sentido
+# (el pod puede acabar en cualquier nodo).
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: db
+spec:
+  serviceName: db
+  replicas: 1
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          ports:
+            - containerPort: 3306
+          envFrom:
+            - secretRef:
+                name: tablon-bd
+          volumeMounts:
+            - name: datos
+              mountPath: /var/lib/mysql
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              memory: 1Gi
+          # El `healthcheck` del Compose se convierte en una sonda de disponibilidad:
+          # el Service no envía tráfico a MySQL hasta que responde
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$MYSQL_ROOT_PASSWORD\""]
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 5
+  volumeClaimTemplates:
+    - metadata:
+        name: datos
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi

@@ -1,0 +1,282 @@
+---
+title: "Presentación de la asignatura"
+subtitle: "Desarrollo de aplicaciones distribuidas · Curso 2026/27"
+author:
+  - name: "Francisco Gortázar"
+    email: "francisco.gortazar@urjc.es"
+  - name: "Micael Gallego"
+    email: "micael.gallego@urjc.es"
+  - name: "Michel Maes"
+    email: "michel.maes@urjc.es"
+  - name: "Óscar Soto"
+    email: "oscar.soto@urjc.es"
+  - name: "Iván Chicano"
+    email: "ivan.chicano@urjc.es"
+date: "2027-01-28"
+date-format: "MM-YYYY"
+# Convertida de "Guia de la asignatura.odp". No tiene secciones `#`: sin
+# indices automaticos.
+show-index: false
+format:
+  codeurjc-revealjs:
+    css: guia.css
+---
+
+## Datos de la asignatura
+
+**Desarrollo de aplicaciones distribuidas**
+
+- **Tipo:** Obligatoria
+- **Período de impartición:** Segundo semestre
+- **Créditos:** 6
+  - **Clase:** 28 clases de 2h → 56h
+  - **Trabajo total:** 180h (56h clase / 124h fuera)
+- **Web:** Aula Virtual
+
+## Objetivos
+
+- Ofrecer al alumno una visión general de los **problemas** y **soluciones** al **desarrollar aplicaciones distribuidas**
+- Características de este tipo de aplicaciones:
+  - Compuestas de diferentes servicios que se ejecutan en diferentes máquinas
+  - Estos servicios cooperan para ofrecer servicios, pero son autónomos
+  - Se comunican por red
+- Es **recomendable** haber cursado POO y Redes de Computadores
+
+---
+
+- El temario de la asignatura se divide en 5 temas:
+  - **Tema 1: Introducción**
+  - **Tema 2: Desarrollo de aplicaciones y servicios web**
+  - **Tema 3: Comunicación de aplicaciones distribuidas**
+  - **Tema 4: Despliegue y actualización de aplicaciones**
+  - **Tema 5: Escalabilidad y tolerancia a fallos**
+
+## Metodología docente
+
+- El objetivo es que los alumnos desarrollen una aplicación web como si estuvieran **trabajando profesionalmente**
+
+## {background-image="images/equipo.png" background-size="cover"}
+
+## {background-image="images/hackathon.png" background-size="cover"}
+
+## ¿Qué técnicas docentes nos permiten simular el "mundo real" en el aula? {.foto-izquierda background-image="images/bombillas.png" background-size="cover"}
+
+## Aprendizaje basado en proyectos {.foto-centro background-color="#000"}
+
+*Project Based Learning*
+
+## Aprendizaje basado en proyectos (PBL)
+
+- Estrategia de aprendizaje en la que los estudiantes se enfrentan a un **proyecto** que deben desarrollar
+- Metodología docente basada en el **alumnado como protagonista** de su propio aprendizaje
+- El aprendizaje de **conocimientos** tiene la misma importancia que la adquisición de **habilidades** y **actitudes**
+
+---
+
+- El método consiste en la realización de un **proyecto**, normalmente de cierta envergadura y en **grupo**
+- El proyecto ha sido analizado previamente por el profesor para asegurarse de que el **alumno tiene todo lo necesario** para resolverlo, y que en su resolución desarrollará todas las destrezas que se desea
+
+## PBL en Desarrollo de aplicaciones distribuidas {.foto-abajo background-color="#222" background-image="images/aplicacion-web.png" background-size="100% auto" background-position="top"}
+
+## PBL en Desarrollo de aplicaciones distribuidas
+
+- **Desarrollo de una aplicación distribuida en grupos de 3/4 alumnos**
+  - Para simular un equipo de desarrollo medio en el "mundo real"
+  - Favorece el desarrollo de competencias, habilidades, *soft skills*...
+
+---
+
+- **Usando las tecnologías del temario**
+  - Para que tengan una base común y el profesor les pueda guiar
+- **Usando herramientas profesionales**
+  - Para estar preparados para el "mundo real"
+
+## Metodología docente
+
+- Clases magistrales
+- Proyecto con entrega
+- Prácticas:
+  - Todos los martes comenzando el 9 ó 16 de febrero 
+  - Clases de prácticas en el Laboratorios 2, aula S10
+  - Un enunciado diferente cada día
+  - Opcionales, sirven para fijar lo explicado en el aula de teoría
+- **Software necesario**
+  - Google Chrome
+  - Java
+  - Docker
+  - VSCode o Eclipse STS
+- Tanto el contenido como el software utilizado están bajo licencias tipo "software libre"
+
+## Temario
+
+- **Tema 1: Introducción (clase magistral)**
+  - Tema 1.1: Introducción
+  - Tema 1.2: Patrones arquitectónicos
+
+---
+
+- **Tema 2: Desarrollo de aplicaciones y servicios web (10 horas de vídeos aprox.)**
+  - Tema 2.1: Spring y Maven
+  - Tema 2.2: Aplicaciones web con Spring
+  - Tema 2.3: APIs REST con Spring
+  - Tema 2.4: Introducción a las bases de datos
+  - Tema 2.5: Bases de datos SQL en Spring
+  - Tema 2.6: Construcción y despliegue
+  - Tema 2.7: Seguridad en Spring
+
+---
+
+- **Tema 3: Comunicación de aplicaciones distribuidas (3 horas de vídeos aprox.)**
+  - Tema 3.1: Comunicación de aplicaciones: RPC
+  - Tema 3.2: Comunicación de aplicaciones: Mensajes
+
+---
+
+- **Tema 4: Despliegue y actualización de aplicaciones (15 horas de vídeos aprox.)**
+  - Tema 4.1: Introducción
+  - Tema 4.2: Docker
+  - Tema 4.3: Creación de imágenes Docker
+  - Tema 4.4: Docker compose
+  - Tema 4.5: Kubernetes
+
+---
+
+- **Tema 5: Escalabilidad y tolerancia a fallos (4 horas de vídeos aprox.)**
+  - Tema 5.1: Pruebas de carga
+  - Tema 5.2: Arquitecturas escalables
+  - Tema 5.3: Replicación de bases de datos
+  - Tema 5.4: Balanceo de carga y elasticidad
+  - Tema 5.5: Bases de datos distribuidas
+  - Tema 5.8: Observabilidad
+
+## Evaluación
+
+- **Práctica obligatoria: 50%**
+- **Examen: 50%**
+  - Presencial en fecha oficial
+
+---
+
+- Es necesario **aprobar cada prueba por separado** para aprobar la asignatura
+  - La nota será la media ponderada (de acuerdo a los porcentajes indicados)
+- Las pruebas superadas **se guardan para la convocatoria extraordinaria**
+  - Pero no para cursos posteriores
+- Para aprobar la asignatura en junio se deberán realizar las pruebas no superadas durante la evaluación ordinaria
+- Si la práctica está incompleta en mayo, se terminará en la convocatoria extraordinaria
+
+---
+
+- **Práctica obligatoria:**
+  - Una única práctica obligatoria
+  - Se entrega a través del Aula Virtual
+  - Enunciado ya disponible
+  - Nota mínima: 5
+- **Prácticas opcionales:** las del calendario, para practicar los conceptos vistos en las clases de teoría. No cuentan para la nota
+
+---
+
+- **Examen:**
+  - **Parte práctica:** Programación (todos) (nota mínima: 5)
+  - **Parte teórica:** preguntas cortas o tipo test
+    - Se realizarán **3 exámenes parciales** tipo test a lo largo del curso (en horario de clase)
+      - Temas 1 y 2 (nota mínima: 4)
+      - Tema 3 (nota mínima: 4)
+      - Temas 4 y 5 (nota mínima: 4 por tema)
+
+---
+
+- **Parte teórica del examen:**
+  - Si un alumno **asiste a más del 80%** podrá evitar hacer la parte de teoría del examen:
+    - **Si aprueba todos los cuestionarios:** No tiene que hacer la parte teórica del examen
+    - **Suspende algún cuestionario:** Tiene que hacer la parte teórica de las partes suspensas
+
+**NOTA:** Todos los alumnos tienen que hacer la parte práctica del examen, que consistirá en programar una pequeña aplicación distribuida
+
+---
+
+![](images/aula-virtual-asistencia.png){width=100%}
+
+## Calendario
+
+| Día | Actividades de clase |
+|---|---|
+| 28 enero | Presentación de la asignatura + Tema 1.1: Introducción |
+| 2 febrero | Tema 1.2: Patrones arquitectónicos + Tema 1.3: Domain-Driven Design |
+| 4 febrero | Tema 1.4: Desarrollo con IA |
+| 9 febrero | Tema 2.1: Spring y Maven + Tema 2.2: Aplicaciones web con Spring |
+| 11 febrero | Tema 2.3: APIs REST con Spring |
+| 16 febrero | Práctica opcional: REST |
+| 18 febrero | Tema 2.4: Introducción a las bases de datos + Tema 2.5: Bases de datos SQL en Spring (H2) |
+| 23 febrero | Práctica opcional: bases de datos con H2 |
+| 25 febrero | Tema 4.1: Introducción + Tema 4.2: Docker |
+| 2 marzo | Práctica opcional: Docker |
+
+: {tbl-colwidths="[18,82]"}
+
+---
+
+| Día | Actividades de clase |
+|---|---|
+| 4 marzo | Tema 2.5: Bases de datos SQL en Spring (MySQL) + Tema 2.6: Construcción y despliegue |
+| 9 marzo | Práctica opcional: MySQL y despliegue |
+| 11 marzo | Tema 3.1: Mensajes + Tema 3.2: Arquitecturas dirigidas por eventos |
+| 16 marzo | Práctica opcional: RabbitMQ |
+| 18 marzo | Tema 4.3: Creación de imágenes Docker + Tema 4.4: Docker Compose |
+| 23 marzo | *Sin clase (Semana Santa)* |
+| 25 marzo | *Sin clase (Semana Santa)* |
+| 30 marzo | Práctica opcional: creación de imágenes Docker y Docker Compose |
+| 1 abril | Tema 5.1: Pruebas de carga + Tema 5.2: Arquitecturas escalables |
+| 6 abril | Práctica opcional: Kubernetes |
+
+: {tbl-colwidths="[18,82]"}
+
+---
+
+| Día | Actividades de clase |
+|---|---|
+| 8 abril | Tema 5.2: Arquitecturas escalables (separación de servidor y base de datos, caché y otras soluciones arquitectónicas) |
+| 13 abril | Práctica opcional: caché |
+| 15 abril | Tema 5.3: Replicación de bases de datos |
+| 20 abril | Práctica opcional: bases de datos replicadas con Spring |
+| 22 abril | Tema 5.4: Balanceo de carga y elasticidad |
+| 27 abril | Práctica opcional: balanceo de carga |
+| 29 abril | Tema 5.5: Bases de datos distribuidas + Tema 5.8: Observabilidad en sistemas distribuidos |
+| 4 mayo | **Práctica obligatoria** |
+| 6 mayo | Ejemplos de exámenes |
+| 11 mayo | **Práctica obligatoria** |
+
+: {tbl-colwidths="[18,82]"}
+
+## Bibliografía
+
+:::: columns
+::: {.column width="55%"}
+- **Spring Essentials**
+  - By: Shameer Kunjumohamed; Hamidreza Sattari
+  - Publisher: Packt Publishing
+  - Pub. Date: February 26, 2016
+:::
+::: {.column width="45%"}
+![](images/spring-essentials.png){width=85%}
+:::
+::::
+
+<https://proquest.safaribooksonline.com/9781783982349>
+
+---
+
+- **Biblioteca virtual para alumnos**
+  - Pasos para acceder a la **Biblioteca virtual de la URJC (Colección Safari)** desde fuera de la universidad
+    - **1)** Ir a myapps
+    - **2)** Abrir un navegador
+    - **3)** Abrir la web de la biblioteca <https://www.urjc.es/estudiar-en-la-urjc/biblioteca>
+    - **4)** Buscar en Libros-e
+
+---
+
+- **Internet**
+  - Páginas oficiales de los estándares y tecnologías
+  - Tutoriales, ejemplos y blogs realizados por la comunidad
+  - Aplicaciones web de código abierto
+  - Y todo lo que Google encuentre :)
+  - **¡Mucho cuidado con las versiones y la fecha de publicación!**
