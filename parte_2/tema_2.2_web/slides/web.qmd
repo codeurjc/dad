@@ -1040,7 +1040,7 @@ public String ofertas(Model model, @RequestParam String poblacion){
 
 ---
 
-![](images/10020E5C000040A80000132617F70F60B82545B9.wmf){width=91%}
+![](images/10020E5C000040A80000132617F70F60B82545B9.png){width=75%}
 
 **Servidor**
 
