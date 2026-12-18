@@ -1,0 +1,3335 @@
+---
+pagetitle: "Tema 2.0: Desarrollo software con IA"
+lang: es
+format:
+  revealjs:
+    width: 1920
+    height: 1080
+    margin: 0
+    center: false
+    transition: fade
+    transition-speed: fast
+    background-transition: fade
+    controls: true
+    progress: false
+    slide-number: false
+    hash-type: number
+    code-line-numbers: false
+    menu: true
+    theme: [default, theme.scss]
+    css: deck.css
+    include-after-body: pageno.html
+---
+## ¿Cómo se desarrolla software con IA en octubre de 2026? {.cover .no-number}
+<!-- Slide 1 -->
+
+::: subtitle
+¡Mañana podría ser diferente!
+:::
+
+::: logos
+![Claude Code](images/claude-code-b4634278.svg)
+![Codex](images/codex-353a1d39.svg)
+![Antigravity](images/antigravity-27bc956a.svg)
+![OpenCode](images/opencode-ecb00718.svg)
+:::
+
+::: author
+![](images/universidad-rey-juan-carlos-ff6bc589.png){.urjc fig-alt="Universidad Rey Juan Carlos"}
+[**Micael Gallego** micael.gallego@urjc.es]{.who}
+[**Francisco Gortázar** francisco.gortazar@urjc.es]{.who}
+![](images/codeurjc-6c193f67.png){.codeurjc fig-alt="CodeURJC"}
+:::
+
+::: notes
+Antes de empezar, una pregunta a la clase: ¿quién ha usado ChatGPT, Claude o Gemini para hacer HTML o CSS? ¿Y cómo lo hizo? Casi seguro que copiando y pegando. Hoy veremos que la IA ya no solo sugiere código: trabaja dentro de tu proyecto. Y veremos cuánto cuesta. El asterisco va en serio: todo lo que cuento es de octubre de 2026 y cambia cada semana.
+:::
+
+## Licencia {.no-number .nota-licencia}
+<!-- Licencia -->
+
+[**Tema 2.0** · Desarrollo software con IA]{.kicker}
+
+::: lead
+© 2026 Micael Gallego y Francisco Gortázar. Algunos derechos reservados.
+:::
+
+::: {.note .big}
+Este documento se distribuye bajo la licencia **«Atribución-CompartirIgual 4.0 Internacional»** de Creative Commons (CC BY-SA 4.0).
+
+Disponible en [https://creativecommons.org/licenses/by-sa/4.0/deed.es](https://creativecommons.org/licenses/by-sa/4.0/deed.es)
+:::
+
+## Chats y agentes {.no-number}
+<!-- Slide 2 -->
+
+[**Índice** · Bloque 1 de 8]{.kicker}
+
+::: {.index current="1"}
+1. Chats y agentes
+2. Productos, modelos y cuánto cuestan
+3. Práctica 1: tu primera web con un agente
+4. Más listos, más rápidos y más baratos
+5. Práctica 2: prepara tu proyecto para la IA
+6. Vibe coding frente a spec-driven
+7. Pasado, presente y futuro
+8. Desarrollo multiagente
+:::
+
+::: notes
+Así está organizada la charla: ocho bloques, dos de ellos prácticos. Empezamos por los chats y los agentes: qué es un LLM, cómo pasamos del chat a los agentes y cómo funcionan por dentro.
+:::
+
+## Qué es un LLM y cómo lo usamos
+<!-- Slide 3 -->
+
+[**Bloque 1** · Chats y agentes]{.kicker}
+
+::: lead
+Un **modelo de lenguaje grande** *(Large Language Model)* es un programa entrenado con enormes cantidades de texto que, dado un texto, predice cómo continuarlo, trozo a trozo.
+:::
+
+::: {.flow .llm}
+::: {.box .plain}
+[Texto de entrada]{.label}
+
+«Explícame qué hace display: flex»
+:::
+
+::: {.box .dark .center}
+[LLM]{.big}
+
+predice el siguiente trozo
+:::
+
+::: {.box .plain}
+[Respuesta, trozo a trozo]{.label}
+
+::: tokens
+[Coloca]{.tok}[los]{.tok}[hijos]{.tok}[en]{.tok}[fila]{.tok}[o]{.tok}[colum]{.tok}[na…]{.tok}
+:::
+:::
+:::
+
+::: {.bottom}
+Lo usamos sobre todo a través de apps de chat, que guardan la conversación y se la reenvían al modelo con cada mensaje:
+
+::: {.chips .tiles}
+[![](images/logotipo-de-openai-4f6bd8ad.svg) ChatGPT]{.chip}
+[![](images/logotipo-de-gemini-0ddd681d.svg) Gemini]{.chip}
+[![](images/logotipo-de-claude-3d041964.svg) Claude]{.chip}
+[![](images/logotipo-de-microsoft-copilot-59360ae1.svg) Copilot]{.chip}
+[![](images/logotipo-de-mistral-cefb3edd.svg) Le Chat]{.chip}
+:::
+:::
+
+::: notes
+Un LLM, un modelo de lenguaje grande, es un programa entrenado con muchísimo texto. Dado un texto, predice cómo continuarlo, trozo a trozo. Esos trozos se llaman tokens y volveremos a ellos al hablar de precios. Así responde preguntas, resume, traduce o escribe código. Lo usamos a través de apps de chat: ChatGPT de OpenAI, Gemini de Google, Claude de Anthropic, Microsoft Copilot o Le Chat de Mistral. Importante: el LLM solo sabe lo que aprendió al entrenarse y lo que le escribes, y puede equivocarse con total seguridad; son las llamadas alucinaciones. En código, por ejemplo, clases de Bootstrap, propiedades CSS o paquetes que no existen. Las apps añaden extras al modelo: búsqueda web, subir ficheros o generar imágenes. Pregunta a la clase cuál usa cada uno.
+:::
+
+## Programar con IA mediante un chat web
+<!-- Slide 4 -->
+
+[**Bloque 1** · Chats y agentes]{.kicker}
+
+::: lead
+Le describes al chat lo que quieres, te devuelve código y tú lo copias en tu editor, lo pruebas y vuelves al chat con el error.
+:::
+
+::: {.flow .steps}
+::: box
+[1 · TÚ]{.step}
+Escribes la petición
+:::
+
+::: {.box .dark}
+[2 · EL CHAT]{.step}
+Responde con código
+:::
+
+::: box
+[3 · TÚ]{.step}
+Copias y pegas en tu editor
+:::
+
+::: box
+[4 · TÚ]{.step}
+Pruebas en el navegador
+:::
+
+::: box
+[5 · TÚ]{.step}
+Copias el error de vuelta al chat
+:::
+:::
+
+::: loopback
+y vuelta a empezar, a mano, en cada error
+:::
+
+::: {.bottom .statement}
+**Tú haces de puente:** el chat no ve tu proyecto ni puede probar nada.
+:::
+
+::: notes
+Así empieza casi todo el mundo: describes lo que quieres, el chat te da código, lo copias en tu editor, lo pruebas en el navegador y, si falla, copias el error de vuelta al chat. Tú haces de puente en cada vuelta. Sigue siendo útil para preguntar, aprender o pedir un fragmento suelto. Pero tiene límites: no conoce el resto de tus ficheros, cada ida y vuelta es manual y la calidad depende de cuánto contexto le pegues.
+:::
+
+## Programar con IA mediante un chat web {.shot}
+<!-- Slide 5 -->
+
+![](images/image-png-9042ccfd.png){.absolute left=286 top=156 width=1349 height=887}
+
+::: notes
+Así empieza casi todo el mundo: describes lo que quieres, el chat te da código, lo copias en tu editor, lo pruebas en el navegador y, si falla, copias el error de vuelta al chat. Tú haces de puente en cada vuelta. Sigue siendo útil para preguntar, aprender o pedir un fragmento suelto. Pero tiene límites: no conoce el resto de tus ficheros, cada ida y vuelta es manual y la calidad depende de cuánto contexto le pegues.
+:::
+
+## Programar con IA mediante un chat web {.shot}
+<!-- Slide 6 -->
+
+![](images/image-png-4e3368df.png){.absolute left=56 top=236 width=894 height=694}
+![](images/image-png-0aff76c9.png){.absolute left=950 top=217 width=922 height=799}
+
+::: notes
+Así empieza casi todo el mundo: describes lo que quieres, el chat te da código, lo copias en tu editor, lo pruebas en el navegador y, si falla, copias el error de vuelta al chat. Tú haces de puente en cada vuelta. Sigue siendo útil para preguntar, aprender o pedir un fragmento suelto. Pero tiene límites: no conoce el resto de tus ficheros, cada ida y vuelta es manual y la calidad depende de cuánto contexto le pegues.
+:::
+
+## Programar con IA mediante un chat web {.shot}
+<!-- Slide 7 -->
+
+![](images/image-png-2c6d895a.png){.absolute left=253 top=194 width=1393 height=722}
+
+::: notes
+Así empieza casi todo el mundo: describes lo que quieres, el chat te da código, lo copias en tu editor, lo pruebas en el navegador y, si falla, copias el error de vuelta al chat. Tú haces de puente en cada vuelta. Sigue siendo útil para preguntar, aprender o pedir un fragmento suelto. Pero tiene límites: no conoce el resto de tus ficheros, cada ida y vuelta es manual y la calidad depende de cuánto contexto le pegues.
+:::
+
+## Agentes: el harness y el agentic loop
+<!-- Slide 8 -->
+
+[**Bloque 1** · Chats y agentes]{.kicker}
+
+::: lead
+El ***harness*** («arnés») es la aplicación que rodea al modelo, le da herramientas y las repite en bucle, el ***agentic loop***, hasta cumplir tu objetivo. Tú ya no haces de puente: describes y revisas.
+:::
+
+::: {.flow .agent}
+::: box
+[TÚ]{.step}
+Describes el objetivo
+:::
+
+::: {.loop}
+[Lo hace el agente, él solo]{.label}
+
+::: {.box .dark}
+1\. El modelo decide el siguiente paso
+:::
+
+::: {.box .red}
+2\. El harness ejecuta una herramienta
+:::
+
+::: {.box .white}
+4\. ¿Objetivo cumplido? Si no, otra vuelta
+:::
+
+::: {.box .dark}
+3\. El resultado vuelve al modelo
+:::
+
+[agentic loop]{.loop-name}
+:::
+
+::: box
+[TÚ]{.step}
+Revisas el resultado
+:::
+:::
+
+::: tools
+**Herramientas:** []{.icon .i-book} Leer y escribir ficheros []{.icon .i-code} Ejecutar comandos []{.icon .i-globe} Abrir el navegador []{.icon .i-search} Buscar en internet
+:::
+
+::: notes
+Es el mismo ciclo del chat web, pero ahora lo hace el agente: tú describes el objetivo y revisas el resultado, y entre medias no haces de puente. Lo que lo hace posible es el harness, en español a veces «arnés»: el programa que rodea al modelo y le da herramientas, como leer y escribir ficheros, ejecutar comandos, abrir el navegador o buscar en internet, y las repite en bucle hasta cumplir el objetivo. Ese bucle es el agentic loop: el modelo decide el siguiente paso, el harness ejecuta una herramienta, el resultado vuelve al modelo y, si el objetivo no está cumplido, otra vuelta. Frente al chat, que responde una vez y se para, el agente encadena decenas de pasos sin que intervengas: lee el código, lo cambia, lo prueba, ve el error y lo corrige. La calidad es mejor porque ve todo el proyecto y comprueba su propio trabajo antes de dártelo. Comparación útil: el modelo es el cirujano y el harness es el quirófano con su instrumental. El agentic loop es también la razón de que un agente gaste muchos más tokens que un chat. Adelanta que casi todo lo que veremos tiene menos de dos años; al final lo ordenamos en una línea de tiempo y lo retomamos con los cinco niveles.
+:::
+
+## El modelo: el cerebro del agente
+<!-- Slide 9 -->
+
+[**Bloque 1** · Chats y agentes]{.kicker}
+
+::: lead
+El LLM solo recibe y genera texto: por sí solo no toca nada.
+:::
+
+::: labeled
+[Propietarios de las grandes empresas]{.label}
+
+::: {.chips .tiles .large}
+[![](images/logotipo-de-claude-3d041964.svg) [Claude [Anthropic]{.sub}]{}]{.chip}
+[![](images/logotipo-de-openai-4f6bd8ad.svg) [GPT [OpenAI]{.sub}]{}]{.chip}
+[![](images/logotipo-de-gemini-0ddd681d.svg) [Gemini [Google]{.sub}]{}]{.chip}
+:::
+
+[De pesos abiertos: cualquier empresa los puede ejecutar en servidores potentes]{.label}
+
+::: {.chips .tiles .large}
+[![](images/logotipo-de-zhipu-25cd092e.svg) GLM]{.chip}
+[![](images/logotipo-de-kimi-33c7eb02.svg) Kimi]{.chip}
+[![](images/logotipo-de-deepseek-9c09b8d8.svg) DeepSeek]{.chip}
+[![](images/logotipo-de-qwen-447ab262.svg) Qwen]{.chip}
+:::
+:::
+
+::: {.note .big .bottom}
+[]{.icon .i-bulb} El modelo no «ve» tu ordenador: solo sabe lo que le envías en cada petición.
+:::
+
+::: notes
+El modelo es el cerebro, pero solo recibe y genera texto: por sí solo no toca nada. Ejemplos: Claude de Anthropic, GPT de OpenAI, Gemini de Google y modelos de pesos abiertos, que cualquiera puede descargar, como GLM, Kimi, DeepSeek o Qwen. Los de pesos abiertos los vemos en el bloque 2. Idea clave: el modelo no ve tu ordenador; solo sabe lo que le envías en cada petición.
+:::
+
+## Agente = modelo + harness: el vocabulario
+<!-- Slide 10 -->
+
+[**Bloque 1** · Chats y agentes]{.kicker}
+
+| Término                             | Qué significa                                        | Ejemplos                                  |
+|-------------------------------------|------------------------------------------------------|-------------------------------------------|
+| Modelo (LLM)                        | Predice texto a partir de texto; por sí solo no actúa | Claude, GPT, Gemini, GLM, Kimi           |
+| IA generativa (modo chat)           | Petición-respuesta: genera y se para                 | ChatGPT, Claude o Gemini en chat          |
+| Harness                             | Rodea al modelo y le da herramientas                 | OpenCode (sin un modelo)                  |
+| Agente                              | Modelo + harness + objetivo                          | Claude Code, ChatGPT Work                 |
+| IA agéntica                         | Usa herramientas en bucle hacia un objetivo          | Uso de la IA con agentes                  |
+| Coding agent (agente de desarrollo) | Agente para programar: lee, edita, ejecuta y prueba  | Claude Code, Codex, Antigravity, OpenCode |
+| Agentic loop                        | Bucle de decidir, actuar y observar                  | Cada vuelta del agente                    |
+: {tbl-colwidths="[25,41,34]"}
+
+::: {.muted-text .tight}
+El mismo modelo puede ser más inteligente según el harness, y algunos harness permiten usar varios modelos.
+:::
+
+::: {.note .tight}
+[]{.icon .i-globe} **Agentic AI Foundation** (dic. 2025): OpenAI, Anthropic y Block impulsan estándares abiertos para agentes
+:::
+
+::: sources
+Fuentes: [Agentic AI Foundation](https://aaif.io/) · [OpenAI: anuncio de la fundación](https://openai.com/es-ES/index/agentic-ai-foundation/)
+:::
+
+::: notes
+Un agente es un modelo dentro de un harness que trabaja en agentic loop hacia un objetivo. El mismo modelo rinde distinto según el harness, y un harness puede usar varios modelos. Por eso no basta con decir «uso Claude»: importa también la herramienta. Los productos concretos los vemos en el bloque 2. A los coding agents también se les llama agentes de código, de programación o de desarrollo. El harness es, por ejemplo, la parte de Claude Code u OpenCode que no es el modelo. La IA agéntica es ya lo bastante importante como para tener su propia fundación: la Agentic AI Foundation, creada en diciembre de 2025 dentro de la Linux Foundation por OpenAI, Anthropic y Block, con el apoyo de Google, Microsoft y Amazon, entre otros. Su objetivo es que los agentes usen estándares abiertos, para no depender de una sola empresa; a lo largo de la charla veremos dos de ellos. Su web es aaif.io.
+:::
+
+## Formas de usar la IA y dónde se ejecutan
+<!-- Slide 11 -->
+
+[**Bloque 1** · Chats y agentes]{.kicker}
+
+### Qué hace {.group}
+
+::: cards
+::: {.card .red-left}
+[Chat]{.title}
+
+Petición-respuesta y búsqueda web
+
+::: chips
+[![](images/logotipo-de-openai-4f6bd8ad.svg) ChatGPT]{.chip}
+[![](images/logotipo-de-claude-3d041964.svg) Claude]{.chip}
+[![](images/logotipo-de-gemini-0ddd681d.svg) Gemini]{.chip}
+:::
+:::
+
+::: {.card .red-left}
+[Agentes de oficina]{.title}
+
+Editan documentos, presentaciones, hojas de cálculo…
+
+::: chips
+[![](images/logotipo-de-claude-3d041964.svg) Claude Cowork]{.chip}
+[![](images/logotipo-de-openai-4f6bd8ad.svg) ChatGPT Work]{.chip}
+:::
+:::
+
+::: {.card .red-left}
+[Agentes de desarrollo]{.title}
+
+Editan, ejecutan y prueban código
+
+::: chips
+[![](images/claude-code-b4634278.svg) Claude Code]{.chip}
+[![](images/codex-353a1d39.svg) Codex]{.chip}
+[![](images/antigravity-27bc956a.svg) Antigravity]{.chip}
+[![](images/opencode-ecb00718.svg) OpenCode]{.chip}
+:::
+:::
+:::
+
+### Dónde se ejecuta {.group}
+
+::: cards
+::: {.card .red-left}
+[En la web]{.title}
+
+Subes ficheros; algunas se conectan a tu nube
+
+::: chips
+[![](images/logotipo-de-openai-4f6bd8ad.svg) chatgpt.com]{.chip}
+[![](images/logotipo-de-claude-3d041964.svg) claude.ai]{.chip}
+[![](images/logotipo-de-gemini-0ddd681d.svg) gemini.google.com]{.chip}
+:::
+:::
+
+::: {.card .red-left}
+[Instalado en tu PC]{.title}
+
+Accede a los ficheros y comandos de tu disco
+
+::: chips
+[![](images/claude-code-b4634278.svg) Claude Code]{.chip}
+[![](images/codex-353a1d39.svg) Codex]{.chip}
+[![](images/opencode-ecb00718.svg) OpenCode]{.chip}
+[![](images/antigravity-27bc956a.svg) Antigravity]{.chip}
+:::
+:::
+:::
+
+::: notes
+Antes de ver la tabla completa, ordenemos las formas de usar la IA. Según lo que hace: el chat, que es petición-respuesta y puede buscar en la web; los agentes para trabajo de oficina, que editan documentos, presentaciones u hojas de cálculo; y los agentes para desarrollo de software, que leen, editan, ejecutan y prueban código. Y según dónde se ejecutan: en la web, donde puedes subir ficheros y algunas se integran con ficheros en la nube, como Google Drive; o instalados en tu PC, donde acceden a los ficheros y comandos de tu disco duro. Debajo de cada forma hay ejemplos concretos para situarse; los productos, sus nombres y sus planes los vemos con detalle en el bloque 2. Ojo: Claude Code y Codex también tienen versión web, pero la estrella es la que se instala en tu PC.
+:::
+
+## Cuatro formas de usar un agente de código
+<!-- Slide 12 -->
+
+[**Bloque 1** · Chats y agentes]{.kicker}
+
+::: lead
+El mismo agente de código se ofrece en varias interfaces: cambia dónde corre y qué ve.
+:::
+
+::: {.cards .facts}
+::: {.card .boxed .accent}
+[[]{.icon .i-cloud} Web]{.title}
+
+[Dónde corre]{.label}
+En la nube del proveedor
+
+[Qué ve]{.label}
+Un repositorio de GitHub, no tu disco
+
+[Para quién]{.label}
+Tareas en segundo plano y desde el móvil
+:::
+
+::: {.card .plain}
+[[]{.icon .i-home} App de escritorio]{.title}
+
+[Dónde corre]{.label}
+Tu ordenador
+
+[Qué ve]{.label}
+Las carpetas que abres
+
+[Para quién]{.label}
+Quien prefiere una app visual
+:::
+
+::: {.card .plain}
+[[]{.icon .i-code} IDE (VS Code)]{.title}
+
+[Dónde corre]{.label}
+Tu ordenador, dentro del editor
+
+[Qué ve]{.label}
+Tu proyecto abierto
+
+[Para quién]{.label}
+Quien ya programa en VS Code
+:::
+
+::: {.card .plain}
+[[&gt;\_]{.prompt} Terminal]{.title}
+
+[Dónde corre]{.label}
+Tu ordenador
+
+[Qué ve]{.label}
+La carpeta desde la que lo lanzas
+
+[Para quién]{.label}
+Uso avanzado y automatización
+:::
+:::
+
+::: notes
+El mismo agente se ofrece en varias interfaces; cambia dónde corre y qué ve. Ojo con la versión web: aunque se llame igual, Claude Code o Codex, trabaja sobre un repositorio en la nube, no sobre tu disco. Por eso está destacada. La terminal, también llamada línea de comandos o CLI, es la ventana de texto donde se escriben órdenes; VS Code trae una integrada.
+:::
+
+## Claude Code en la web {.shot}
+<!-- Slide 13 -->
+
+::: a-chat
+[![](images/claude-code-b4634278.svg){fig-alt="Claude Code"}]{.a-chat-logo}
+
+::: a-chat-box
+![](images/adjuntar-2f8f6a18.svg){fig-alt="Adjuntar"} [Genera una página web con una cabecera con secciones. Las secciones tienen que estar alineadas a la izquierda y que se coloquen en varias filas si no caben en el ancho de la página]{.a-chat-text} ![](images/enviar-d464061f.svg){fig-alt="Enviar"} ![](images/microfono-d977eb4e.svg){fig-alt="Micrófono"}
+:::
+
+::: a-chat-bar
+[![](images/entorno-en-la-nube-d66a3756.svg) **Default**]{} [![](images/repositorio-558e2705.svg) Repo]{.muted} **Auto** []{.a-spacer} **Opus 5.5** [Extra]{.muted} []{.a-ring}
+:::
+:::
+
+::: notes
+En la web, Claude Code trabaja sobre un repositorio de GitHub en la nube del proveedor, no sobre tu disco. Es útil para lanzar tareas en segundo plano o desde el móvil y revisar después los cambios.
+:::
+
+## Claude Code en la web {.shot}
+<!-- Slide 14 -->
+
+![](images/image-png-409d91ea.png){.absolute left=256 top=128 width=1409 height=927}
+
+::: notes
+En la web, Claude Code trabaja sobre un repositorio de GitHub en la nube del proveedor, no sobre tu disco. Es útil para lanzar tareas en segundo plano o desde el móvil y revisar después los cambios.
+:::
+
+## Claude Code en la web {.shot}
+<!-- Slide 15 -->
+
+![](images/image-png-410d1380.png){.absolute left=256 top=128 width=1409 height=927}
+
+::: notes
+En la web, Claude Code trabaja sobre un repositorio de GitHub en la nube del proveedor, no sobre tu disco. Es útil para lanzar tareas en segundo plano o desde el móvil y revisar después los cambios.
+:::
+
+## Claude Code en la web {.shot}
+<!-- Slide 16 -->
+
+![](images/image-png-c86f0c4b.png){.absolute left=256 top=128 width=1409 height=927}
+
+::: notes
+En la web, Claude Code trabaja sobre un repositorio de GitHub en la nube del proveedor, no sobre tu disco. Es útil para lanzar tareas en segundo plano o desde el móvil y revisar después los cambios.
+:::
+
+## Claude Code en la app de escritorio {.shot}
+<!-- Slide 17 -->
+
+![](images/image-png-494fc4c2.png){.absolute left=283 top=128 width=1340 height=907}
+
+::: notes
+En la app de escritorio de Claude, Claude Code trabaja con las carpetas de tu ordenador que abres, con una interfaz visual: es la opción más cómoda si no quieres usar la terminal.
+:::
+
+## Claude Code en VS Code {.shot}
+<!-- Slide 18 -->
+
+![](images/image-png-be7118b8.png){.absolute left=198 top=144 width=1524 height=888}
+
+::: notes
+La extensión de VS Code pone Claude Code en un panel lateral del editor: ve el proyecto abierto y puedes revisar sus cambios en el propio editor antes de aceptarlos.
+:::
+
+## Claude Code en la terminal {.shot}
+<!-- Slide 19 -->
+
+![](images/image-png-99dec7f3.png){.absolute left=250 top=128 width=1421 height=912}
+
+::: notes
+En la terminal, Claude Code trabaja en la carpeta desde la que lo lanzas. Es la versión más completa y la que se usa para automatizar. Se ve cada paso: qué ficheros lee, qué busca y qué comandos ejecuta.
+:::
+
+## Trabajar seguro: permisos y cómo deshacer
+<!-- Slide 20 -->
+
+[**Bloque 1** · Chats y agentes]{.kicker}
+
+::: {.lead .a-lead-20}
+Con acceso a tu disco, una equivocación del agente puede tener consecuencias. Esta es tu red de seguridad.
+:::
+
+::: {.cards .a-items}
+::: {.card .plain}
+[Antes de que actúe]{.label .a-label-dark}
+
+[]{.icon .i-lock} [**Permisos** Al empezar, modo «preguntar siempre»]{}
+
+[]{.icon .i-warning} [**No apruebes lo que no entiendes** Si propone un comando raro, pide que lo explique]{}
+
+[]{.icon .i-key} [**Secretos fuera** Nunca contraseñas ni claves, ni ficheros con ellas]{}
+
+[]{.icon .i-search} [**Instrucciones escondidas** Una web o un fichero puede traer órdenes para él]{}
+:::
+
+::: {.card .plain}
+[Si algo sale mal]{.label .red}
+
+[]{.icon .i-book .red} [**Copia la carpeta** Antes de empezar, lo más sencillo]{}
+
+[]{.icon .i-clock .red} [**Puntos de restauración** Muchas herramientas permiten volver atrás]{}
+
+[]{.icon .i-check .red} [**Revisa antes de aceptar** Mira los cambios en VS Code]{}
+
+![](images/logotipo-de-git-ed2bd65a.svg){fig-alt="Git"} [**Más adelante, Git** Registra cada cambio y permite deshacerlo]{}
+:::
+:::
+
+::: notes
+Un agente con acceso a tu disco puede equivocarse, borrar cosas o ejecutar algo que no querías. Antes de que actúe: el agente pide permiso antes de editar ficheros o ejecutar comandos; las herramientas tienen varios modos, de «preguntar siempre» a «automático», y al empezar conviene preguntar siempre. Si propone un comando desconocido, pídele que lo explique antes de aprobarlo. Nunca le escribas contraseñas ni claves, ni le dejes leer ficheros que las contengan. Y cuidado con las instrucciones escondidas, lo que se llama prompt injection: una web o un fichero que el agente lee puede contener órdenes para él; no le pidas leer fuentes desconocidas con permisos automáticos. Si algo sale mal: copia la carpeta antes de empezar, usa los puntos de restauración que ofrecen muchas herramientas y revisa los cambios en VS Code antes de aceptarlos. Más adelante, Git. Las extensiones del agente que veremos en el bloque 4, skills y MCP, son código de terceros: instala solo las de fuentes de confianza.
+:::
+
+## Productos, modelos y cuánto cuestan {.no-number}
+<!-- Slide 21 -->
+
+[**Índice** · Bloque 2 de 8]{.kicker}
+
+::: {.index current="2"}
+1. Chats y agentes
+2. Productos, modelos y cuánto cuestan
+3. Práctica 1: tu primera web con un agente
+4. Más listos, más rápidos y más baratos
+5. Práctica 2: prepara tu proyecto para la IA
+6. Vibe coding frente a spec-driven
+7. Pasado, presente y futuro
+8. Desarrollo multiagente
+:::
+
+::: notes
+Bloque 2: los productos, los modelos y cuánto cuesta usarlos.
+:::
+
+## Poner orden en los nombres
+<!-- Slide 22 -->
+
+[**Bloque 2** · Productos, modelos y cuánto cuestan]{.kicker}
+
+::: {.lead .a-lead-22}
+Los agentes y modelos más utilizados en la actualidad
+:::
+
+::: a-t22
+| Empresa | Agente de oficina | Agente de programación | Modelos |
+|---------|-------------------|------------------------|---------|
+| ![](images/anthropic-d1d59423.svg){.a-wordmark fig-alt="Anthropic"} | ![](images/logotipo-de-claude-3d041964.svg) Claude Cowork | ![](images/claude-code-b4634278.svg) Claude Code | Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 y Fable 5.1 |
+| ![](images/openai-ea760ee5.svg){.a-wordmark fig-alt="OpenAI"} | ![](images/logotipo-de-openai-4f6bd8ad.svg) ChatGPT Work | ![](images/codex-353a1d39.svg) Codex | GPT Sol 6.1, Astra 6, Luna 6, Terra 5.6 |
+| ![](images/logotipo-de-google-e2764bb2.svg) **Google** | ![](images/logotipo-de-gemini-0ddd681d.svg) [Gemini for Google Workspace]{.a-wrap} | ![](images/antigravity-27bc956a.svg) Antigravity | Gemini 3.1 Pro, 4 Argon |
+| [**Anomaly** [código abierto]{.muted}]{.a-small} | [—]{.muted} | ![](images/opencode-ecb00718.svg) OpenCode | No tiene modelo propio<br>Usa modelos de otros |
+: {tbl-colwidths="[18,26,26,30]"}
+:::
+
+::: sources
+Fuentes: [Anthropic: planes](https://claude.com/es/pricing) · [OpenAI: planes](https://chatgpt.com/es-ES/pricing/) · [Google Antigravity](https://antigravity.google/) · [OpenCode](https://opencode.ai/)
+:::
+
+::: notes
+Cada empresa tiene una app general, un agente de programación y una familia de modelos, y a menudo se confunden porque comparten nombre. «Uso Claude» puede significar la app, Claude Code o un modelo concreto. Pide a los alumnos que digan siempre las tres cosas: herramienta, modo y modelo; por ejemplo, Claude Code con Sonnet. OpenCode lo desarrolla Anomaly, es de código abierto y no tiene modelos propios: usa los de otros, incluidos los de pesos abiertos.
+:::
+
+## Agentes de programación
+<!-- Slide 23 -->
+
+[**Bloque 2** · Productos, modelos y cuánto cuestan]{.kicker}
+
+::: {.lead .a-lead-23}
+Los cuatro se usan desde varias superficies, pero no todos tienen las mismas.
+:::
+
+::: a-t23
+|  | ![](images/claude-code-b4634278.svg) Claude Code | ![](images/codex-353a1d39.svg) Codex | ![](images/antigravity-27bc956a.svg) Antigravity | ![](images/opencode-ecb00718.svg) OpenCode |
+|---|---|---|---|---|
+| Terminal (CLI) | ![](images/si-2df83f48.svg){fig-alt="Sí"} | ![](images/si-2df83f48.svg){fig-alt="Sí"} | ![](images/si-2df83f48.svg){fig-alt="Sí"} | ![](images/si-2df83f48.svg){fig-alt="Sí"} |
+| Extensión VS Code | ![](images/si-2df83f48.svg){fig-alt="Sí"} | ![](images/si-2df83f48.svg){fig-alt="Sí"} | ![](images/si-2df83f48.svg){fig-alt="Sí"} | ![](images/si-2df83f48.svg){fig-alt="Sí"} |
+| App de escritorio | ![](images/si-2df83f48.svg){fig-alt="Sí"} En la app de Claude | ![](images/si-2df83f48.svg){fig-alt="Sí"} En la app de ChatGPT | ![](images/si-2df83f48.svg){fig-alt="Sí"} App propia | ![](images/si-2df83f48.svg){fig-alt="Sí"} App propia |
+| Web, en la nube | ![](images/si-2df83f48.svg){fig-alt="Sí"} | ![](images/si-2df83f48.svg){fig-alt="Sí"} | ![](images/no-1f5d3c22.svg){fig-alt="No"} | ![](images/no-1f5d3c22.svg){fig-alt="No"} |
+| IDE propio | ![](images/no-1f5d3c22.svg){fig-alt="No"} | ![](images/no-1f5d3c22.svg){fig-alt="No"} | ![](images/si-2df83f48.svg){fig-alt="Sí"} Antigravity IDE | ![](images/no-1f5d3c22.svg){fig-alt="No"} |
+: {tbl-colwidths="[20,20,20,20,20]"}
+:::
+
+::: sources
+Fuentes: [OpenAI: Codex por superficie](https://learn.chatgpt.com/docs/pricing) · [Google Antigravity](https://antigravity.google/) · [Google: Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) · [OpenCode](https://opencode.ai/)
+:::
+
+::: notes
+Los cuatro agentes se pueden usar desde varias superficies, pero no todos tienen las mismas. Claude Code y Codex no son lo mismo que Cowork y Work: los primeros son agentes de programación, que trabajan sobre un proyecto, ejecutan comandos y prueban; Cowork y Work son agentes de propósito general que organizan ficheros y generan documentos. Lo curioso es que viven en la misma app de escritorio: la app de Claude incluye Claude Code y la de ChatGPT integra Codex, así que una misma ventana ofrece chat, modo de trabajo y agente de programación. Antigravity es el único con un IDE propio, y OpenCode y Antigravity no tienen modo de trabajo general. Pendiente: confirmar si Antigravity tiene versión web.
+:::
+
+## Modelos frontera y de pesos abiertos
+<!-- Slide 24 -->
+
+[**Bloque 2** · Productos, modelos y cuánto cuestan]{.kicker}
+
+::: {.lead .a-lead-24}
+Los de pesos abiertos son **más baratos**, pero **menos inteligentes**.
+:::
+
+::: a-t24
+|  | Modelos frontera | Modelos de pesos abiertos |
+|---|---|---|
+| Ejemplos | [![](images/logotipo-de-claude-3d041964.svg) Claude]{.a-logo} [![](images/logotipo-de-openai-4f6bd8ad.svg) GPT]{.a-logo} [![](images/logotipo-de-gemini-0ddd681d.svg) Gemini]{.a-logo} | [![](images/logotipo-de-kimi-33c7eb02.svg) Kimi]{.a-logo} [![](images/logotipo-de-zhipu-25cd092e.svg) GLM]{.a-logo} [![](images/logotipo-de-deepseek-9c09b8d8.svg) DeepSeek]{.a-logo} [![](images/logotipo-de-qwen-447ab262.svg) Qwen]{.a-logo} [![](images/logotipo-de-gemma-7c6a97bf.svg) Gemma]{.a-logo} [![](images/logotipo-de-openai-4f6bd8ad.svg) gpt-oss]{.a-logo} |
+| Quién lo ejecuta | Solo su creador, en su nube | Su creador u otros proveedores |
+| Precio | Más caro | Más barato: los proveedores compiten |
+| Inteligencia | La más alta | Algo menor que los frontera |
+| Privacidad | Tus datos van a su creador | Eliges a qué proveedor van tus datos |
+: {tbl-colwidths="[20,40,40]"}
+:::
+
+::: sources
+Fuentes: [Artificial Analysis: pesos abiertos](https://artificialanalysis.ai/articles/recent-open-weights-model-launches) · [Artificial Analysis: clasificación de modelos](https://artificialanalysis.ai/leaderboards/models)
+:::
+
+::: notes
+Los modelos frontera son los más capaces y solo se usan a través de su creador: Anthropic, OpenAI o Google, en sus propios servidores. Los de pesos abiertos se pueden descargar, así que además de su creador los ofrecen otros proveedores en sus servidores, y como compiten entre ellos salen más baratos, por ejemplo a través de OpenCode Go. A cambio, son algo menos inteligentes que los frontera; cuánto, lo medimos dentro de un par de diapositivas. Otra ventaja: puedes elegir a qué proveedor van tus datos, por ejemplo uno europeo. En esta diapositiva todo se ejecuta en servidores; si se pueden ejecutar en tu propio ordenador, lo vemos en la siguiente.
+:::
+
+## ¿Cómo se mide lo «inteligente» que es un modelo?
+<!-- Slide 25 -->
+
+[**Bloque 2** · Productos, modelos y cuánto cuestan]{.kicker}
+
+::: {.lead .a-lead-25}
+No hay una sola medida: la inteligencia tiene muchas caras y cada ranking mide una distinta.
+:::
+
+::: a-faces
+- []{.icon .i-bulb} Razonar
+- []{.icon .i-code} Programar
+- []{.icon .i-check} Seguir instrucciones
+- []{.icon .i-toolbox} Aguantar tareas largas
+- []{.icon .i-star} Gusto en el diseño
+- []{.icon .i-verified} No inventarse cosas
+:::
+
+::: a-caveats
+- **Rankings contradictorios**\
+  Gemini 4 Argon es el 1.º en la Arena de texto y el 9.º en la de webs
+- **Pruebas «entrenables»**\
+  Los modelos se pueden optimizar para las pruebas conocidas
+- **Depende del entorno**\
+  El mismo modelo puntúa distinto según el harness y el esfuerzo
+:::
+
+::: a-advice
+[**Consejo:**]{.red} usa los rankings como orientación y prueba dos o tres modelos con tu propio proyecto.
+:::
+
+::: sources
+Fuentes: [Arena Texto](https://arena.ai/leaderboard/chat/text) · [Arena WebDev](https://arena.ai/leaderboard/code/webdev) · [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) · [Scale AI: SWE-Bench Pro](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2) · octubre de 2026
+:::
+
+::: notes
+Antes de comparar modelos, una advertencia: medir lo «inteligente» que es un modelo con un número es muy difícil, porque la inteligencia tiene muchas caras. Razonar, programar, seguir bien las instrucciones, usar herramientas durante tareas largas, tener gusto en el diseño o no inventarse cosas son capacidades distintas, y un modelo puede destacar en unas y flojear en otras. Cada ranking mide una mezcla distinta. Unos son pruebas automáticas, los benchmarks, como el índice de Artificial Analysis o SWE-bench Pro, que mide cuántas incidencias reales de repositorios resuelve. Otros, como Arena, son votos a ciegas de usuarios que comparan dos respuestas, y miden preferencia, en la que influyen el estilo y la presentación. Por eso los rankings se contradicen: en octubre de 2026, Gemini 4 Argon es el primero en la Arena de texto y solo el noveno en la de webs. Además, los modelos se pueden optimizar para las pruebas conocidas, y el resultado cambia según el harness y el nivel de esfuerzo: en SWE-bench Pro, Sonnet 5.5 saca un 70,6 % con un harness sencillo, mientras que la generación anterior, Sonnet 5, llega al 88,2 % dentro de Claude Code. Consejo: mirar varios rankings como una orientación y probar dos o tres modelos con tu propio proyecto.
+:::
+
+## Familias de modelos: ¿a qué nivel está cada uno?
+<!-- Slide 26 -->
+
+[**Bloque 2** · Productos, modelos y cuánto cuestan]{.kicker}
+
+::: {.lead .a-lead-26}
+Para programar con agentes, según la experiencia de los desarrolladores, no una puntuación.
+:::
+
+::: a-t26
+| Nivel | ![](images/claude-code-b4634278.svg) [Anthropic [Claude Code]{.sub}]{} | ![](images/codex-353a1d39.svg) [OpenAI [Codex]{.sub}]{} | ![](images/antigravity-27bc956a.svg) [Google [Antigravity]{.sub}]{} | ![](images/opencode-ecb00718.svg) [Pesos abiertos [OpenCode]{.sub}]{} |
+|---|---|---|---|---|
+| Máximo nivel [Planificar y lo difícil]{.sub} | Claude Fable 5.1<br>Claude Opus 5.5 | GPT-6 Astra | Gemini 4 Argon [acceso limitado]{.sub} | [—]{.muted} |
+| Día a día [La mayoría de tareas]{.sub} | Claude Sonnet 5.5 | GPT-6.1 Sol | [—]{.muted} | GLM-5.3, Kimi K3 [en tareas bien definidas]{.sub} |
+| Tareas sencillas [Rápidos y baratos]{.sub} | Claude Haiku 5.5 | GPT-6 Luna | Gemini 3.8 Flash | DeepSeek V4.1 Flash<br>GLM-5.3-Flash<br>Qwen3.8-Flash-Next<br>Qwen3.8 27B |
+: {tbl-colwidths="[18,19,19,19,25]"}
+:::
+
+::: sources
+Fuentes: [Collin Wilkins](https://collinwilkins.com/articles/coding-wars-3-opus-5-5-vs-gpt-6-1-sol) · [MindStudio: Kimi K3](https://www.mindstudio.ai/blog/kimi-k3-real-world-coding-review) · [Hacker News](https://news.ycombinator.com/item?id=49078583) · [Stackcone](https://stackcone.com/blog/posts/gemini-4-argon-vs-opus-5-5-vs-fable-5-1-vs-gpt-6-astra/) · [Anthropic](https://www.anthropic.com/claude-opus-5-5)
+:::
+
+::: notes
+Cada proveedor no tiene un modelo, sino una familia en varios tamaños. Aquí los colocamos por niveles para programar con agentes, a partir de lo que cuentan los desarrolladores que los usan, no de una puntuación; es una orientación y cambia con cada versión. Máximo nivel, para planificar y resolver lo difícil: Claude Fable 5.1, el modelo más caro de Anthropic, que lo recomienda para razonamiento exigente y tareas agénticas largas; Claude Opus 5.5, más reciente, que rinde a su nivel en la mayoría de tareas por menos de la mitad del precio; y GPT-6 Astra. Gemini 4 Argon está en este grupo según las pruebas, pero de momento su acceso está limitado a programas concretos, así que casi nadie lo ha usado. Día a día: Claude Sonnet 5.5 y GPT-6.1 Sol, que en pruebas prácticas resuelven las mismas tareas que Opus por la mitad de coste o menos. Aquí colocamos también los mejores de pesos abiertos, GLM-5.3 y Kimi K3: los desarrolladores dicen que en tareas pequeñas y bien definidas se acercan a Opus, pero fallan más en tareas complejas o poco precisas y en el uso de herramientas. Tareas sencillas, rápidos y baratos: Claude Haiku 5.5, GPT-6 Luna, Gemini 3.8 Flash y los de pesos abiertos medianos y pequeños, como DeepSeek V4.1 Flash, que un usuario compara con el Sonnet de hace un año, GLM-5.3-Flash, Qwen3.8-Flash-Next o Qwen3.8 27B, los que se pueden ejecutar en local. Gemma 4 o gpt-oss no aparecen porque no sirven para programar con agentes. Además, muchos modelos tienen niveles de esfuerzo de razonamiento: con más esfuerzo el resultado mejora, pero tarda más y cuesta más. Regla práctica: el de máximo nivel para planificar y resolver lo difícil, el de día a día para la mayoría de tareas y el sencillo para tareas repetitivas. Las herramientas permiten cambiar de modelo y de esfuerzo en cualquier momento.
+:::
+
+## ¿Cuánto cuesta la IA para programar?
+<!-- Slide 27 -->
+
+[**Bloque 2** · Productos, modelos y cuánto cuestan]{.kicker}
+
+::: {.cards .a-pay}
+::: {.card .plain}
+[[]{.icon .i-bolt} API (pago por uso)]{.title}
+
+Pagas por cada tarea del agente (no hay límite)
+
+Cuanto más inteligente el modelo y más compleja la tarea, más pagas
+
+[**Más caro**]{.red}
+:::
+
+::: {.card .plain}
+[[]{.icon .i-clock} Suscripción (pago fijo)]{.title}
+
+Pagas la cuota al mes (limitado)
+
+Pensado para una carga de trabajo equilibrada a lo largo del mes usando modelos inteligentes y básicos
+
+[**Más barato**]{.red}
+:::
+:::
+
+::: {.note .dark .a-cost}
+[[22 €]{.a-num} Claude Pro al mes]{.a-stat} [en API:]{.a-mid} [[≈ 580 €]{.a-num .a-hot} usando la API]{.a-stat} [[×26]{.a-num} más por API]{.a-stat .a-sep} [Suscripción más barata porque es un compromiso de gasto y porque repartes el uso a lo largo del mes.\
+(Valores estimados. No hay datos oficiales)]{.a-aside}
+:::
+
+::: sources
+Fuentes: [Anthropic: planes y API](https://claude.com/es/pricing) · [OpenAI: créditos de Codex](https://learn.chatgpt.com/docs/pricing) · [Wokey: límites medidos de Claude](https://wokey.ai/claude-usage-limits)
+:::
+
+::: notes
+Con la API pagas cada token al precio de la tabla anterior: exactamente lo que consumes, pero el coste no tiene techo. Con una suscripción pagas una cuota fija que te da un presupuesto de uso que se renueva cada poco tiempo; con un modelo caro se acaba antes. Según mediciones de terceros, una semana de uso de Claude Pro equivale a unos 170 dólares de API; con cuatro semanas al mes y el cambio de agosto de 2026, son unos 580 euros, frente a los unos 22 euros al mes, IVA incluido, que cuesta la suscripción: unas 26 veces más. Son valores aproximados. Cómo se reparte ese uso en ventanas lo vemos en la siguiente diapositiva. Para aprender, la suscripción sale mucho más barata que la API.
+:::
+
+## ¿Cuánto cuesta la IA para programar?
+<!-- Slide 28 -->
+
+[**Bloque 2** · Productos, modelos y cuánto cuestan]{.kicker}
+
+::: {.lead .a-lead-28}
+Precio de las suscripciones: **20 €** al mes para empezar; de **100 a 240 €** para uso intensivo
+:::
+
+::: a-t28
+| Proveedor | Plan de entrada | Planes intensivos |
+|---|---|---|
+| ![](images/claude-code-b4634278.svg) [**Anthropic** [Claude Code]{.sub}]{} | **Pro** · 22 €/mes [18 €/mes con pago anual]{.sub} | **Max 5x** · 109 €/mes [Max 20x: unos 218 €/mes (estimado)]{.sub} |
+| ![](images/codex-353a1d39.svg) [**OpenAI** [Codex]{.sub}]{} | **Plus** · 23 €/mes [Go: 8 €/mes]{.sub} | **Pro** · desde 103 €/mes [tres niveles de uso]{.sub} |
+| ![](images/antigravity-27bc956a.svg) [**Google** [Antigravity]{.sub}]{} | **AI Pro** · 22 €/mes | **AI Ultra** · desde 100€/mes |
+| ![](images/opencode-ecb00718.svg) [**OpenCode** [modelos de pesos abiertos]{.sub}]{} | **Go** · 10 €/mes | **Go Plus** · 41 €/mes |
+: {tbl-colwidths="[26,37,37]"}
+:::
+
+::: a-footnote
+\* Precios aproximados
+:::
+
+::: sources
+Fuentes: [Anthropic: precios](https://claude.com/es/pricing) · [OpenAI: precios](https://chatgpt.com/es-ES/pricing/) · [Google One: planes de IA](https://one.google.com/about/google-ai-plans/?hl=es) · [OpenCode Go](https://opencode.ai/go) · [Ranquia: precios en iOS](https://ranquia.com/precios/claude-pro-precio-espana/) · [BOE: cambio $/€](https://www.boe.es/boe/dias/2026/08/25/pdfs/BOE-A-2026-18147.pdf)
+:::
+
+::: notes
+Todos los precios llevan el IVA incluido. Los grandes proveedores tienen un plan de entrada de unos 20 euros al mes y planes intensivos de unos 100 a 240 euros; hay opciones más baratas, como ChatGPT Go u OpenCode Go. OpenAI y Google ya muestran en su web española el precio final, con IVA. Anthropic muestra el precio sin impuestos, así que le he sumado el 21 % de IVA: Pro, 18 euros más IVA, 21,78; Max 5x, 90 más IVA, 108,90. El de Max 20x no aparece en la web; los unos 218 euros son una estimación, el doble de Max 5x, igual que en dólares, más IVA. OpenCode Go cobra en dólares, 10 y 40 dólares al mes; los he pasado a euros con el cambio del Banco de España de agosto de 2026 y les he sumado el IVA, así que son aproximados. Desde la app de iPhone suelen ser más caros: Claude Max cuesta allí 149,99 o 299,99 euros, así que conviene contratar desde la web. Precios consultados en octubre de 2026.
+:::
+
+## ¿Y GitHub Copilot?
+<!-- Slide 29 -->
+
+[**Bloque 2** · Productos, modelos y cuánto cuestan]{.kicker}
+
+![](images/github-copilot-29df9da6.svg){.absolute .a-title-icon left=128 top=157 width=76 height=76 fig-alt="GitHub Copilot"}
+
+::: {.lead .a-lead-29}
+Es el **harness de Microsoft** (a través de GitHub), pero se paga de otra forma.
+:::
+
+::: {.cards .a-copilot}
+::: card
+[[]{.icon .i-code} Nativo en VS Code]{.title}
+
+Viene integrado en el editor, sin instalar nada. También tiene CLI.
+:::
+
+::: card
+[[]{.icon .i-database} Modelos de otros]{.title}
+
+Usa los modelos Claude, GPT y Gemini. Su modelo propio (MAI-Code-1-Flash) es pequeño, no compite con los mejores.
+:::
+
+::: {.card .accent}
+[[]{.icon .i-warning} Pago por uso]{.title}
+
+La cuota Pro (≈ 10 €/mes) permite usar 10€ de consumo de API. Con agentes, el coste se dispara.
+:::
+:::
+
+::: {.note .dark}
+[Por eso no lo usamos en este curso.]{.title}
+
+Si Microsoft llega a tener modelos propios competitivos, es posible que ofrezca suscripciones como los demás agentes de programación.
+:::
+
+::: sources
+Fuentes: [GitHub: paso al pago por uso](https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/) · [GitHub: planes de Copilot](https://docs.github.com/en/copilot/get-started/plans) · [GitHub: MAI-Code-1-Flash](https://github.com/orgs/community/discussions/197306) · [VS Code: FAQ](https://code.visualstudio.com/docs/supporting/faq)
+:::
+
+::: notes
+Mucha gente preguntará por GitHub Copilot. GitHub es de Microsoft, y Copilot es su harness: viene integrado de serie en VS Code, sin instalar nada, y también tiene CLI. Pero hoy no tiene modelos propios competitivos: usa los de Anthropic, OpenAI y Google. Microsoft ha sacado en mayo de 2026 su primer modelo propio para programar, MAI-Code-1-Flash, pero es un modelo pequeño y rápido, lejos de los mejores. La diferencia clave está en el precio. Desde el 1 de junio de 2026, Copilot cobra por uso: el plan Pro, de 10 dólares al mes, incluye exactamente 10 dólares en créditos, que se gastan al precio de la API de cada modelo. No hay la ventaja de la suscripción que vimos antes, en la que Claude Pro daba muchas veces más uso que lo que cuesta. Con un agente que trabaja durante minutos, los créditos se acaban enseguida y el coste se dispara. Por eso no lo usamos en el curso. Hay un plan gratuito y un plan para estudiantes, con autocompletado y una pequeña cantidad de créditos. Si en el futuro Microsoft tiene modelos propios competitivos, podría ofrecer suscripciones con ventanas como los demás.
+:::
+
+## El esfuerzo de realizar una tarea se mide en tokens
+<!-- Slide 30 -->
+
+[**Bloque 2** · Productos, modelos y cuánto cuestan]{.kicker}
+
+::: {.lead .a-lead-30}
+Un modelo usa **más tokens** cuando **más compleja** es la tarea\
+Los tokens son las partes en las que se **divide el texto** (unos caracteres)
+:::
+
+::: {.tokens .mono .a-tokens}
+[Haz]{.tok}[me]{.tok}[una]{.tok}[tar]{.tok}[jeta]{.tok}[de]{.tok}[produ]{.tok}[cto]{.tok}[en]{.tok}[HTML]{.tok}[y]{.tok}[CSS]{.tok}
+:::
+
+::: a-tokens-caption
+12 tokens · partición aproximada, a modo de ejemplo
+:::
+
+::: {.cards .a-io}
+::: {.card .plain}
+[Tokens de entrada]{.title}
+
+Todo lo que se envía al modelo en cada paso: tus instrucciones, la conversación, los ficheros leídos y los resultados de las herramientas.
+:::
+
+::: {.card .plain .a-out}
+[Tokens de salida]{.title}
+
+Lo que el modelo genera: la respuesta, el código y su razonamiento interno.
+:::
+:::
+
+::: notes
+Los modelos no leen palabras sino tokens, trozos de texto de unas 3 o 4 letras en español. Todo se mide en tokens: lo que el modelo lee, lo que escribe y lo que se paga. La partición de la frase es aproximada, para dar una idea. Hay dos tipos. Los de entrada son todo lo que se envía al modelo en cada paso: tus instrucciones, la conversación, los ficheros leídos y los resultados de las herramientas. Los de salida son lo que el modelo genera: la respuesta, el código y su razonamiento interno. En un agente, la entrada se reenvía en cada vuelta del agentic loop, así que crece muy deprisa: una sesión puede leer cientos de miles de tokens de entrada y escribir solo unos miles de salida. Por eso existe la caché: la parte repetida de la entrada se cobra a cerca del 5 % de su precio.
+:::
+
+## API: Se paga por token. Precio por modelo
+<!-- Slide 31 -->
+
+[**Bloque 2** · Productos, modelos y cuánto cuestan]{.kicker}
+
+::: a-t31
+| Modelo | Entrada | Salida | Precio de salida |
+|---|--:|--:|---|
+| GPT-6 Astra | 10 \$ | 50 \$ | []{.a-bar style="--w: 100%"} |
+| Claude Fable 5.1 | 10 \$ | 50 \$ | []{.a-bar style="--w: 100%"} |
+| Claude Opus 5.5 | 4 \$ | 20 \$ | []{.a-bar style="--w: 40%"} |
+| [Kimi K3 (abierto)]{.red} | 3 \$ | 15 \$ | []{.a-bar style="--w: 30%"} |
+| Claude Sonnet 5.5 | 2 \$ | 10 \$ | []{.a-bar style="--w: 20%"} |
+| Gemini 4 Argon\* | 2 \$ | 10 \$ | []{.a-bar style="--w: 20%"} |
+| GPT-6.1 Sol | 2 \$ | 10 \$ | []{.a-bar style="--w: 20%"} |
+| [GLM-5.3 (abierto)]{.red} | 1,40 \$ | 4,40 \$ | []{.a-bar style="--w: 8.8%"} |
+| Claude Haiku 5.5 | 0,10 \$ | 0,50 \$ | []{.a-bar style="--w: 1%"} |
+| GPT-6 Luna | 0,10 \$ | 0,50 \$ | []{.a-bar style="--w: 1%"} |
+: {tbl-colwidths="[30,10,12,48]"}
+:::
+
+::: sources
+Dólares por millón de tokens. * Precio de lanzamiento. Fuentes: [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) · [OpenAI](https://developers.openai.com/api/docs/pricing) · [OpenRouter](https://openrouter.ai/compare/moonshotai/kimi-k3/z-ai/glm-5.3) · [PricePerToken](https://pricepertoken.com/pricing-page/model/google-gemini-4-argon) · [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models)
+:::
+
+::: notes
+Cada modelo tiene su precio por millón de tokens. La salida cuesta unas 5 veces más que la entrada, y entre el más caro y el más barato hay un factor de 100: mirad la barra de GPT-6 Astra frente a la de Haiku. Lo más caro no es siempre lo más listo: Sonnet 5.5 se acerca mucho a Opus a mitad de precio, y GPT-6 Astra cuesta cinco veces más que GPT-6.1 Sol. Ejemplo: una sesión que lee 1 millón de tokens y escribe 50.000 cuesta unos 2,5 dólares con Sonnet, 5 con Opus y 0,13 con Haiku, sin contar la caché, que lo abarata mucho. Que Fable 5.1 puntúe menos que Opus 5.5 tiene matices: Opus 5.5 es posterior, del 22 de septiembre de 2026, y Anthropic dice que rinde a su nivel en la mayoría de tareas; además, las peticiones que el filtro de seguridad de Fable marca se responden con modelos Opus anteriores, lo que afecta a su puntuación. El 1 de septiembre, Artificial Analysis le daba 66 puntos y era el primero; no publica por qué ha bajado a 53, así que conviene revisar la cifra antes de la clase. Gemini 4 Argon, el nuevo modelo insignia de Google, está disponible desde el 13 de octubre de 2026 con un precio de lanzamiento que subirá; en Antigravity solo lo tienen los planes Ultra. Los precios de los modelos de pesos abiertos son los de referencia que publica Arena; otros proveedores los ofrecen más baratos.
+:::
+
+## ¿Cómo funciona la suscripción?
+<!-- Slide 32 -->
+
+[**Bloque 2** · Productos, modelos y cuánto cuestan]{.kicker}
+
+- La suscripción permite usar un máximo de tokens cada 5 horas y cada 7 días (**ventanas**).
+- La primera ventana que se agote impide usar la IA hasta que se reinicie dicha ventana (**reset**)
+- Modelos más inteligentes gastan la ventana más rápido
+
+::: b-week
+[]{.b-empty}[LUN]{.b-day}[MAR]{.b-day}[MIÉ]{.b-day}[JUE]{.b-day}[VIE]{.b-day}[SÁB]{.b-day}[DOM]{.b-day}
+[Ventanas de 5 horas]{.b-rowlabel}
+[[]{.b-w}[]{.b-w}]{.b-cell}
+[[]{.b-w}[]{.b-w .b-half}]{.b-cell}
+[[]{.b-w}[]{.b-w}]{.b-cell}
+[[]{.b-w}]{.b-cell}
+[[]{.b-w .b-half}]{.b-cell}
+[Parado hasta el reinicio semanal,\
+aunque haya ventanas de 5h nuevas]{.b-stop}
+[Tope semanal]{.b-rowlabel .red}
+[[]{.b-fill}]{.b-bar}
+[Tope semanal alcanzado el viernes]{.b-cap}
+:::
+
+::: {.bottom .chips .tiles .b-facts}
+[![](images/logotipo-de-claude-3d041964.svg) Claude Code tiene una ventana específica para modelo Fable]{.chip}
+[![](images/logotipo-de-openai-4f6bd8ad.svg) ChatGPT Pro (103€/mes) no tiene ventana de 5 horas]{.chip}
+:::
+
+::: sources
+Ejemplo ilustrativo. Fuentes: [Anthropic: uso y ventana de 5 horas](https://support.claude.com/en/articles/11014257-about-claude-s-max-plan-usage) · [OpenAI: límites de Codex](https://learn.chatgpt.com/docs/pricing) · [CloudZero: Antigravity](https://www.cloudzero.com/blog/google-antigravity-pricing/)
+:::
+
+::: notes
+Las suscripciones limitan el uso con dos relojes: uno que se reinicia cada 5 horas y otro semanal. El que se agote antes te para. En el ejemplo, cada cajita azul es una ventana de 5 horas: aunque se reinician, el viernes se alcanza el tope semanal y ya no se puede seguir hasta que se reinicia la semana. En Claude, el límite se comparte entre el chat y Claude Code. ChatGPT Plus, con Codex, y Antigravity también usan ventanas de 5 horas con tope semanal; ChatGPT Pro no tiene ventana de 5 horas. El límite depende del modelo y del tamaño de la tarea, no del número de mensajes. Un modelo grande gasta la ventana mucho antes: a grandes rasgos, en proporción a su precio por token, de la diapositiva 24. Cada herramienta muestra un panel de uso: enseña dónde está.
+:::
+
+## Uso de Claude Code en la app de escritorio {.shot}
+<!-- Slide 33 -->
+
+![](images/image-png-0d75c9f7.png){.absolute left=177 top=164 width=1567 height=813}
+
+::: notes
+Las suscripciones limitan el uso con dos relojes: uno que se reinicia cada 5 horas y otro semanal. El que se agote antes te para. En el ejemplo, cada cajita azul es una ventana de 5 horas: aunque se reinician, el viernes se alcanza el tope semanal y ya no se puede seguir hasta que se reinicia la semana. En Claude, el límite se comparte entre el chat y Claude Code. ChatGPT Plus, con Codex, y Antigravity también usan ventanas de 5 horas con tope semanal; ChatGPT Pro no tiene ventana de 5 horas. El límite depende del modelo y del tamaño de la tarea, no del número de mensajes. Un modelo grande gasta la ventana mucho antes: a grandes rasgos, en proporción a su precio por token, de la diapositiva 24. Cada herramienta muestra un panel de uso: enseña dónde está.
+:::
+
+## ¿Hay cuentas gratuitas?
+<!-- Slide 34 -->
+
+[**Bloque 2** · Productos, modelos y cuánto cuestan]{.kicker}
+
+::: lead
+Si, pero sólo sirven para hacer una prueba y aprender, no para prácticas o trabajo real
+:::
+
+::: {.cards .b-free}
+::: {.card .plain .b-off}
+![](images/logotipo-de-claude-3d041964.svg){.b-logo}[]{.b-x} [Claude Free]{.title}
+
+**No incluye Claude Code**
+:::
+
+::: {.card .plain}
+![](images/codex-353a1d39.svg){.b-logo} [ChatGPT Free]{.title}
+
+Codex con un modelo pequeño y límites bajos
+:::
+
+::: {.card .plain}
+![](images/antigravity-27bc956a.svg){.b-logo} [Antigravity gratis]{.title}
+
+Autocompletado ilimitado; agente con cuota semanal
+:::
+
+::: {.card .plain}
+![](images/opencode-ecb00718.svg){.b-logo} [OpenCode]{.title}
+
+Modelos en promoción temporal, sin garantía de continuidad
+:::
+:::
+
+::: {.note .red .b-price}
+[≈ 20 €/mes]{.b-big}
+
+El mínimo realista para desarrollo software (estudios o trabajo)\
+En las cuentas gratuitas las ventanas se agotan rápido y modelos poco inteligentes
+:::
+
+::: sources
+Fuentes: [Anthropic: planes](https://claude.com/es/pricing) · [OpenAI: planes](https://chatgpt.com/es-ES/pricing/) · [CloudZero: Antigravity](https://www.cloudzero.com/blog/google-antigravity-pricing/) · [OpenCode: modelos gratuitos](https://opencode.ai/docs/zen)
+:::
+
+::: notes
+Hay opciones gratuitas, pero sirven para probar, no para hacer un proyecto real. Claude Free es solo chat, sin Claude Code. ChatGPT Free da Codex con un modelo pequeño y límites bajos. Antigravity gratis tiene autocompletado ilimitado y tareas del agente con cuota semanal. OpenCode ofrece modelos en promoción temporal, sin garantía de continuidad. En desarrollo agéntico los tokens se agotan en minutos: para una asignatura, el plan de unos 20 euros al mes es el mínimo realista. Privacidad: en los planes gratuitos tus conversaciones pueden usarse para entrenar modelos; suele poder desactivarse en los ajustes. No subas datos personales.
+:::
+
+## ¿Y ejecutarlos en mi ordenador?
+<!-- Slide 35 -->
+
+[**Bloque 2** · Productos, modelos y cuánto cuestan]{.kicker}
+
+::: {.lead .b-lead-tight}
+Para **desarrollar software con agentes**, en local se puede, pero o pagas mucho o esperas mucho.
+:::
+
+::: b-local
+| Equipo | Precio | Modelo | Experiencia |
+|--------|--------|--------|-------------|
+| [![](images/logotipo-de-nvidia-ee7dd0a2.svg) [PC con RTX 5070 Ti [Gráfica de 16 GB + 64 GB DDR5]{.muted}]{}]{.b-device} | ~3.500 € | Qwen3.8-Flash-Next [GSQ-RCO IQ3_S]{.muted} | [Rápido y usable a diario]{.b-dot} |
+| [![](images/logotipo-de-nvidia-ee7dd0a2.svg) [PC con RTX 5090 [Gráfica de 32 GB]{.muted}]{}]{.b-device} | ~8.000 € | Qwen3.8 27B | [Usable a diario, con ajustes]{.b-dot} |
+| [![](images/logotipo-de-nvidia-ee7dd0a2.svg) [NVIDIA DGX Spark [Sobremesa con Linux]{.muted}]{}]{.b-device} | ~4.600 € | Qwen3.8-Flash-Next | [Lenta: minutos por turno largo]{.b-dot .b-slow} |
+| [![](images/logotipo-de-apple-237d2a12.svg) [Mac Studio M5 Ultra [Sobremesa con 256 GB]{.muted}]{}]{.b-device} | ~14.000 € | GLM-5.3-Flash [o Qwen3.8-Flash-Next]{.muted} | [La mejor en local]{.b-dot} |
+: {tbl-colwidths="[28,15,22,35]"}
+:::
+
+::: {.note .dark .b-versus}
+**Frente a los comerciales:** []{.icon .i-bulb}**Menos inteligencia** []{.icon .i-clock}**Más lentos** []{.icon .i-users}**Un agente cada vez**
+
+Para otros usos, como chatear, resumir o autocompletar código, bastan modelos más pequeños en equipos más baratos.
+:::
+
+::: sources
+Fuentes: [RTX 5090 + Claude Code](https://medium.com/@mehmetalisepici/running-qwen3-8-27b-locally-with-claude-code-on-an-rtx-5090-9ccbea8ae49c) · [Hacker News](https://hn.svelte.dev/item/49448210) · [MacStories](https://www.macstories.net/stories/m5-ultra-mac-studio-review-the-dream-mac-for-local-ai-agents/) · [Applesfera](https://www.applesfera.com/analisis/mac-studio-m5-ultra-analisis-caracteristicas-precio-especificaciones) · [Geeknetic: precio RTX 5090](https://www.geeknetic.es/Noticia/39932/El-precio-medio-de-las-RTX-5090-ya-supera-los-6200-euros-en-Espana.html) · [DGX Spark](https://kipmion.com/producto/dgx-spark-founders-edition-eu)
+:::
+
+::: notes
+Esta diapositiva va de desarrollar software con agentes; para otros usos, como chatear, resumir o autocompletar código, bastan modelos más pequeños en equipos más baratos. Para programar con agentes en local se puede, pero o pagas mucho o esperas mucho. Solo cuento equipos con los que alguien ha documentado una experiencia razonable; los modelos grandes, como Kimi K3 o GLM-5.3 completo, necesitan servidores de centro de datos. Primera opción, la más asequible: un PC con una RTX 5070 Ti de 16 GB y 64 GB de memoria DDR5, entre unos 3.000 y 3.900 euros, que mueve Qwen3.8-Flash-Next muy comprimido, en la versión GSQ-RCO IQ3\_S, a 87-106 tokens por segundo con 262.000 tokens de contexto; eso sí, requiere el motor Strata. Siguiente: un PC de torre con una RTX 5090 de 32 GB, unos 8.000 euros en total según mi estimación, porque la tarjeta sola ya cuesta entre 5.500 y 6.200 euros. Con Qwen3.8 27B, un desarrollador lo usa a diario con Claude Code, aunque tuvo que ajustar la configuración y bajarle el esfuerzo de razonamiento. Después, la DGX Spark de NVIDIA, unos 4.600 euros con IVA, un mini servidor con Linux que se suele usar desde otro ordenador por la red. Le caben modelos más grandes, como Qwen3.8-Flash-Next, pero es lenta: cada turno largo del agente tarda minutos; un usuario tardó dos horas en hacer un clon de Asteroids. Hay mini PC con chips de AMD parecidos y algo más baratos. Y por último, un Mac Studio M5 Ultra con 256 GB, 14.129 euros en la configuración analizada por Applesfera, con GLM-5.3-Flash o Qwen3.8-Flash-Next: la mejor experiencia en local. Pero frente a los comerciales hay tres límites: menos inteligencia, más lentos y un agente cada vez, porque el equipo no da para varios agentes o subagentes en paralelo, mientras que en la nube puedes lanzar varios a la vez. Son experiencias de usuarios concretos, no estudios sistemáticos. Precios consultados en octubre de 2026.
+:::
+
+## Práctica 1: tu primera web con un agente {.no-number}
+<!-- Slide 36 -->
+
+[**Índice** · Bloque 3 de 8]{.kicker}
+
+::: {.index current="3"}
+1. Chats y agentes
+2. Productos, modelos y cuánto cuestan
+3. Práctica 1: tu primera web con un agente
+4. Más listos, más rápidos y más baratos
+5. Práctica 2: prepara tu proyecto para la IA
+6. Vibe coding frente a spec-driven
+7. Pasado, presente y futuro
+8. Desarrollo multiagente
+:::
+
+::: notes
+Bloque 3: primera práctica. Cada uno crea su primera web con un agente de código.
+:::
+
+## Qué usaremos en clase {background-color="#f4f4f4"}
+<!-- Slide 37 -->
+
+[**Bloque 3** · Práctica 1]{.kicker}
+
+::: lead
+Usad la herramienta que prefiráis, incluso de pago: para el curso funcionan de forma muy parecida.
+:::
+
+::: b-options
+| Opción | Qué ofrece gratis | Inconvenientes |
+|--------|-------------------|----------------|
+| [![](images/codex-353a1d39.svg) [Codex con ChatGPT Free [Recomendada]{.b-badge}]{}]{.b-opt} | Extensión de VS Code y CLI de uno de los agentes más desarrollados | Límites pequeños y sin cifras publicadas: da para practicar |
+| [![](images/antigravity-27bc956a.svg) Antigravity gratis]{.b-opt} | Autocompletado ilimitado y cuota semanal para el agente | Aún inmaduro: rutas y configuración cambian a menudo |
+| [![](images/opencode-ecb00718.svg) OpenCode]{.b-opt} | 14 modelos gratis por tiempo limitado | Pueden desaparecer; algunos usan tus datos; límites sin documentar |
+| [![](images/claude-code-b4634278.svg) Claude Code]{.b-opt} | [Nada: hace falta un plan de pago]{.red} | Desde unos 22 €/mes con Claude Pro |
+: {tbl-colwidths="[30,36,34]"}
+:::
+
+::: sources
+Fuentes: [OpenAI: planes y límites de Codex](https://learn.chatgpt.com/docs/pricing) · [OpenCode: modelos gratuitos](https://opencode.ai/docs/zen) · [CloudZero: Antigravity](https://www.cloudzero.com/blog/google-antigravity-pricing/) · [Anthropic: planes](https://claude.com/es/pricing)
+:::
+
+::: notes
+Cada alumno puede usar la herramienta que prefiera, incluso de pago: para lo que vemos en el curso funcionan de forma muy parecida. Para quien no tenga preferencia, la recomendación es Codex con una cuenta gratuita de ChatGPT, desde la extensión de VS Code. Claude Code no tiene opción gratuita, pero quien quiera pagar el plan Pro, unos 22 euros al mes, puede usarlo. Pide que creen la cuenta e instalen la extensión antes de clase. Con todo el grupo conectado desde la misma red, los servicios gratuitos pueden aplicar límites por IP; conviene probarlo antes en el aula. Si quieres, añade una captura de VS Code con el panel del agente a un lado y el navegador con DevTools al otro.
+:::
+
+## Codex en VS Code {background-color="#f4f4f4"}
+<!-- Slide 38 -->
+
+[**Bloque 3** · Práctica 1]{.kicker}
+
+![](images/codex-353a1d39.svg){.absolute .b-title-icon left=132 top=160 width=72 height=72 fig-alt="Logotipo de Codex"}
+
+::: b-setup
+::: b-needs
+[Necesitas]{.b-needs-title}
+
+[]{.icon .i-code} Visual Studio Code
+
+[]{.icon .i-users} Una cuenta de ChatGPT
+:::
+
+::: b-steps
+::: b-step
+[1]{.b-num} [Instala la extensión desde VS Code]{.b-step-title}
+
+![](images/icono-de-extensiones-de-vs-code-66612324.svg){.b-ico} [Pulsa el icono de **Extensiones** en la barra lateral y busca:]{}
+
+[[]{.icon .i-search} **Codex** de OpenAI]{.b-search} [Instalar]{.b-install}
+:::
+
+::: b-step
+[2]{.b-num} [Ábrelo pulsando su icono]{.b-step-title}
+
+![](images/icono-de-codex-en-vs-code-be787694.png){.b-ico} [Pulsa el icono de **Codex** en la barra lateral]{}
+:::
+
+::: b-step
+[3]{.b-num} [Entra con tu cuenta de ChatGPT]{.b-step-title}
+
+Te lo pide la primera vez que la abres
+:::
+:::
+:::
+
+::: sources
+Fuentes: [OpenAI: extensión de Codex](https://learn.chatgpt.com/docs/ide)
+:::
+
+::: notes
+Codex se instala como una extensión de VS Code, desde la sección de Extensiones (Ctrl+Shift+X), así que no hace falta el comando code en la terminal; no hace falta nada más en el ordenador. Basta una cuenta de ChatGPT, y sirve la gratuita, con límites bajos. Se abre con su icono en la barra lateral, o con «Codex: Open Codex Sidebar» desde la paleta de comandos, y al abrirla por primera vez pide entrar con la cuenta. Mejor hacerlo antes de clase. Claude Code no tiene plan gratuito, así que no está en estas instrucciones, pero quien tenga Claude Pro puede usarlo igual.
+:::
+
+## Antigravity en VS Code {background-color="#f4f4f4"}
+<!-- Slide 39 -->
+
+[**Bloque 3** · Práctica 1]{.kicker}
+
+![](images/antigravity-27bc956a.svg){.absolute .b-title-icon left=132 top=160 width=72 height=72 fig-alt="Logotipo de Antigravity"}
+
+::: b-setup
+::: b-needs
+[Necesitas]{.b-needs-title}
+
+[]{.icon .i-code} Visual Studio Code
+
+[]{.icon .i-users} Una cuenta de Google
+:::
+
+::: b-steps
+::: b-step
+[1]{.b-num} [Instala la extensión desde VS Code]{.b-step-title}
+
+![](images/icono-de-extensiones-de-vs-code-66612324.svg){.b-ico} [Pulsa el icono de **Extensiones** en la barra lateral y busca:]{}
+
+[[]{.icon .i-search} **Antigravity** de Google]{.b-search} [Instalar]{.b-install}
+:::
+
+::: b-step
+[2]{.b-num} [Ábrelo pulsando su icono]{.b-step-title}
+
+![](images/icono-de-antigravity-en-vs-code-2b83352f.png){.b-ico} [Pulsa el icono de **Antigravity** en la barra lateral]{}
+:::
+
+::: b-step
+[3]{.b-num} [Entra con tu cuenta de Google]{.b-step-title}
+
+Te lo pide la primera vez que la abres
+:::
+:::
+:::
+
+::: sources
+Fuentes: [Antigravity: extensión para VS Code](https://antigravity.google/docs/ide/extensions/vscode)
+:::
+
+::: notes
+Antigravity también se instala desde la sección de Extensiones de VS Code (Ctrl+Shift+X) y se entra con una cuenta de Google. La primera vez instala por su cuenta un servicio local llamado agy, que es el que ejecuta el agente; no hay que hacer nada. El plan gratuito tiene autocompletado ilimitado y tareas del agente con cuota semanal.
+:::
+
+## OpenCode en VS Code {background-color="#f4f4f4"}
+<!-- Slide 40 -->
+
+[**Bloque 3** · Práctica 1]{.kicker}
+
+![](images/opencode-ecb00718.svg){.absolute .b-title-icon left=132 top=160 width=72 height=72 fig-alt="Logotipo de OpenCode"}
+
+::: b-needs-row
+**Necesitas:** []{.icon .i-code} Visual Studio Code []{.icon .i-gear} Node.js, que incluye npm []{.icon .i-users} Una cuenta en opencode.ai
+:::
+
+::: b-oc
+::: b-oc-col
+[[]{.icon .i-code} En la consola]{.b-oc-title}
+
+::: b-ocstep
+[1]{.b-num} **Instala OpenCode**
+
+`npm install -g @opencode/cli`{.b-cmd}
+:::
+
+::: b-ocstep
+[2]{.b-num} **Conéctate a tu cuenta**
+
+`opencode auth login opencode`{.b-cmd}
+:::
+
+::: b-ocstep
+[3]{.b-num} **Arranca el servidor**
+
+`opencode service start`{.b-cmd}
+:::
+
+::: b-ocstep
+[4]{.b-num} **Empareja**
+
+`opencode pair`{.b-cmd}
+:::
+:::
+
+::: b-oc-col
+[[]{.icon .i-gear} En VS Code]{.b-oc-title}
+
+::: b-ocstep
+[5]{.b-num} **Instala la extensión**
+
+![](images/icono-de-extensiones-de-vs-code-70340b63.svg){.b-ico} [[]{.icon .i-search} **sst-dev.opencode-v2**]{.b-search}
+:::
+
+::: b-ocstep
+[6]{.b-num} **Abre el asistente**
+
+`> Open opencode assistant`{.b-cmd .b-light} o `Ctrl+Esc`{.b-cmd}
+
+[En la barra de comandos de arriba (Ctrl+Shift+P)]{.b-hint}
+:::
+
+::: b-ocstep
+[7]{.b-num} **Pega la URL del emparejamiento**
+
+[La que muestra [**opencode pair**]{.red} en la consola]{.b-hint}
+:::
+:::
+:::
+
+::: sources
+Fuentes: [OpenCode 2: instalación](https://opencode.ai/v2/docs/) · [OpenCode: extensión](https://opencode.ai/docs/ide/) · [Repositorio de OpenCode](https://github.com/anomalyco/opencode)
+:::
+
+::: notes
+OpenCode es la opción menos recomendable de las tres porque necesita instalar Node.js y usar la consola. Su flujo habitual tiene dos partes. En la consola: se instala con npm, con el paquete @opencode/cli, que es OpenCode 2 (el antiguo opencode-ai instala la versión 1); se conecta la cuenta de opencode.ai con opencode auth login opencode; se arranca el servidor de OpenCode con opencode service start, y se empareja con opencode pair, que muestra una URL. En VS Code: se instala la extensión sst-dev.opencode-v2, no la sst-dev.opencode de la versión 1; se abre el asistente desde la barra de comandos de arriba, con «Open opencode assistant», o con Ctrl+Esc, porque no tiene icono en la barra lateral; y se pega la URL que mostró opencode pair. Si en Windows falla npm, la documentación de OpenCode 2 ofrece un zip para descargar. Pendiente: comprobar si OpenCode pide datos de pago al crear la cuenta, aunque luego se usen solo modelos gratuitos.
+:::
+
+## Claude Code en VS Code {background-color="#f4f4f4"}
+<!-- Slide 41 -->
+
+[**Bloque 3** · Práctica 1]{.kicker}
+
+![](images/claude-code-b4634278.svg){.absolute .b-title-icon left=132 top=160 width=72 height=72 fig-alt="Logotipo de Claude Code"}
+
+[De pago]{.b-paid}
+
+::: b-setup
+::: b-needs
+[Necesitas]{.b-needs-title}
+
+[]{.icon .i-code} Visual Studio Code
+
+[]{.icon .i-users} Un plan de pago de Claude: Pro, unos **22 €/mes**
+:::
+
+::: b-steps
+::: b-step
+[1]{.b-num} [Instala la extensión desde VS Code]{.b-step-title}
+
+![](images/icono-de-extensiones-de-vs-code-66612324.svg){.b-ico} [Pulsa el icono de **Extensiones** en la barra lateral y busca:]{}
+
+[[]{.icon .i-search} **Claude Code** de Anthropic]{.b-search} [Instalar]{.b-install}
+:::
+
+::: b-step
+[2]{.b-num} [Ábrelo pulsando su icono]{.b-step-title}
+
+![](images/icono-de-claude-code-en-vs-code-546766d1.png){.b-ico} [Pulsa su icono, arriba a la derecha del editor o en la barra lateral]{}
+:::
+
+::: b-step
+[3]{.b-num} [Entra con tu cuenta de Claude]{.b-step-title}
+
+Te lo pide la primera vez que la abres
+:::
+:::
+:::
+
+::: sources
+Fuentes: [Anthropic: Claude Code en VS Code](https://code.claude.com/docs/en/vs-code) · [Anthropic: planes](https://claude.com/es/pricing)
+:::
+
+::: notes
+Claude Code no tiene plan gratuito: hace falta una suscripción de pago de Claude, Pro, Max, Team o Enterprise, o una cuenta de la consola de Anthropic. Pro cuesta unos 22 euros al mes con IVA. Para quien quiera pagar, la instalación es igual de sencilla que la de Codex: se busca «Claude Code», de Anthropic, en la sección de Extensiones de VS Code. La extensión trae su propia copia de Claude Code, así que no hace falta instalar nada más. Se abre con el icono de Claude, que aparece arriba a la derecha del editor cuando hay un fichero abierto y también en la barra lateral, o desde la paleta de comandos escribiendo «Claude Code». La primera vez pide iniciar sesión en el navegador.
+:::
+
+## Cómo pedirle las cosas al agente (*prompt*) {background-color="#f4f4f4"}
+<!-- Slide 42 -->
+
+[**Bloque 3** · Práctica 1]{.kicker}
+
+::: lead
+Cuanto más concreta la petición, mejor resultado y menos tokens.
+:::
+
+::: {.cards .cols-3 .b-prompt}
+::: {.card .plain .white}
+[]{.icon .i-star}
+
+[Objetivo]{.title}
+
+Qué quieres conseguir y para quién
+:::
+
+::: {.card .plain .white}
+[]{.icon .i-lock}
+
+[Restricciones]{.title}
+
+Tecnologías permitidas y prohibidas: «solo HTML, CSS y Bootstrap»
+:::
+
+::: {.card .plain .white}
+[]{.icon .i-search}
+
+[Dónde]{.title}
+
+Los ficheros o carpetas concretos
+:::
+
+::: {.card .plain .white}
+[]{.icon .i-check-circle}
+
+[Cómo sabrás que está bien]{.title}
+
+«3 columnas en escritorio y 1 en móvil, sin errores en la consola»
+:::
+
+::: {.card .plain .white}
+[]{.icon .i-send}
+
+[Material de apoyo]{.title}
+
+Una captura o un boceto, si lo tienes
+:::
+
+::: {.card .plain .white}
+[]{.icon .i-chat}
+
+[Que pregunte]{.title}
+
+«Si algo no está claro, pregúntame antes de empezar»
+:::
+:::
+
+::: notes
+El agente hace lo que entiende de tu petición. Cuanto más concreta sea, mejor será el resultado y menos idas y vueltas, y tokens, harán falta. Una buena petición incluye el objetivo, las restricciones, dónde trabajar, cómo sabrás que está bien, material de apoyo si lo tienes y que te pregunte si algo no está claro. El enunciado de la siguiente diapositiva sigue esta estructura. Consejo: pedir primero un plan y revisarlo antes de que escriba código. Y comprobar en el navegador que no se ha inventado clases de Bootstrap o propiedades CSS.
+:::
+
+## Enunciado: la página principal de tu web {background-color="#f4f4f4"}
+<!-- Slide 43 -->
+
+[**Bloque 3** · Práctica 1]{.kicker}
+
+[[]{.icon .i-clock} 10–15 min]{.b-time}
+
+::: b-task
+::: b-request
+[Tu petición al agente]{.label}
+
+Quiero que generes una web con una cabecera de una página usando flex. Quiero que las secciones estén alineadas a la izquierda y que se coloquen en varias filas si no caben en el ancho de la página
+:::
+
+::: b-checks
+[]{.icon .i-check} Abre la web en el navegador integrado o en el del sistema
+
+[]{.icon .i-check} Pide que te explique partes de lo que ha hecho
+
+[]{.icon .i-check} Pide cambios de color, tamaño, etc
+
+[]{.icon .i-warning .red} Guarda la carpeta: la usaremos en la práctica 2
+:::
+:::
+
+::: notes
+Cada alumno pide a su agente de código la página principal de una web de catálogo y revisa el resultado en el navegador. Cada uno elige su temática y rellena los corchetes antes de enviar la petición. Comprobad el resultado en el navegador y en la vista móvil de las DevTools. Si sobra tiempo, pedid un cambio concreto y ved cómo lo aplica el agente. Guardad la carpeta: la usaremos en la práctica 2. Bootstrap es una librería de estilos CSS ya hecha; como no usamos JavaScript, el buscador será solo visual.
+:::
+
+## Más listos, más rápidos y más baratos {.no-number}
+<!-- Slide 44 -->
+
+[**Índice** · Bloque 4 de 8]{.kicker}
+
+::: {.index current="4"}
+1. Chats y agentes
+2. Productos, modelos y cuánto cuestan
+3. Práctica 1: tu primera web con un agente
+4. Más listos, más rápidos y más baratos
+5. Práctica 2: prepara tu proyecto para la IA
+6. Vibe coding frente a spec-driven
+7. Pasado, presente y futuro
+8. Desarrollo multiagente
+:::
+
+::: notes
+Bloque 4: cómo hacer que el agente sea más listo, más rápido y más barato: contexto, AGENTS.md, skills, MCP y plugins.
+:::
+
+## El contexto es la información que ve el modelo
+<!-- Slide 45 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+::: b-context
+::: b-ctx-box
+[CONTEXTO]{.b-ctx-label}
+
+[Peticiones]{.b-ctx .b-ctx-1}
+
+[Ficheros leídos]{.b-ctx .b-ctx-2}
+
+[Salidas de comandos]{.b-ctx .b-ctx-3}
+
+[La memoria de conversaciones previas]{.b-ctx .b-ctx-4}
+:::
+
+::: b-ctx-text
+[La información que el modelo ve para generar la respuesta]{.b-ctx-main}
+
+El contexto de la **sesión** crece a medida que avanza el bucle agéntico: comandos, salida de comandos, ficheros, nuevas peticiones, etc.
+
+::: {.note .dark .b-ctx-note}
+[]{.icon .i-bulb} El modelo responde en base a lo que hay en su contexto
+:::
+:::
+:::
+
+::: notes
+El contexto es todo lo que el modelo tiene delante en cada paso: las instrucciones, la conversación, los ficheros que ha leído y las salidas de los comandos que ha ejecutado. Se van apilando hasta el límite de la ventana de contexto. Importante: el modelo no recuerda nada entre conversaciones; solo lo que hay en el contexto o en ficheros del proyecto.
+:::
+
+## La memoria entre sesiones
+<!-- Slide 46 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+::: lead
+El modelo no recuerda nada de una sesión a otra. Algunos agentes **guardan en disco lo importante** de cada sesión, separado por proyecto, y **lo cargan en el contexto** de las siguientes.
+:::
+
+::: b-mem
+::: b-mem-day
+[Lunes]{.label}
+
+[Sesión de hoy]{.title}
+
+Trabajas con el agente y le explicas cómo te gusta
+:::
+
+::: b-mem-arrow
+guarda lo importante ![](images/img-3d15544a.svg)
+:::
+
+::: b-mem-disk
+[En disco · Por proyecto]{.label}
+
+[Memoria]{.title}
+
+· Se arranca con npm start\
+· Sin frameworks de CSS\
+· Textos en español
+:::
+
+::: b-mem-arrow
+la carga al empezar ![](images/img-3d15544a.svg)
+:::
+
+::: b-mem-day
+[Martes]{.label}
+
+[Sesión nueva]{.title}
+
+[[memoria]{.b-mem-tag}[tu nuevo prompt…]{.b-mem-prompt}]{.b-mem-input}
+
+El contexto ya empieza con lo guardado
+:::
+:::
+
+::: b-mem-agents
+[¿Todos los agentes tienen memoria entre sesiones?]{.b-mem-q}
+
+::: chips
+[![](images/claude-code-b4634278.svg) [Claude Code [Activada por defecto]{.sub}]{}]{.chip}
+[![](images/codex-353a1d39.svg) [Codex [Desactivada en la UE]{.sub}]{}]{.chip}
+[![](images/antigravity-27bc956a.svg) [Antigravity [«Knowledge», aún poco fiable]{.sub}]{}]{.chip}
+[![](images/opencode-ecb00718.svg) [OpenCode [No tiene]{.sub}]{}]{.chip}
+:::
+:::
+
+::: sources
+Fuentes: [Claude Code: memoria](https://code.claude.com/docs/en/memory) · [Codex: Memories](https://codex.danielvaughan.com/2026/05/01/codex-cli-memories-persistent-context-session-memory-ecosystem/) · [Foro de Antigravity: Knowledge](https://discuss.ai.google.dev/t/knowledge-how-to-make-it-works/115505) · [OpenCode 2: compactación](https://opencode.ai/v2/docs/compaction/)
+:::
+
+::: notes
+El modelo no tiene memoria propia: solo sabe lo que hay en su contexto, y cada sesión nueva empieza con el contexto vacío. Algunos agentes lo compensan con una memoria entre sesiones: mientras trabajas, apuntan por su cuenta lo importante, como tus preferencias, tus correcciones o los comandos del proyecto, lo guardan en disco separado por proyecto y, al empezar la siguiente sesión, lo cargan en el contexto antes de tu primer prompt. Por eso el martes el agente ya sabe lo que le dijiste el lunes, aunque el modelo no recuerde nada. Ojo: esa memoria ocupa contexto, así que se guarda resumida. Claude Code la tiene activada por defecto y guarda esas notas en una carpeta de tu ordenador, fuera del proyecto. Codex la tiene desde la versión 0.128, desactivada por defecto y, al lanzarse, no disponible en la Unión Europea. Antigravity tiene una función llamada Knowledge que debería generarse sola, pero en su foro muchos usuarios dicen que se queda vacía. OpenCode no tiene memoria entre sesiones. Consecuencia práctica: no conviene fiarse de que el agente se acuerde; si algo importa, mejor dejarlo escrito, y cómo hacerlo con ficheros del propio proyecto lo vemos en las siguientes diapositivas.
+:::
+
+## Un contexto lleno sale caro
+<!-- Slide 47 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+::: lead
+Cuanto más lleno está el contexto, más tokens procesa cada paso del bucle.
+:::
+
+::: c-capacity
+[¿Cuánto cabe? Depende del modelo]{.c-cap-title}
+
+::: c-stats
+[Modelos Claude actuales]{.c-k} [1M tokens]{.c-v} [≈ 100.000 líneas de código]{.c-s}
+
+[GPT-6.1 Sol en Codex]{.c-k} [500K tokens]{.c-v} [por defecto]{.c-s}
+
+[Kimi K3 y GLM-5.3]{.c-k} [1M tokens]{.c-v} [vía proveedores en la nube]{.c-s}
+
+[Modelo en tu ordenador]{.c-k} [≈ 262K tokens]{.c-v} [lo limita la memoria]{.c-s}
+:::
+:::
+
+::: {.cards .c-effects}
+::: {.card .c-soft}
+[[]{.c-up} Más coste]{.title}
+
+Agota antes la ventana de 5 horas y el tope semanal
+:::
+
+::: {.card .c-soft}
+[[]{.c-up} Más lentitud]{.title}
+
+Cada paso procesa más tokens
+:::
+
+::: {.card .c-soft}
+[[]{.c-down} Menos precisión]{.title}
+
+Aunque quepa, cuanto más texto, peor atiende a cada parte
+:::
+:::
+
+::: {.note .dark .c-bar .c-lg .bottom}
+[]{.icon .i-warning} Y además, si se llena, la herramienta resume la conversación de forma automática y se pierden detalles.
+:::
+
+::: sources
+Fuentes: [Anthropic: modelos](https://platform.claude.com/docs/en/models/overview) · [GPT-6.1 Sol: 500K en Codex](https://cryptobriefing.com/openai-gpt-6-1-sol-500k-context/) · [OpenRouter](https://openrouter.ai/compare/moonshotai/kimi-k3/z-ai/glm-5.3) · [Chroma: Context Rot](https://trychroma.com/research/context-rot)
+:::
+
+::: notes
+Cuanto más lleno está el contexto, más tokens procesa cada paso del bucle, porque en cada paso el modelo vuelve a leerlo entero. ¿Cuánto cabe? Depende del modelo: los Claude actuales admiten 1 millón de tokens, que a ojo son unas 100.000 líneas de código (cuenta aproximada de unos 10 tokens por línea); GPT-6.1 Sol en Codex usa 500.000 por defecto desde el 11 de octubre de 2026, antes 272.000; Kimi K3 y GLM-5.3 llegan a 1 millón en proveedores en la nube; y un modelo en tu propio ordenador se queda en unos 262.000 porque lo limita la memoria de la gráfica, como vimos. Tres efectos de llenarlo. Más coste: con un plan, agota antes tanto la ventana de 5 horas como el tope semanal; con API, se paga cada token. Más lentitud: cada paso procesa más tokens. Menos precisión, y aquí hay que distinguir dos causas. La primera es el propio tamaño: aunque todo quepa, con contextos largos el modelo atiende peor a cada parte; el estudio Context Rot de Chroma lo midió en 18 modelos con tareas muy sencillas y el rendimiento bajaba solo por alargar el texto. La segunda es el resumen: cuando se acerca al límite, la herramienta resume la conversación para liberar espacio y en ese resumen se pierden detalles. Enlaza con el bloque de precios: gestionar el contexto es gestionar el dinero. Algunas herramientas usan subagentes: agentes auxiliares con su propio contexto que hacen una subtarea y devuelven solo el resultado, sin llenar el contexto principal.
+:::
+
+## ¿Cómo mantener poca información en el contexto?
+<!-- Slide 48 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+::: lead
+Con unos hábitos sencillos el contexto se mantiene a un tamaño razonable
+:::
+
+::: c-rows
+1. Una tarea por sesión; al cambiar de tarea, sesión nueva
+2. Vigila el indicador de contexto; si se va llenando, compacta [[]{.c-meter-fill}]{.c-meter} `/compact`{.c-cmd}
+3. Señala los ficheros concretos, no «mira todo el proyecto» []{.icon .i-search}
+4. Dile dónde está cada cosa y qué tecnologías y herramientas usar []{.icon .i-book}
+:::
+
+::: notes
+Cuatro hábitos para mantener el contexto limpio. El más importante: una tarea por sesión; al cambiar de tarea, sesión nueva, que empieza con el contexto limpio. Segundo, vigilar el indicador de uso de contexto, que todas las herramientas muestran; haz una demo rápida en la herramienta elegida. Si se va llenando, compactar antes de llegar al límite, con /compact: el agente resume la conversación y libera espacio; mejor hacerlo tú en un buen momento que dejar que lo haga la herramienta a mitad de una tarea. Tercero, señalar los ficheros concretos en lugar de pedirle que mire todo el proyecto, porque cada fichero que lee ocupa contexto. Y cuarto, guiarle: decirle dónde está cada cosa en el disco y qué tecnologías y herramientas usa el proyecto, para que no gaste pasos y contexto en descubrirlo él mismo. Como eso hay que repetirlo en cada sesión, lo lógico es dejarlo escrito en un fichero; es lo que vemos a continuación.
+:::
+
+## AGENTS.md: presenta el proyecto al agente
+<!-- Slide 49 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+::: c-big-bullets
+- Un fichero Markdown en la raíz del proyecto que el agente lee (lo carga en el contexto) al empezar cada sesión.
+- El agente **va directo**, sin explorar el proyecto, y el **contexto se mantiene contenido**.
+:::
+
+::: c-two
+::: c-left
+::: {.card .c-soft}
+[No depende de la memoria]{.title}
+
+Como se guarda en el proyecto (y en el repositorio de código) se usa en **cualquier ordenador** y **con cualquier agente.**
+:::
+
+::: c-init
+`/init`{.c-cmd} genera un borrador; recórtalo a lo esencial
+:::
+
+::: c-small-note
+Antes, Claude Code usaba **CLAUDE.md**; si existe, lo lee en su lugar.
+:::
+:::
+
+::: {.c-code .c-agents-md}
+[AGENTS.md · EJEMPLO]{.c-cap}
+
+| [# Catálogo de zapatillas]{.c-h}
+| [## Tecnologías]{.c-g}
+| - HTML, CSS y Bootstrap 5.
+| - Sin JavaScript.
+| [## Estructura]{.c-g}
+| - index.html · css/estilos.css · img/
+| [## Normas]{.c-g}
+| - 1 columna en móvil, 3 en escritorio.
+| - Todas las imágenes con alt.
+| - Revisa la consola antes de terminar.
+:::
+:::
+
+::: sources
+Fuentes: [Claude Code](https://code.claude.com/docs/en/memory#claude-md-files) · [Codex](https://developers.openai.com/codex/guides/agents-md) · [Antigravity](https://antigravity.google/docs/rules) · [OpenCode](https://opencode.ai/docs/rules/) · [Agentic AI Foundation](https://aaif.io/)
+:::
+
+::: notes
+AGENTS.md no es memoria: la memoria la va construyendo el agente con las conversaciones, y puede no tenerla, por ejemplo si descargas un repositorio o cambias de herramienta. AGENTS.md es una presentación del proyecto que escribes tú: un fichero Markdown en la raíz con lo que un compañero nuevo necesitaría saber, como las tecnologías, dónde está cada cosa y las normas. El agente lo lee al empezar cada sesión, así que va directo al trabajo en lugar de explorar el proyecto para descubrirlo, y el contexto se mantiene contenido: es justo el último hábito de la diapositiva anterior, puesto por escrito. Lo leen Codex, Antigravity, OpenCode y Claude Code; es un formato abierto que gestiona la Agentic AI Foundation, que ya presentamos. Nota histórica: Claude Code usaba su propio fichero, CLAUDE.md, y si existe sigue leyéndolo en lugar de AGENTS.md; en un proyecto nuevo basta con AGENTS.md. El comando /init genera un primer borrador analizando el proyecto; luego hay que recortarlo a lo esencial, porque todo lo que pongas ocupa contexto en cada sesión. El ejemplo de la derecha es para un proyecto de clase como el de la práctica.
+:::
+
+## Por qué AGENTS.md ahorra contexto
+<!-- Slide 50 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+::: lead
+Sin este fichero, el agente redescubre el proyecto en cada sesión.
+:::
+
+::: {.cards .c-compare}
+::: {.card .c-soft}
+[Sin AGENTS.md]{.title}
+
+::: c-squares
+[]{.c-sq}[]{.c-sq}[]{.c-sq}[]{.c-sq}[]{.c-sq}[]{.c-sq}[]{.c-sq}[]{.c-sq}[]{.c-sq}[]{.c-sq}[]{.c-sq}[]{.c-sq}
+:::
+
+Abre y lee muchos ficheros para orientarse
+
+Sigue convenciones distintas a las tuyas
+
+Tienes que corregirlo
+:::
+
+::: {.card .c-soft}
+[Con AGENTS.md]{.title}
+
+::: c-squares
+[]{.c-sq .c-black}[]{.c-sq .c-grey}
+:::
+
+Lee unas pocas líneas y va al grano
+
+Menos ficheros leídos y menos correcciones
+
+Menos tokens, sesiones más cortas, menos ventana de 5 horas
+:::
+:::
+
+::: {.note .dark .c-bar .bottom}
+[]{.icon .i-warning} Se carga en todas las sesiones: tiene que ser breve.
+:::
+
+::: notes
+Sin este fichero, el agente redescubre el proyecto en cada sesión: abre y lee muchos ficheros para orientarse, sigue convenciones distintas a las tuyas y tienes que corregirlo. Con AGENTS.md, lee unas pocas líneas y va al grano. Menos ficheros leídos y menos correcciones significan menos tokens en el contexto, sesiones más cortas y menos consumo de la ventana de 5 horas. La otra cara: se carga en todas las sesiones, así que ocupa contexto siempre. Tiene que ser breve; lo que solo hace falta a veces va en una skill, que es lo siguiente.
+:::
+
+## Una skill es un conocimiento específico
+<!-- Slide 51 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+::: {.c-big-bullets .c-xl}
+- El modelo le ese conocimiento **cuando lo necesita para realizar la tarea** (así no ocupa contexto de forma innecesaria)
+- Cada skill es una carpeta con un fichero **SKILL.md**  y se acompaña, si lo necesita, de scripts o ficheros adicionales.
+:::
+
+::: c-skillrow
+::: c-code
+[EJEMPLO]{.c-cap}
+
+| [revisar-accesibilidad/]{.c-h}
+| ├─ SKILL.md
+| ├─ scripts/
+| └─ plantillas/
+:::
+
+::: {.flow .red .c-skillflow}
+::: {.box .accent}
+[1 · SIEMPRE]{.step}
+En el contexto, solo su nombre y descripción
+:::
+
+::: box
+[2 · SI LA USA]{.step}
+Si el modelo la elige, carga el SKILL.md
+:::
+
+::: box
+[3 · A VECES]{.step}
+Sus scripts o ficheros adicionales
+:::
+:::
+:::
+
+::: sources
+Fuentes: [Agent Skills: qué son y cómo se cargan](https://agentskills.io/home)
+:::
+
+::: notes
+Una skill es una carpeta con un fichero SKILL.md, con nombre, descripción e instrucciones, y si hace falta scripts o plantillas, que enseña al agente a hacer una tarea concreta. Se carga de forma progresiva. En el contexto solo están siempre el nombre y la descripción de cada skill instalada. El contenido del SKILL.md solo se carga si el modelo, al leer esa descripción, decide que la tarea la necesita; y sus scripts o ficheros, solo si las instrucciones los piden. Es un formato abierto creado por Anthropic que soportan Claude Code, Codex, OpenCode y Antigravity, entre otros muchos. La diferencia clave con AGENTS.md: este se carga siempre entero; la skill, solo cuando hace falta. Así se pueden tener muchas skills disponibles sin llenar el contexto. En la siguiente vemos un ejemplo.
+:::
+
+## Ejemplo de skill: el fichero SKILL.md
+<!-- Slide 52 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+::: c-skillmd
+::: c-file
+revisar-accesibilidad/SKILL.md
+
+::: c-front
+| [\-\-\-]{.c-dim}
+| [name:]{.c-h} revisar-accesibilidad
+| [description:]{.c-h} Revisa la accesibilidad
+| de una página HTML. Úsala cuando
+| pidan revisar o mejorar la accesibilidad.
+| [\-\-\-]{.c-dim}
+:::
+
+::: c-body
+| # Revisar accesibilidad
+| 1. Todas las imágenes con alt.
+| 2. Un solo h1 y títulos en orden.
+| 3. Cada campo de formulario con label.
+| 4. Contraste del texto de al menos 4,5:1:
+|    ejecuta scripts/contraste.py.
+| 5. Da una lista de fallos y corrígelos.
+:::
+:::
+
+::: c-side
+::: {.c-sidecard .c-red}
+[Cabecera]{.title}
+
+Siempre en el contexto: así el modelo sabe que existe y cuándo usarla
+:::
+
+::: c-sidecard
+[Instrucciones]{.title}
+
+Solo se cargan si el modelo decide usarla
+:::
+
+::: {.c-sidecard .c-dark}
+[¿Es imprescindible?]{.title}
+
+No: el modelo sabe mucho y puede leer documentación en la web. Pero la skill es conocimiento ya preparado: **menos tokens** y resultados más constantes
+:::
+:::
+:::
+
+::: sources
+Fuentes: [Agent Skills: especificación](https://agentskills.io/specification) · [Claude Code: skills](https://code.claude.com/docs/en/skills)
+:::
+
+::: notes
+Así es una skill por dentro. El fichero SKILL.md tiene dos partes. Arriba, entre guiones, la cabecera con el nombre y la descripción: es lo único que está siempre en el contexto, y la descripción es lo que el modelo lee para decidir si la usa, así que tiene que decir qué hace y cuándo usarla. Debajo, las instrucciones, en Markdown normal: solo se cargan si el modelo decide usar la skill. Pueden apuntar a scripts o plantillas de la carpeta, que se leen o ejecutan solo si hacen falta. ¿Es imprescindible? No: los modelos tienen mucho conocimiento y, si les falta algo, pueden buscar y leer la documentación en la web. La diferencia es que la skill es conocimiento ya preparado y resumido para usarlo: el agente no gasta pasos ni tokens en buscar, leer y filtrar documentación, y el resultado es más constante de una sesión a otra.
+:::
+
+## ¿De dónde salen las skills?
+<!-- Slide 53 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+::: c-origins
+::: {.card .c-soft}
+[A veces]{.label}
+[Propias del proyecto]{.title}
+
+Las escribes tú para una tarea que solo tiene sentido en tu proyecto. Van en el repositorio, como AGENTS.md
+:::
+
+::: {.card .c-hot}
+[Lo habitual]{.label .red}
+[Reutilizadas de repositorios públicos]{.title}
+
+::: c-repo
+[skills.sh]{.c-mono} Directorio de Vercel con las más usadas
+:::
+
+::: c-repo
+[github.com/anthropics/skills]{.c-mono} Las oficiales de Anthropic para Claude Code
+:::
+
+::: c-repo
+[github.com/openai/skills]{.c-mono} Las oficiales de OpenAI para Codex
+:::
+:::
+:::
+
+::: {.note .dark .c-bar}
+[]{.icon .i-search} **Un agente no busca skills fuera del proyecto.** Sólo usa las que tiene instaladas, en el proyecto o en tu usuario. Instalar una nueva lo decides tú, y conviene revisarla antes, porque puede traer scripts.
+:::
+
+::: sources
+Fuentes: [skills.sh](https://www.skills.sh/) · [Anthropic](https://github.com/anthropics/skills) · [OpenAI: Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Claude Code](https://code.claude.com/docs/en/skills) · [Antigravity](https://antigravity.google/docs/skills) · [OpenCode](https://opencode.ai/docs/skills/)
+:::
+
+::: notes
+Se pueden escribir skills propias para un proyecto, por ejemplo con las normas de revisión de una asignatura, y van en el repositorio igual que AGENTS.md. Pero lo habitual es reutilizar skills que otros ya han escrito y probado, y elegir las que necesitas de repositorios públicos. Los más importantes: skills.sh, el directorio de Vercel, que ordena las skills por instalaciones y las instala con npx skills add, que es lo que usaremos en la práctica 2; el repositorio oficial de Anthropic, github.com/anthropics/skills; y el de OpenAI para Codex, github.com/openai/skills, que Codex instala con su skill $skill-installer. ¿Las busca el agente por su cuenta? No. Las cuatro herramientas solo usan las skills que tienes instaladas, en la carpeta del proyecto o en la de tu usuario; ninguna busca ni instala skills de internet por sí sola. Hay ayudas, como la skill find-skills de Vercel o $skill-installer en Codex, pero recomiendan y la instalación la confirmas tú. Conviene revisar una skill antes de instalarla: puede incluir scripts que el agente ejecutará en tu ordenador.
+:::
+
+## skills.sh: el directorio de skills de Vercel {.shot}
+<!-- Slide 54 -->
+
+![](images/pagina-de-inicio-de-skills-sh-con-el-bus-ee3d9c65.png){.absolute .c-cover left=168 top=128 width=1584 height=912 fig-alt="Página de inicio de skills.sh con el buscador y la clasificación de skills por instalaciones"}
+
+::: notes
+Así es skills.sh, el directorio de skills de Vercel. Arriba, el comando npx skills find para buscar skills desde la terminal y los logotipos de los agentes compatibles. Debajo, la clasificación por número de instalaciones: la primera es find-skills, una skill que ayuda al agente a buscar otras skills. Cada fila indica el nombre de la skill y el repositorio de GitHub donde está, que es lo que se pasa a npx skills add. Conviene revisar una skill antes de instalarla.
+:::
+
+## ¿Cómo se instalan y actualizan las skills?
+<!-- Slide 55 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+::: {.cards .c-install}
+::: {.card .c-soft}
+[[1]{.c-num} [Copiar la carpeta]{.title} [Funciona con cualquier agente]{.c-sub}]{.c-head}
+
+::: c-divide
+[Instalar]{.label}
+Cópiala en la carpeta de skills del proyecto, por ejemplo **.agents/skills/**
+
+[Actualizar]{.label}
+Vuelve a copiarla
+:::
+:::
+
+::: {.card .c-hot}
+[[2]{.c-num} [Comando genérico]{.title} [Para muchos agentes a la vez; necesita Node.js]{.c-sub}]{.c-head}
+
+::: c-divide
+[Instalar]{.label}
+`npx skills add usuario/repo`{.c-line}
+
+[Actualizar]{.label}
+`npx skills update`{.c-line}
+:::
+:::
+
+::: {.card .c-soft}
+[[3]{.c-num} [Comando del agente]{.title} [Cada herramienta tiene el suyo]{.c-sub}]{.c-head}
+
+::: c-divide
+[Codex]{.label}
+`$skill-installer nombre`{.c-line}
+
+[Claude Code]{.label}
+Dentro de un **plugin**, que veremos más adelante
+:::
+:::
+:::
+
+::: {.note .dark .c-bar}
+[]{.icon .i-book} En el **proyecto**, se comparten con el repositorio; o **globales**, para todos tus proyectos (en npx skills, con -g)
+:::
+
+::: sources
+Fuentes: [Vercel: skills CLI](https://github.com/vercel-labs/skills) · [OpenAI: Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Claude Code: skills](https://code.claude.com/docs/en/skills) · [Agent Skills](https://agentskills.io/home)
+:::
+
+::: notes
+Una skill es solo una carpeta, así que hay tres formas de instalarla. Primera, copiar la carpeta a mano en la carpeta de skills que lee tu agente, por ejemplo .agents/skills/ en el proyecto; funciona con cualquier agente, y para actualizarla basta con volver a copiarla. Segunda, el comando genérico de Vercel, npx skills: npx skills add seguido del usuario y repositorio de GitHub descarga la skill y la instala para los agentes que elijas, porque detecta los que tienes instalados; npx skills update las actualiza todas, y npx skills list muestra las instaladas. Necesita Node.js, pero no hace falta saber JavaScript. Es el que usaremos en la práctica 2. Tercera, el comando propio del agente: en Codex, la skill $skill-installer instala skills de su catálogo oficial, el repositorio openai/skills, o de otros repositorios; en Claude Code, las skills suelen llegar dentro de un plugin, que es un paquete de extensiones que veremos más adelante. En todos los casos se pueden instalar en el proyecto, y entonces se suben al repositorio y las tiene todo el equipo, o de forma global para tu usuario, y valen para todos tus proyectos; en npx skills se elige con la opción -g. Recordad revisar una skill antes de instalarla, porque puede traer scripts.
+:::
+
+## MCP: herramientas nuevas para el agente
+<!-- Slide 56 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+![](images/logotipo-de-mcp-306d25ab.svg){.absolute .c-title-logo left=128 top=158 width=76 height=76 fig-alt="Logotipo de MCP"}
+
+::: lead
+Un **servidor MCP** da al agente herramientas nuevas, que usa cuando las necesita.
+:::
+
+::: {.cards .c-mcp}
+::: {.card .c-soft}
+[Solo leen]{.label .red}
+[MCP de documentación]{.title}
+
+Dan al agente documentación oficial y actualizada, en lugar de lo que recuerda el modelo
+
+::: c-divide
+[]{.icon .i-book} [**Context7**: docs de miles de librerías]{}
+
+[]{.icon .i-search} [**Docs de un producto**: la oficial, versión a versión]{}
+:::
+:::
+
+::: {.card .c-hot}
+[Hacen cosas]{.label .red}
+[MCP de acción]{.title}
+
+Actúan en otro programa o servicio: pueden cambiar cosas, así que revisa qué permisos les das
+
+::: c-divide
+![](images/img-233c57be.svg) [**Chrome DevTools**: abre tu web, consola y capturas]{}
+
+![](images/img-698eed61.svg) [**GitHub**: issues y pull requests]{}
+
+[]{.icon .i-database} [**Bases de datos**: consulta y modifica datos]{}
+:::
+:::
+:::
+
+::: {.note .dark .c-bar}
+[]{.icon .i-warning} Cada MCP activo añade al contexto la descripción de sus herramientas: activa solo los que hagan falta
+:::
+
+::: sources
+Fuentes: [Model Context Protocol](https://modelcontextprotocol.io/) · [Context7](https://github.com/upstash/context7) · [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) · [OpenCode: MCP y contexto](https://opencode.ai/docs/mcp-servers/)
+:::
+
+::: notes
+MCP, Model Context Protocol, es un estándar abierto para conectar el agente con otros programas. Un servidor MCP es un pequeño programa que ofrece al agente herramientas nuevas; cada herramienta tiene un nombre, una descripción y unos parámetros, y el agente decide cuándo llamarla, igual que decide cuándo usar una skill. La web oficial lo compara con un puerto USB-C para aplicaciones de IA: una conexión estándar que vale para todo. Hay dos grandes tipos. Los MCP de documentación solo leen: dan al agente la documentación oficial y actualizada de una librería o un producto, en lugar de fiarse de lo que el modelo aprendió, que puede estar desfasado; un ejemplo muy usado es Context7. Los MCP de acción hacen cosas en otro programa o servicio: el de Chrome DevTools abre vuestra página, lee la consola y hace capturas, como hacéis vosotros al depurar; el de GitHub gestiona issues y pull requests; otros consultan o modifican bases de datos. Como pueden cambiar cosas, hay que revisar qué permisos se les da. Ojo con el contexto: cada MCP activo añade la descripción de todas sus herramientas, se usen o no; algunos, como el de GitHub, ocupan mucho. Algunas herramientas, como Claude Code, ya cargan esas descripciones solo cuando hacen falta, pero la regla sigue valiendo: activa solo los que necesites. Lo instalaremos en la práctica 2.
+:::
+
+## MCP frente a web, API REST y comando
+<!-- Slide 57 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+::: c-vs
+|               | Pensado para       | Cómo se usa                                                                            | Ejemplo con GitHub |
+|---------------|--------------------|----------------------------------------------------------------------------------------|--------------------|
+| Página web    | Personas           | Se usa con el navegador, a base de clics                                               | `github.com`       |
+| API REST      | Programas          | Direcciones web que devuelven datos; hay que escribir código para cada una             | `api.github.com`   |
+| Comando (CLI) | Personas y scripts | Se escribe en la terminal; el agente lo usa si está instalado y sabe cómo              | `gh`               |
+| MCP           | Agentes            | Se describe solo: cualquier agente descubre sus herramientas y las usa, sin programar nada | `MCP de GitHub` |
+: {tbl-colwidths="[16,17,44,23]"}
+:::
+
+::: {.note .dark .c-bar}
+[]{.icon .i-bulb} A menudo un MCP es una capa sobre una API, en un formato que entiende cualquier agente
+:::
+
+::: sources
+Fuentes: [MCP: arquitectura](https://modelcontextprotocol.io/docs/learn/architecture) · [GitHub MCP Server](https://github.com/github/github-mcp-server) · [GitHub CLI](https://cli.github.com/)
+:::
+
+::: notes
+Para entender para qué sirve un MCP, comparémoslo con lo que ya conocéis, usando GitHub como ejemplo. La página web github.com está pensada para personas: se usa con el navegador, a base de clics. La API REST, api.github.com, está pensada para programas: son direcciones web que devuelven datos, pero cada API es distinta y hay que escribir código para usarla. El comando gh está pensado para personas y scripts en la terminal; un agente también puede usarlo, porque sabe ejecutar comandos, si está instalado y conoce sus opciones. El MCP está pensado para agentes: el servidor describe sus propias herramientas, con nombre, descripción y parámetros, así que cualquier agente compatible las descubre y las usa sin que nadie programe nada. Muchas veces un MCP es solo una capa sobre una API ya existente. Matiz práctico: si existe un buen comando, como gh, los agentes suelen usarlo directamente y gastan menos contexto; el MCP brilla cuando no hay comando, cuando el servicio está en la web y requiere iniciar sesión, o para dar documentación.
+:::
+
+## MCP: Buscar, instalar y ejecutar
+<!-- Slide 58 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+::: c-mcpgrid
+::: {.card .c-soft .c-where}
+[Dónde buscar]{.label .red}
+
+[[registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/)]{.c-link} Registro oficial del estándar
+
+[[claude.ai/directory](https://claude.ai/directory)]{.c-link} Directorio revisado de Anthropic
+
+[[github.com/mcp](https://github.com/mcp)]{.c-link} Registro de GitHub, con los más usados
+
+**La web del servicio**\
+Ej.: [GitHub](https://github.com/github/github-mcp-server), [Chrome DevTools](https://github.com/ChromeDevTools/chrome-devtools-mcp)…
+:::
+
+::: {.card .c-whitehot}
+[Cómo instalar]{.label .red}
+
+::: c-howrows
+[![](images/claude-code-b4634278.svg) Claude Code]{.chip} `claude mcp add nombre -- comando`
+
+[![](images/codex-353a1d39.svg) Codex]{.chip} `codex mcp add nombre -- comando`
+
+[![](images/opencode-ecb00718.svg) OpenCode]{.chip} [En opencode.json, clave mcp]{}
+
+[![](images/antigravity-27bc956a.svg) Antigravity]{.chip} [Desde su tienda MCP o en mcp_config.json]{}
+:::
+:::
+
+::: {.card .c-soft .c-run}
+[Dónde se ejecuta]{.label .red}
+
+::: c-runcols
+::: c-runcol
+[]{.icon .i-code}**Local** · en tu ordenador
+
+· Se instala con el comando que lo arranca (a menudo npx)\
+· Puede usar tus ficheros o tu navegador (Chrome DevTools)
+:::
+
+::: c-runcol
+[]{.icon .i-globe}**Remoto** · en los servidores del servicio
+
+· No se instala nada: basta con su URL\
+· Inicias sesión con tu cuenta (GitHub, Notion…)
+:::
+:::
+:::
+:::
+
+::: sources
+Fuentes: [MCP Registry](https://registry.modelcontextprotocol.io/) · [Claude Code](https://code.claude.com/docs/en/mcp) · [Codex](https://learn.chatgpt.com/docs/extend/mcp) · [OpenCode](https://opencode.ai/docs/mcp-servers/) · [Antigravity](https://antigravity.google/docs/mcp)
+:::
+
+::: notes
+Dónde buscar MCP: el registro oficial del estándar, registry.modelcontextprotocol.io; el directorio de Anthropic, claude.ai/directory, con conectores revisados que también se pueden añadir a Claude Code; el registro MCP de GitHub, github.com/mcp, con unos doscientos servidores seleccionados, como Context7, Playwright o el de GitHub; Antigravity tiene además su propia tienda MCP, pero solo dentro de la app; y la propia web del servicio, porque muchas empresas publican su servidor oficial, como GitHub o el equipo de Chrome DevTools. Como con las skills, conviene usar servidores de fuentes de confianza. Cómo instalarlos: en Claude Code, claude mcp add, el nombre, dos guiones y el comando que arranca el servidor; con --scope project se guarda en .mcp.json y se comparte con el repositorio. En Codex, codex mcp add con la misma forma, o en config.toml; lo comparten el CLI, la extensión de VS Code y la app. En OpenCode, se añade a opencode.json bajo la clave mcp. En Antigravity, desde su tienda MCP o editando mcp\_config.json. Hay dos tipos de servidor. Los locales se ejecutan en tu ordenador: se instalan dando el comando que los arranca, muchas veces con npx, y por eso pueden trabajar con lo que hay en tu máquina, como tus ficheros o tu navegador; el de Chrome DevTools es local porque tiene que controlar tu Chrome. Los remotos se ejecutan en los servidores de la empresa que los ofrece: no se instala nada, basta con dar su URL, y normalmente hay que iniciar sesión con tu cuenta de ese servicio para que el agente actúe en tu nombre; GitHub o Notion ofrecen MCP remotos. Un remoto no puede ver tu ordenador, solo los datos de tu cuenta en ese servicio. En la práctica 2 instalaremos el de Chrome DevTools.
+:::
+
+## AGENTS.md, skills y MCPs
+<!-- Slide 59 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+| Pieza     | Para qué sirve                                  | Cuándo se carga                                                  | Coste de contexto        |
+|-----------|-------------------------------------------------|------------------------------------------------------------------|--------------------------|
+| AGENTS.md | Reglas y datos del proyecto                     | Siempre, al empezar la sesión                                    | Fijo: mantenerlo corto   |
+| Skill     | Cómo hacer una tarea concreta                   | La descripción al empezar; el resto, solo si la tarea lo necesita | Bajo hasta que se usa    |
+| MCP       | Conectar con una herramienta o servicio externo | Sus herramientas al empezar; los resultados al usarlas           | Crece con cada MCP activo |
+: {tbl-colwidths="[22,26,30,22]"}
+
+::: {.cards .c-pieces .bottom}
+::: c-piece
+Cómo gestionar el proyecto
+
+[AGENTS.md]{.c-big}
+:::
+
+::: c-piece
+Cómo realizar una tarea concreta
+
+[una skill]{.c-big}
+:::
+
+::: c-piece
+Cómo controlar un servicio o tool
+
+[un MCP]{.c-big}
+:::
+:::
+
+::: sources
+Fuentes: [Agent Skills: carga progresiva](https://agentskills.io/home) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp) · [OpenCode: MCP](https://opencode.ai/docs/mcp-servers/)
+:::
+
+::: notes
+Las tres piezas se diferencian en cuándo se cargan y cuánto contexto ocupan. AGENTS.md o CLAUDE.md se carga siempre: coste fijo, hay que mantenerlo corto. La skill solo carga su descripción al empezar y el resto si la tarea lo necesita. El MCP carga las definiciones de sus herramientas al empezar y los resultados al usarlas, así que el coste crece con cada MCP activo. Regla práctica: lo que vale siempre va en AGENTS.md; lo que vale a veces, en una skill; lo que necesita hablar con otro programa o servicio, en un MCP.
+:::
+
+## Dónde se configuran en el CLI y en VS Code
+<!-- Slide 60 -->
+
+[**Bloque 4** · Más listos, más rápidos y más baratos]{.kicker}
+
+::: c-paths
+|                                                     | Skills del proyecto                                                                                  | Skills personales                                                             | MCP                                                                              |
+|-----------------------------------------------------|------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
+| ![](images/claude-code-b4634278.svg) Claude Code    | [.claude/skills/](https://code.claude.com/docs/en/skills)                                            | [~/.claude/skills/](https://code.claude.com/docs/en/skills)                   | [claude mcp add → .mcp.json](https://code.claude.com/docs/en/mcp)                |
+| ![](images/codex-353a1d39.svg) Codex                | [.agents/skills/](https://learn.chatgpt.com/docs/build-skills)                                       | [~/.agents/skills/](https://learn.chatgpt.com/docs/build-skills)              | [~/.codex/config.toml](https://learn.chatgpt.com/docs/extend/mcp)                |
+| ![](images/opencode-ecb00718.svg) OpenCode          | [.opencode/skills/](https://opencode.ai/docs/skills/) [y también .claude y .agents]{.c-also}         | [~/.config/opencode/skills/](https://opencode.ai/docs/skills/)                | [opencode.json (clave mcp)](https://opencode.ai/docs/mcp-servers/)               |
+| ![](images/antigravity-27bc956a.svg) Antigravity    | [.agents/skills/](https://antigravity.google/docs/skills)                                            | [~/.gemini/config/skills/](https://antigravity.google/docs/skills)            | [~/.gemini/config/mcp_config.json](https://antigravity.google/docs/mcp)          |
+: {tbl-colwidths="[16,20,28,36]"}
+:::
+
+::: sources
+Fuentes: cada ruta enlaza a la documentación oficial de la herramienta.
+:::
+
+::: notes
+No hace falta pedirlas: el agente elige las skills por su descripción y usa las herramientas MCP cuando la tarea las necesita. Lo que sí hay que hacer es instalarlas en el sitio correcto, y cada herramienta usa uno distinto. Cada ruta de la tabla enlaza a la página oficial de esa herramienta donde se explica. En Claude Code, las skills van en .claude/skills/ y el comando claude mcp add guarda la configuración en .mcp.json, para el proyecto, o en ~/.claude.json. En Codex, también vale .codex/config.toml dentro del proyecto. En Antigravity, la configuración MCP del proyecto también puede ir en .agents/mcp\_config.json. El CLI y la extensión de VS Code leen los mismos ficheros, así que basta con configurarlo una vez. Para que una skill sirva en varios agentes, .agents/skills/ es la carpeta más compartida: la leen Codex, Antigravity y OpenCode; Claude Code usa .claude/skills/.
+:::
+
+## Práctica 2: prepara tu proyecto para la IA {.no-number}
+<!-- Slide 61 -->
+
+[**Índice** · Bloque 5 de 8]{.kicker}
+
+::: {.index current="5"}
+1. Chats y agentes
+2. Productos, modelos y cuánto cuestan
+3. Práctica 1: tu primera web con un agente
+4. Más listos, más rápidos y más baratos
+5. Práctica 2: prepara tu proyecto para la IA
+6. Vibe coding frente a spec-driven
+7. Pasado, presente y futuro
+8. Desarrollo multiagente
+:::
+
+::: notes
+Bloque 5: segunda práctica. Preparamos el proyecto para trabajar con IA: un AGENTS.md con las normas del proyecto, una skill y un MCP para que el agente revise la web en el navegador.
+:::
+
+## Enunciado: prepara tu proyecto para la IA {background-color="#f4f4f4"}
+<!-- Slide 62 -->
+
+[**Bloque 5** · Práctica 2]{.kicker}
+
+[[]{.icon .i-clock} 20–25 min]{.d-badge .d-dark}
+
+::: {.lead .d-lead-43}
+Sobre la web de la práctica 1: dale al agente las normas del proyecto con AGENTS.md y deja que revise su trabajo en el navegador con una skill y un MCP.
+:::
+
+::: d-numcards
+::: card
+[1]{.d-num}
+
+Crea el AGENTS.md y vuelve a generar la página con la misma petición
+:::
+
+::: card
+[2]{.d-num}
+
+Instala la skill web-design-guidelines y el MCP de Chrome DevTools
+:::
+
+::: card
+[3]{.d-num}
+
+Pídele una captura en móvil y que la guarde en la carpeta screenshots/
+:::
+
+::: card
+[4]{.d-num}
+
+Pídele una revisión de accesibilidad con la skill y que corrija lo importante
+:::
+
+::: card
+[5]{.d-num}
+
+Compara las capturas de antes y después
+:::
+:::
+
+::: {.bottom .d-hint}
+![](images/img-233c57be.svg){.d-logo fig-alt="Chrome"} ![](images/logotipo-de-mcp-306d25ab.svg){.d-logo fig-alt="MCP"} ![](images/vercel-72015ff2.svg){.d-logo .d-small fig-alt="Vercel"} Mira el indicador de contexto antes y después de activar el MCP
+:::
+
+::: notes
+En esta práctica preparamos el proyecto de la práctica 1 para trabajar con IA. Primero, un AGENTS.md con las normas del proyecto: lo copiamos tal cual de la siguiente diapositiva y volvemos a generar la página con la misma petición de la práctica 1, para ver qué cambia cuando el agente conoce las normas. Después instalamos la skill web-design-guidelines y el MCP de Chrome DevTools. Con el MCP, el agente abre la página en Chrome en tamaño móvil y guarda una captura en la carpeta screenshots; con la skill, revisa la accesibilidad y corrige lo más importante. Al final comparamos las capturas de antes y después. Es el agentic loop completo: el agente cambia el código, lo prueba en el navegador y vuelve a corregir. Mirad el indicador de contexto antes y después de activar el MCP para ver lo que ocupan sus herramientas.
+:::
+
+## Paso 1: el AGENTS.md de tu proyecto {background-color="#f4f4f4"}
+<!-- Slide 63 -->
+
+[**Bloque 5** · Práctica 2]{.kicker}
+
+:::: d-split
+::: d-file
+``` {.text code-line-numbers="false" filename="AGENTS.md"}
+# Course website
+
+## Tech stack
+- Only HTML5, CSS3 and Bootstrap 5, loaded from a CDN.
+- No custom JavaScript and no other libraries.
+
+## Structure
+- index.html: the page
+- css/styles.css: custom styles (no inline CSS)
+- img/: images
+- screenshots/: screenshots of the website
+
+## Rules
+- Prefer Bootstrap classes over custom CSS.
+- Responsive design, mobile first.
+- Semantic HTML: header, nav, main and footer; a single h1.
+- Every image needs a descriptive alt text.
+- Page content in Spanish.
+
+## Before finishing
+- Check that there are no errors in the console.
+- Summarize which files you changed.
+```
+:::
+
+::: d-steps
+1. Crea **AGENTS.md** en la raíz del proyecto y pega este contenido
+2. Guarda una copia del proyecto para comparar y borra sus ficheros, salvo AGENTS.md
+3. Abre una **sesión nueva** y repite la misma petición de la práctica 1:
+
+   ::: d-prompt
+   Genera una página web con una cabecera con secciones. Las secciones tienen que estar alineadas a la izquierda y que se coloquen en varias filas si no caben en el ancho de la página
+   :::
+4. Compara: ¿ha usado Bootstrap, css/styles.css y HTML semántico sin que se lo pidas?
+:::
+::::
+
+::: notes
+Primer paso de la práctica: darle al agente las normas del proyecto. Copiad este AGENTS.md tal cual en la raíz del proyecto; está en inglés porque mantenemos el repositorio en inglés, aunque hablemos con el agente en castellano, y pide que los textos de la página sigan en español; se puede copiar directamente desde la diapositiva. Describe las tecnologías, que son solo HTML, CSS y Bootstrap; la estructura de carpetas, incluida la carpeta screenshots que usaremos con el MCP; las normas de estilo y accesibilidad, y qué comprobar antes de terminar. Para ver su efecto, guardad una copia de la carpeta de la práctica 1, borrad los ficheros de la página dejando solo AGENTS.md, abrid una sesión nueva del agente y repetid exactamente la misma petición. Comparad el resultado con la copia: lo normal es que ahora use Bootstrap, separe los estilos en css/styles.css y use etiquetas semánticas sin que se lo hayáis pedido en el prompt. Si no lo hace, comprobad que el fichero se llama exactamente AGENTS.md y que la sesión es nueva.
+:::
+
+## Instalar la skill web-design-guidelines {background-color="#f4f4f4"}
+<!-- Slide 64 -->
+
+[**Bloque 5** · Práctica 2]{.kicker}
+
+[![](images/img-42bb7b18.svg){.d-badge-img .nostretch} Node.js (LTS)]{.d-badge}
+
+::: {.lead .d-lead-34}
+En la terminal, desde la carpeta del proyecto, ejecuta el comando de tu agente:
+:::
+
+::: d-cmds
+[![](images/claude-code-b4634278.svg) Claude Code]{.chip}
+
+[`npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code`]{.cmd}
+
+[![](images/codex-353a1d39.svg) Codex]{.chip}
+
+[`npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a codex`]{.cmd}
+
+[![](images/opencode-ecb00718.svg) OpenCode]{.chip}
+
+[`npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a opencode`]{.cmd}
+
+[![](images/antigravity-27bc956a.svg) Antigravity]{.chip}
+
+[`npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a antigravity`]{.cmd}
+:::
+
+::: d-tips
+::: d-tip
+[]{.icon .i-code} **Por qué funciona:** la skill está publicada en un repositorio de GitHub con la estructura que espera npx skills (una carpeta con su SKILL.md), y el instalador copia esa carpeta en tu proyecto
+:::
+
+::: d-tip
+[]{.icon .i-book} **Si la skill está en otro sitio**, copia su carpeta a mano en .claude/skills/ (Claude Code) o en .agents/skills/ (el resto)
+:::
+:::
+
+::: sources
+Fuentes: [Vercel: skills CLI](https://github.com/vercel-labs/skills) · [skills.sh: web-design-guidelines](https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines)
+:::
+
+::: notes
+La skill se instala con el instalador de Vercel, npx skills add, desde la terminal y dentro de la carpeta del proyecto. Para no tener que elegir en la lista, cada comando indica el agente con -a: claude-code, codex, opencode o antigravity; son los identificadores que documenta el instalador. Si alguien usa varios agentes, puede repetir el comando o poner varios -a. Funciona así porque la skill está publicada en un repositorio de GitHub con la estructura que espera el instalador: una carpeta por skill con su SKILL.md. npx skills descarga el repositorio y copia esa carpeta en la del agente. Si una skill estuviera en otro sitio, por ejemplo en un zip o en la web de un compañero, basta con copiar su carpeta a mano en la misma ruta. La skill queda dentro del proyecto: en .claude/skills/ para Claude Code y en .agents/skills/ para Codex, OpenCode y Antigravity. Node.js es el programa que ejecuta JavaScript fuera del navegador, y npx lo usa para descargar y lanzar herramientas: hay que instalarlo, pero no hace falta saber JavaScript.
+:::
+
+## MCP · Paso 1: abre Chrome con depuración {background-color="#f4f4f4"}
+<!-- Slide 65 -->
+
+[**Bloque 5** · Práctica 2]{.kicker}
+
+[![](images/img-233c57be.svg){.d-badge-img .nostretch} Chrome]{.d-badge}
+
+::: {.lead .d-lead-34}
+Antes de usar el agente, abre en la terminal un Chrome que acepte conexiones en el puerto 9222:
+:::
+
+::: {.d-cmds .d-os}
+**macOS**
+
+``` {.text code-line-numbers="false"}
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --remote-debugging-port=9222 --user-data-dir=/tmp/chrome-profile
+```
+
+**Linux**
+
+``` {.text code-line-numbers="false"}
+/usr/bin/google-chrome --remote-debugging-port=9222 --user-data-dir=/tmp/chrome-profile
+```
+
+**Windows**\
+[(PowerShell)]{.d-os-note}
+
+``` {.text code-line-numbers="false"}
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" `
+  --remote-debugging-port=9222 --user-data-dir="$env:TEMP\chrome-profile"
+```
+:::
+
+::: {.d-tips .d-tips-26}
+::: d-tip
+[]{.icon .i-globe} Se abre un Chrome con un **perfil aparte**, sin tus cuentas. Déjalo abierto mientras trabajas
+:::
+
+::: d-tip
+[]{.icon .i-search} Compruébalo abriendo http://127.0.0.1:9222/json/version: debe mostrar datos de Chrome
+:::
+:::
+
+::: sources
+Fuentes: [Chrome DevTools MCP: conectar a un Chrome abierto](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/advanced-usage.md)
+:::
+
+::: notes
+Claude Code suele abrir Chrome sin problemas, pero otros agentes pueden fallar al lanzarlo. Para que funcione igual en todos, lo hacemos en dos pasos. Primero, abrimos nosotros un Chrome con depuración remota en el puerto 9222, desde la terminal, con el comando de nuestro sistema operativo; los comandos de macOS y Linux son los de la guía oficial de Chrome DevTools, y el de Windows está adaptado a PowerShell, que es la terminal por defecto de VS Code en Windows. La opción --user-data-dir abre un perfil de Chrome aparte, sin vuestras cuentas ni contraseñas, y es obligatoria para usar el puerto de depuración. Esa ventana hay que dejarla abierta mientras trabajamos. Para comprobar que funciona, abrid la dirección 127.0.0.1:9222/json/version: si muestra un texto con la versión de Chrome, está listo. En la siguiente diapositiva configuramos el MCP de cada agente para que se conecte a ese Chrome.
+:::
+
+## MCP · Paso 2: conéctalo a ese Chrome {background-color="#f4f4f4"}
+<!-- Slide 66 -->
+
+[**Bloque 5** · Práctica 2]{.kicker}
+
+[![](images/img-42bb7b18.svg){.d-badge-img .nostretch} Node.js (LTS)]{.d-badge}
+
+::: d-mcp
+::: d-tip
+[![](images/claude-code-b4634278.svg) Claude Code]{.chip}
+
+En la terminal, desde el proyecto (crea .mcp.json):
+
+``` {.text code-line-numbers="false"}
+claude mcp add chrome-devtools --scope project \
+  -- npx chrome-devtools-mcp@latest \
+  --browser-url=http://127.0.0.1:9222
+```
+:::
+
+::: d-tip
+[![](images/codex-353a1d39.svg) Codex]{.chip}
+
+Crea .codex/config.toml en el proyecto:
+
+::: d-file
+``` {.text code-line-numbers="false" filename=".codex/config.toml"}
+[mcp_servers.chrome-devtools]
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest",
+        "--browser-url=http://127.0.0.1:9222"]
+```
+:::
+
+Cuando Codex pregunte si confías en el proyecto, responde **que sí**
+:::
+
+::: d-tip
+[![](images/opencode-ecb00718.svg) OpenCode]{.chip}
+
+Crea opencode.json en la raíz del proyecto:
+
+::: d-file
+``` {.text code-line-numbers="false" filename="opencode.json"}
+{
+  "mcp": {
+    "chrome-devtools": {
+      "type": "local",
+      "command": ["npx", "-y", "chrome-devtools-mcp@latest",
+                  "--browser-url=http://127.0.0.1:9222"]
+    } } }
+```
+:::
+:::
+
+::: d-tip
+[![](images/antigravity-27bc956a.svg) Antigravity]{.chip}
+
+Crea .agents/mcp_config.json:
+
+::: d-file
+``` {.text code-line-numbers="false" filename=".agents/mcp_config.json"}
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest",
+               "--browser-url=http://127.0.0.1:9222"]
+    } } }
+```
+:::
+:::
+:::
+
+::: sources
+Fuentes: [Chrome DevTools MCP: configuración](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md) · [Claude Code](https://code.claude.com/docs/en/mcp) · [Codex](https://learn.chatgpt.com/docs/extend/mcp) · [OpenCode](https://opencode.ai/docs/mcp-servers/) · [Antigravity](https://antigravity.google/docs/mcp)
+:::
+
+::: notes
+Segundo paso: configurar el MCP solo para este proyecto, añadiendo en todos los casos la opción --browser-url=http://127.0.0.1:9222, para que se conecte al Chrome que abrimos antes en vez de intentar lanzar uno propio. En Claude Code basta un comando: con --scope project crea el fichero .mcp.json en la raíz del proyecto. En los otros tres hay que crear un fichero de configuración, porque no existe todavía: se crea con VS Code, con Archivo, Nuevo archivo, y se guarda con ese nombre exacto en la carpeta indicada, creando la carpeta si hace falta, como .codex o .agents, que empiezan por punto. En Codex, el fichero es .codex/config.toml y solo se lee si el proyecto es de confianza: la primera vez que Codex encuentra ese fichero pregunta si confías en el proyecto, y hay que responder que sí. En Windows, la guía de Chrome DevTools indica para Codex una variante con cmd /c. En OpenCode, el fichero es opencode.json en la raíz del proyecto, y en Antigravity, .agents/mcp\_config.json. Después, hay que reiniciar la sesión del agente para que cargue la configuración; el primer prompt de la siguiente diapositiva sirve para comprobarlo.
+:::
+
+## Los prompts, paso a paso {background-color="#f4f4f4"}
+<!-- Slide 67 -->
+
+[**Bloque 5** · Práctica 2]{.kicker}
+
+:::: d-split2
+::: d-steps
+1. ::: d-prompt
+   ¿Qué skills y qué herramientas MCP tienes disponibles? Enuméralas.
+   :::
+
+   Deben salir la skill web-design-guidelines y el servidor chrome-devtools
+2. ::: d-prompt
+   Abre index.html en Chrome con 390 px de ancho, como un móvil, y guarda una captura en la carpeta screenshots/ con el nombre movil-antes.png.
+   :::
+
+   La página aparece en el Chrome que abriste y la captura, en screenshots/
+3. ::: d-prompt
+   Revisa la accesibilidad de la página con la skill web-design-guidelines y dame una lista de problemas, de más a menos importante. No cambies nada todavía.
+   :::
+
+   Primero el diagnóstico: así decides tú qué se corrige
+4. ::: d-prompt
+   Corrige los 3 problemas más importantes y guarda otra captura en móvil en screenshots/movil-despues.png.
+   :::
+
+   Compara las dos capturas: el agentic loop completo
+:::
+
+::: d-howto
+[[]{.icon .i-search} ¿Cómo sé que los usa?]{.title}
+
+[La skill]{.d-sub}
+
+· En el registro, el agente carga web-design-guidelines\
+· Sus recomendaciones citan las reglas de la skill
+
+[El MCP]{.d-sub .d-sep}
+
+· Aparecen llamadas como navigate_page, take_screenshot o list_console_messages\
+· La página cambia sola en el Chrome que abriste y aparecen las capturas en screenshots/
+:::
+::::
+
+::: sources
+Fuentes: [Chrome DevTools MCP: herramientas](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md) · [skills.sh: web-design-guidelines](https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines)
+:::
+
+::: notes
+Estos son los prompts concretos de la práctica, en orden. El primero comprueba que el agente ve lo que hemos instalado: debe nombrar la skill web-design-guidelines y el servidor chrome-devtools; si no aparecen, hay que revisar la instalación y reiniciar la sesión. El segundo usa el MCP: el agente abre la página en el Chrome que abrimos con depuración, la ajusta a 390 píxeles de ancho, como un móvil, y guarda la captura en la carpeta screenshots que indica el AGENTS.md. El tercero usa la skill para revisar la accesibilidad, pero pedimos solo el diagnóstico, sin cambiar nada, para decidir nosotros qué se corrige. El cuarto cierra el agentic loop: corrige, vuelve a hacer la captura y comparamos las dos. ¿Cómo saber que de verdad los usa? Para la skill, en el registro de la sesión se ve que el agente la carga o lee su SKILL.md, y sus recomendaciones siguen las reglas de la skill. Para el MCP, en el registro aparecen llamadas a herramientas con nombres como navigate\_page, take\_screenshot o list\_console\_messages, y la página cambia en el Chrome que abrimos, que el agente controla. Si el agente dice que ha revisado la página pero no hay ninguna de estas señales, no la ha usado: pedídselo de forma explícita.
+:::
+
+## Vibe coding frente a spec-driven {.no-number}
+<!-- Slide 68 -->
+
+[**Índice** · Bloque 6 de 8]{.kicker}
+
+::: {.index current="6"}
+1. Chats y agentes
+2. Productos, modelos y cuánto cuestan
+3. Práctica 1: tu primera web con un agente
+4. Más listos, más rápidos y más baratos
+5. Práctica 2: prepara tu proyecto para la IA
+6. Vibe coding frente a spec-driven
+7. Pasado, presente y futuro
+8. Desarrollo multiagente
+:::
+
+::: notes
+Bloque 6: dos formas de trabajar con el agente, vibe coding y spec-driven development.
+:::
+
+## Vibe coding
+<!-- Slide 69 -->
+
+[**Bloque 6** · Vibe coding frente a spec-driven development]{.kicker}
+
+::: {.flow .d-flow3}
+::: {.box .dark}
+Pides
+:::
+
+::: {.box .dark}
+Pruebas
+:::
+
+::: {.box .dark}
+Vuelves a pedir
+:::
+:::
+
+::: {.loopback .d-loopback3}
+sin leer mucho el código: te guías por lo que ves
+:::
+
+::: {.cards .d-pros .d-pros-wide}
+::: {.card .plain}
+[Ventajas]{.label .d-label-ink}
+
+Muy rápido para prototipos y experimentos
+:::
+
+::: {.card .plain}
+[Riesgos]{.label .red}
+
+Código que nadie entiende, errores ocultos y mucho gasto de tokens en idas y vueltas
+:::
+:::
+
+::: {.note .dark .d-note-31 .bottom}
+[]{.icon .i-verified} Tú respondes de lo que entregas: entiende cada fichero, valida el HTML y revisa la accesibilidad con Lighthouse.
+:::
+
+::: sources
+Término popularizado por Andrej Karpathy en febrero de 2025. Fuente: [Questera: historia del vibe coding](https://www.questera.ai/blogs/history-of-vibe-coding-karpathy-tweet)
+:::
+
+::: notes
+Vibe coding: pides, pruebas, vuelves a pedir; no lees mucho el código y te guías por lo que ves en el navegador. Ventajas: muy rápido para prototipos y experimentos. Riesgos: código que nadie entiende, errores ocultos y mucho gasto de tokens en idas y vueltas. El término lo popularizó Andrej Karpathy en febrero de 2025. Se trabaje como se trabaje, tú respondes de lo que entregas: entiende cada fichero, valida el HTML y revisa la accesibilidad con Lighthouse, en las DevTools.
+:::
+
+## Spec-driven development
+<!-- Slide 70 -->
+
+[**Bloque 6** · Vibe coding frente a spec-driven development]{.kicker}
+
+::: {.lead .d-lead-40}
+La **especificación es la fuente de verdad**: la escribes y mantienes tú, y el agente genera y comprueba el código a partir de ella.
+:::
+
+::: {.flow .d-flow5}
+::: {.box .dark}
+Especificación
+:::
+
+::: box
+Plan
+:::
+
+::: box
+Tareas
+:::
+
+::: {.box .red}
+Implementación
+:::
+
+::: box
+Verificación
+:::
+:::
+
+::: {.loopback .d-loopback5}
+si algo no cuadra, se corrige la especificación
+:::
+
+::: {.cards .d-pros}
+::: {.card .plain}
+[Qué se escribe]{.label .d-label-ink}
+
+Ficheros del proyecto: spec.md (qué y por qué), plan.md (cómo) y tasks.md (pasos)
+:::
+
+::: {.card .plain}
+[Ventajas]{.label .d-label-ink}
+
+La intención no se pierde con el contexto ni al cambiar de modelo o de agente
+:::
+
+::: {.card .plain}
+[Riesgos]{.label .red}
+
+Especificaciones desactualizadas, mucho markdown para tareas pequeñas y más tokens
+:::
+:::
+
+::: sources
+Fuente: [CodeMySpec: Spec-Driven Development in 2026](https://codemyspec.com/blog/spec-driven-development)
+:::
+
+::: notes
+Spec-driven development, o desarrollo guiado por especificaciones, da la vuelta a la relación habitual: la fuente de verdad deja de ser el código y pasa a ser una especificación escrita, que mantienen las personas, y los agentes generan y comprueban el código a partir de ella. El nombre lo popularizó GitHub Spec Kit en septiembre de 2025. El flujo habitual tiene cuatro fases: especificar el qué y el porqué, sin detalles técnicos; planificar el diseño técnico; dividirlo en tareas que el agente implementa; y verificar que el código cumple la especificación. Si algo no cuadra, se corrige la especificación, no solo el código. Todo queda en ficheros del proyecto, normalmente spec.md, plan.md y tasks.md. Ventaja principal: frente al vibe coding, donde la intención se queda en el historial del chat, aquí sobrevive al límite de contexto, a los cambios de modelo y a los meses que pasan hasta que se toca de nuevo el código. Riesgos: que la especificación se quede desactualizada y deje de mandar sobre el código, que para tareas pequeñas sea demasiado papeleo, la crítica de que reinventa el desarrollo en cascada, y que gasta más tokens. En la siguiente vemos las herramientas.
+:::
+
+## Herramientas de spec-driven development
+<!-- Slide 71 -->
+
+[**Bloque 6** · Vibe coding frente a spec-driven development]{.kicker}
+
+::: d-sdd
+| Herramienta                                                   | Quién            | Apoyo   | Última versión                  | Para qué                                                                   |
+|---------------------------------------------------------------|------------------|---------|---------------------------------|----------------------------------------------------------------------------|
+| [GitHub Spec Kit](https://github.com/github/spec-kit)        | GitHub           | 133k ★  | v1.0.3 · sept. 2026             | Comandos y plantillas para cada fase; unos 30 agentes                      |
+| [OpenSpec](https://github.com/Fission-AI/OpenSpec)           | Fission AI       | 66k ★   | v1.11 · ago. 2026               | Ligero; pensado para cambios en proyectos que ya existen                   |
+| [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD)  | Comunidad        | 54k ★   | v6.12 · sept. 2026; v7 en alfa  | Simula un equipo ágil: producto, arquitectura, desarrollo y pruebas        |
+| [GSD (Open GSD)](https://github.com/open-gsd/gsd-core)       | Comunidad        | 10k ★   | v1.16 · activo                  | Fases cortas, cada una con el contexto limpio. El original (65k ★) se archivó en mayo |
+| [Kiro](https://kiro.dev/)                                     | AWS              | Producto | Activo                         | IDE propio: requisitos, diseño y tareas                                    |
+| [AI Unified Process](https://unifiedprocess.ai/)              | Simon Martinelli | ~150 ★  | Activo · oct. 2026              | Casos de uso para aplicaciones de empresa                                  |
+: {tbl-colwidths="[18,12,9.5,20,40.5]"}
+:::
+
+::: d-legend
+Más activas y con más apoyo. Estrellas y versiones en GitHub, consultadas en octubre de 2026
+:::
+
+::: sources
+Fuentes: [CodeMySpec](https://codemyspec.com/blog/spec-driven-development) · [Spec Kit](https://github.com/github/spec-kit) · [OpenSpec](https://github.com/Fission-AI/OpenSpec) · [BMAD](https://docs.bmad-method.org/) · [Open GSD](https://www.opengsd.net/) · [Kiro](https://kiro.dev/) · [AIUP](https://unifiedprocess.ai/)
+:::
+
+::: notes
+Las herramientas ayudan a seguir el flujo con comandos y plantillas. Las tres primeras son las más activas y con más apoyo. GitHub Spec Kit, de GitHub, es la de referencia: unas 133.000 estrellas, versión 1.0.3 de septiembre de 2026, y funciona con unos 30 agentes, incluidos los cuatro de clase. OpenSpec, de la empresa Fission AI, unas 66.000 estrellas y versión 1.11 de agosto; es más ligera y está pensada para cambios en proyectos que ya existen. BMAD Method, de la comunidad, unas 54.000 estrellas, versión 6.12 de septiembre y la 7 en alfa: simula un equipo ágil con roles de producto, arquitectura, desarrollo y pruebas, y es la más pesada, adecuada para proyectos grandes. GSD tiene una historia curiosa: el proyecto original, Get Shit Done, llegó a unas 65.000 estrellas y se archivó en mayo de 2026; lo continúa Open GSD, con gsd-core, más pequeño, unas 10.000 estrellas, pero activo; trabaja en fases cortas, cada una con el contexto limpio. Kiro es el IDE de AWS, un producto comercial que organiza el trabajo en requisitos, diseño y tareas. Y AI Unified Process, de Simon Martinelli, Java Champion, adapta el Proceso Unificado a la IA con casos de uso para aplicaciones de empresa; está activo pero tiene poca comunidad todavía. Las estrellas y versiones se consultaron en GitHub en octubre de 2026 y cambian rápido.
+:::
+
+## El mismo encargo, dos enfoques
+<!-- Slide 72 -->
+
+[**Bloque 6** · Vibe coding frente a spec-driven development]{.kicker}
+
+::: {.lead .d-lead-43}
+Con una especificación, el resultado es más predecible y fácil de revisar.
+:::
+
+:::: d-compare
+::: d-col
+[Vibe coding: peticiones sueltas]{.label .red .d-col-label}
+
+[«Hazme un portfolio»]{.d-ask}
+[«Ponle colores más modernos»]{.d-ask}
+[«Añade una página de contacto»]{.d-ask}
+
+[Cada respuesta puede cambiar lo anterior; tú decides después de verlo.]{.d-caption}
+:::
+
+::: d-col
+[Spec-driven: una especificación]{.label .red .d-col-label}
+
+::: d-spec
+[spec.md]{.d-spec-name}
+
+| [# Portfolio de Ana]{.d-spec-h1}
+| Páginas: Inicio, Proyectos, Contacto
+| Colores: #1A1A1A y #CB0017
+| Tipografía: DM Sans
+| Proyectos: tarjetas en 3 columnas (1 en móvil)
+| [## Criterios de aceptación]{.d-spec-h2}
+| - Sin errores en la consola
+| - Lighthouse, accesibilidad de 90 o más
+| - Formulario de contacto con etiquetas
+:::
+
+[Todo se decide antes; el agente trabaja a partir del fichero.]{.d-caption}
+:::
+::::
+
+::: notes
+El mismo encargo, una web de portfolio, con los dos enfoques. A la izquierda, tres peticiones sueltas de vibe coding: cada respuesta puede cambiar lo anterior y tú decides después de verlo. A la derecha, una especificación breve con páginas, colores, tipografía y criterios de aceptación: el resultado es más predecible y fácil de revisar. Propón como ejercicio repetir el mismo encargo con los dos enfoques y comparar resultados. Si vas justo de tiempo, esta diapositiva se puede pasar rápido.
+:::
+
+## Pasado, presente y futuro {.no-number}
+<!-- Slide 73 -->
+
+[**Índice** · Bloque 7 de 8]{.kicker}
+
+::: {.index current="7"}
+1. Chats y agentes
+2. Productos, modelos y cuánto cuestan
+3. Práctica 1: tu primera web con un agente
+4. Más listos, más rápidos y más baratos
+5. Práctica 2: prepara tu proyecto para la IA
+6. Vibe coding frente a spec-driven
+7. Pasado, presente y futuro
+8. Desarrollo multiagente
+:::
+
+::: notes
+Bloque 7: de dónde venimos, dónde estamos y hacia dónde va esto.
+:::
+
+## Cinco años de IA para programar
+<!-- Slide 74 -->
+
+[**Bloque 7** · Pasado, presente y futuro]{.kicker}
+
+::: d-history
+::: d-event
+[JUN 2021]{.d-date} ![](images/github-copilot-29df9da6.svg){.d-ev-icon fig-alt=""}
+
+GitHub Copilot: autocompletado con IA
+:::
+
+::: d-event
+[NOV 2022]{.d-date} ![](images/logotipo-de-openai-4f6bd8ad.svg){.d-ev-icon fig-alt=""}
+
+ChatGPT: programar conversando
+:::
+
+::: d-event
+[MAR 2023]{.d-date} ![](images/img-28893ed1.svg){.d-ev-icon fig-alt=""}
+
+Cursor, el editor pensado para la IA
+:::
+
+::: d-event
+[MAR 2024]{.d-date} []{.icon .i-code}
+
+Devin, el primer «ingeniero» autónomo
+:::
+
+::: d-event
+[NOV 2024]{.d-date} ![](images/logotipo-de-mcp-306d25ab.svg){.d-ev-icon fig-alt=""}
+
+MCP, el estándar para conectar herramientas
+:::
+
+::: {.d-event .d-new}
+[FEB 2025]{.d-date} ![](images/claude-code-b4634278.svg){.d-ev-icon fig-alt=""}
+
+«Vibe coding» y Claude Code
+:::
+
+::: {.d-event .d-new}
+[ABR–MAY 2025]{.d-date} ![](images/codex-353a1d39.svg){.d-ev-icon fig-alt=""}
+
+Codex CLI y agentes en la nube
+:::
+
+::: {.d-event .d-new}
+[JUL–SEP 2025]{.d-date} ![](images/img-f4a7057a.svg){.d-ev-icon fig-alt=""}
+
+Spec-driven (Kiro, Spec Kit) y AGENTS.md
+:::
+
+::: {.d-event .d-new}
+[OCT 2025]{.d-date} []{.icon .i-book}
+
+Skills y Claude Code en la web
+:::
+
+::: {.d-event .d-new .d-key}
+[NOV 2025]{.d-date} []{.icon .i-star}
+
+[Punto de inflexión]{.d-key-label}
+
+Opus 4.5, GPT-5.1-Codex-Max y Gemini 3: los agentes ya lo hacen bien
+:::
+
+::: {.d-event .d-new}
+[FEB 2026]{.d-date} []{.icon .i-warning}
+
+Primeros equipos que no revisan el código
+:::
+
+::: {.d-event .d-new}
+[AGO 2026]{.d-date} []{.icon .i-code}
+
+Estándar Agent Plugins
+:::
+:::
+
+::: {.bottom .d-quote}
+[]{.icon .i-chat} «Los agentes de programación básicamente no funcionaban antes de diciembre y desde entonces funcionan» [— [Andrej Karpathy, feb. 2026](https://x.com/karpathy/status/2026731645169185220)]{.muted}
+:::
+
+::: sources
+Fuentes: [Wikipedia: GitHub Copilot](https://en.wikipedia.org/wiki/GitHub_Copilot) · [Wikipedia: Claude](https://en.wikipedia.org/wiki/Claude_(language_model)) · [Taskade](https://www.taskade.com/blog/ai-coding-history) · [Martin Fowler: November Inflection](https://martinfowler.com/bliki/NovemberInflection.html) · [Simon Willison](https://simonwillison.net/tags/november-2025-inflection)
+:::
+
+::: notes
+En cinco años se ha pasado de autocompletar una línea a agentes que trabajan solos durante horas. La línea no está a escala: en gris, los precursores de 2021 a 2024, de Copilot a MCP; en negro y rojo, la era de los agentes, que empieza en 2025 y concentra casi todo lo que hemos visto hoy. El momento clave es noviembre de 2025: en pocas semanas salieron GPT-5.1-Codex-Max, Gemini 3 y Claude Opus 4.5, y muchos desarrolladores notaron que los agentes, por fin, hacían bien el trabajo. Martin Fowler lo llama la «November Inflection», el punto de inflexión de noviembre; Simon Willison escribió que esos modelos cruzaron una línea invisible de capacidad; y Andrej Karpathy resumió en febrero de 2026 que los agentes de programación básicamente no funcionaban antes de diciembre y desde entonces funcionan. Las vacaciones de Navidad ayudaron: mucha gente tuvo tiempo de probarlos. El de febrero de 2026, los equipos que ya no revisan el código, lo vemos al final.
+:::
+
+## Cuándo apareció cada técnica y cuándo se popularizó
+<!-- Slide 75 -->
+
+[**Bloque 7** · Pasado, presente y futuro]{.kicker}
+
+::: d-chart
+- [[aparece]{.d-legend-open} [se populariza]{.d-legend-closed}]{.d-tech} [[2019]{} [2020]{} [2021]{} [2022]{} [2023]{} [2024]{} [2025]{} [2026]{}]{.d-years}
+- [Autocompletado con IA]{.d-tech} []{.d-span style="--from: 2019.5; --to: 2021.42"}
+- [Chat que genera código]{.d-tech} []{.d-span style="--from: 2020.41; --to: 2022.83"}
+- [Editor con IA integrada]{.d-tech} []{.d-span style="--from: 2023.17; --to: 2024.58"}
+- [Agentes de desarrollo]{.d-tech} []{.d-span style="--from: 2024.17; --to: 2025.08"}
+- [Agentes en la nube]{.d-tech} []{.d-span style="--from: 2024.17; --to: 2025.34"}
+- [Conectar herramientas (MCP)]{.d-tech} []{.d-span style="--from: 2024.83; --to: 2025.17"}
+- [Memoria del proyecto]{.d-tech} []{.d-span style="--from: 2025.08; --to: 2025.59"}
+- [Vibe coding]{.d-tech} []{.d-span style="--from: 2025.08; --to: 2025.83"}
+- [Spec-driven development]{.d-tech} []{.d-span style="--from: 2025.5; --to: 2025.67"}
+- [Skills]{.d-tech} []{.d-span style="--from: 2025.75; --to: 2026"}
+- [Agentes de uso general]{.d-tech} []{.d-span style="--from: 2026; --to: 2026.5"}
+- [Código sin revisión humana]{.d-tech} [aún no]{.d-span .d-pending style="--from: 2026.08"}
+:::
+
+::: sources
+Fuentes: [Taskade](https://www.taskade.com/blog/ai-coding-history) · [AI Coding History](https://github.com/luoowei/ai-coding-history) · [Wikipedia: Copilot](https://en.wikipedia.org/wiki/GitHub_Copilot) · [Agent Skills](https://agentskills.io/home) · [Anthropic: MCP](https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation) · [MacRumors](https://www.macrumors.com/2026/07/09/openai-chatgpt-work/) · [Simon Willison](https://simonwillison.net/2026/Feb/7/software-factory/)
+:::
+
+::: notes
+Entre la primera herramienta que usa una técnica y su uso masivo suele pasar entre unos meses y dos años, y ese intervalo se está acortando: mirad cómo las barras se encogen hacia abajo. Detalle de cada fila. Autocompletado: Deep TabNine en 2019; se populariza con GitHub Copilot, en vista previa en junio de 2021 y para todos en junio de 2022. Chat que genera código: GPT-3 y el modelo Codex en 2020 y 2021; se populariza con ChatGPT en noviembre de 2022. Editor con IA: Cursor, marzo de 2023; viral en agosto de 2024. Agentes de desarrollo: Devin en marzo de 2024 y el primer IDE agéntico, Windsurf, en noviembre; se popularizan entre febrero y mayo de 2025 con Copilot en modo agente, Claude Code y Codex CLI. Agentes en la nube: Devin, marzo de 2024; entre mayo y octubre de 2025, Codex, el agente de Copilot y Claude Code en la web. MCP: noviembre de 2024; OpenAI lo adopta en marzo de 2025 y en diciembre pasa a la Linux Foundation. Memoria del proyecto: CLAUDE.md en febrero de 2025; AGENTS.md como formato abierto en agosto, hoy en más de 60.000 proyectos. Vibe coding: Karpathy acuña el término en febrero de 2025; palabra del año del diccionario Collins en noviembre. Spec-driven: Kiro en julio de 2025; Spec Kit y OpenSpec desde septiembre. Skills: Anthropic en octubre de 2025; en 2026, formato abierto adoptado por Codex, OpenCode, Cursor y otros. Agentes para tareas generales: Claude Cowork en enero de 2026, ChatGPT Work en julio. Código sin revisión humana: StrongDM en febrero de 2026; aún no se ha popularizado. El autocompletado tardó unos dos años; los agentes, alrededor de uno; las skills o el modo de trabajo general, unos meses.
+:::
+
+## Los cinco niveles
+<!-- Slide 76 -->
+
+[**Bloque 7** · Pasado, presente y futuro]{.kicker}
+
+::: {.lead .d-lead-38}
+Dan Shapiro describe cómo crece la autonomía de la IA al programar.
+:::
+
+::: d-levels
+::: d-level
+[0]{.d-step}
+
+[Autocompletado]{.d-name}
+Sugiere la siguiente línea
+:::
+
+::: d-level
+[Uso de chat]{.d-pill}
+[1]{.d-step}
+
+[Becario]{.d-name}
+La IA escribe fragmentos; tú revisas todo
+:::
+
+::: d-level
+[Lo habitual hoy]{.d-pill .d-hot}
+[2]{.d-step}
+
+[Junior]{.d-name}
+Programáis en pareja; revisas cada línea
+:::
+
+::: d-level
+[Lo habitual hoy]{.d-pill .d-hot}
+[3]{.d-step}
+
+[Desarrollador]{.d-name}
+La IA escribe casi todo; tú revisas
+:::
+
+::: d-level
+[4]{.d-step}
+
+[Equipo]{.d-name}
+Especificas; los agentes programan y revisan; tú, solo lo crítico
+:::
+
+::: d-level
+[5]{.d-step}
+
+[Fábrica oscura]{.d-name}
+Entra la especificación, sale el software
+:::
+:::
+
+::: {.note .dark .d-level4 .bottom}
+[4]{.d-badge4}
+
+[Nivel 4 en la práctica · Anthropic, oct. 2026]{.d-level4-label}
+Claude escribe ~90 % del código de Claude Code. Cada cambio lo revisan varios agentes; las personas solo revisan los cambios críticos. Resultado: más del doble de cambios integrados y más de un 40 % menos de cambios deshechos.
+:::
+
+::: sources
+Fuentes: [Dan Shapiro: los cinco niveles](https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/) · [Simon Willison: resumen de los cinco niveles](https://simonwillison.net/2026/Jan/28/the-five-levels/) · [Anthropic: Solving code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+:::
+
+::: notes
+Dan Shapiro describe cómo crece la autonomía de la IA en la programación, desde autocompletar hasta que nadie mira el código. Nivel 0, autocompletado. Nivel 1, becario: la IA escribe fragmentos y tú revisas todo. Nivel 2, desarrollador junior: programáis en pareja y revisas cada línea. Nivel 3, desarrollador: la IA escribe casi todo y tú revisas. Nivel 4, equipo: escribes especificaciones y planes, los agentes construyen y también revisan, y las personas solo revisan las partes críticas. Nivel 5, fábrica oscura: entran especificaciones y sale software, sin humanos. Hoy lo habitual es estar entre los niveles 2 y 3: la IA genera mucho código, pero alguien lo revisa. Programar en modo chat, copiando y pegando, corresponde más o menos al nivel 1: el punto de partida de quien empieza a trabajar con IA. Un ejemplo real de nivel 4 es el propio equipo de Claude Code en Anthropic (octubre de 2026): Claude escribe en torno al 90 % de su código, así que ya no daban abasto revisándolo línea a línea. Ahora cada cambio lo revisan varios agentes en paralelo, otros agentes verifican sus hallazgos, y un clasificador decide si hacen falta cero, una o dos personas para aprobarlo según el riesgo. Entre junio y septiembre integraron más del doble de cambios y la proporción de cambios que hubo que deshacer bajó más de un 40 %. Las personas siguen ahí, pero solo donde aportan criterio.
+:::
+
+## La fábrica oscura
+<!-- Slide 77 -->
+
+[**Bloque 7** · Pasado, presente y futuro]{.kicker}
+
+::: {.lead .d-lead-42}
+Nivel 5: nadie escribe ni revisa el código; solo pruebas automáticas.
+:::
+
+::: {.cards .d-factory}
+::: {.card .dark}
+[FEB 2026 · EL ORIGEN]{.d-when}
+
+[StrongDM]{.title}
+
+Ningún humano escribe ni revisa el código. Validan con escenarios de usuario fuera del código. Unos 1.000 $ en tokens al día por ingeniero.
+:::
+
+::: {.card .plain}
+[MAR 2026 · LO QUE SE EXTIENDE]{.d-when}
+
+[![](images/stripe-da8d2781.svg) Stripe Minions]{.title}
+
+Más de 1.300 pull requests a la semana sin código humano, pero una persona revisa cada uno: nivel 3.
+:::
+
+::: {.card .plain}
+[SEP 2026 · EL NEGOCIO]{.d-when}
+
+[Factory]{.title}
+
+200 M$ con una valoración de 5.000 M$ vendiendo «fábricas de software» a NVIDIA, Adobe o Palo Alto Networks.
+:::
+
+::: {.card .plain .d-clash}
+[OCT 2026 · EL CHOQUE]{.d-when}
+
+[Cole Medin]{.title}
+
+Sin nadie al volante no funciona. Sí funciona: especificación humana, pruebas que el agente no ve y revisión final (nivel 4).
+:::
+:::
+
+::: {.note .dark .d-trend .bottom}
+[]{.icon .i-users} La tendencia: mover a las personas, de revisar cada línea a decidir y comprobar.
+:::
+
+::: sources
+Fuentes: [Simon Willison: StrongDM](https://simonwillison.net/2026/Feb/7/software-factory/) · [Stripe](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) · [InfoQ](https://infoq.com/news/2026/03/stripe-autonomous-coding-agents/) · [The Next Web](https://thenextweb.com/news/factory-200m-5bn-valuation-ai-coding-agents) · [Stork.ai](https://www.stork.ai/blog/the-dark-factory-dream-just-hit-a-wall)
+:::
+
+::: notes
+La fábrica oscura es el nivel 5: la IA escribe el código, nadie lo revisa y solo se comprueba con pruebas automatizadas muy exhaustivas. En 2026 ha pasado de experimento a negocio y ya ha recibido sus primeras críticas serias. Febrero, el origen: StrongDM, con dos reglas, «el código no debe escribirlo un humano» y «el código no debe revisarlo un humano». Validan con escenarios de usuario guardados fuera del código y con «gemelos digitales» de servicios como Slack o Jira; su referencia de gasto es de 1.000 dólares en tokens al día por ingeniero. Marzo, lo que sí se ha extendido: los agentes Minions de Stripe generan más de 1.300 pull requests a la semana sin una línea escrita por personas, pero cada cambio lo revisa una persona: es el nivel 3, no una fábrica oscura. Septiembre, el negocio: Factory levanta 200 millones de dólares con una valoración de 5.000 millones vendiendo «fábricas de software» a empresas como NVIDIA, Adobe o Palo Alto Networks. Octubre, el choque con la realidad: Cole Medin prueba el esquema «entra el encargo, sale la aplicación validada» sin nadie al volante y no le funciona: el agente no adivina lo que el cliente no dice y, al revisarse a sí mismo, refuerza sus propios errores. Lo que sí le funciona se parece más al nivel 4: una persona escribe la especificación, los agentes trabajan con mucha autonomía y el resultado se valida con pruebas que el agente no ve y con una revisión humana final. Las cifras de Stripe y de Factory las publican las propias empresas. Pregunta para debatir: si nadie lee el código, ¿quién responde cuando falla?
+:::
+
+## Desarrollo multiagente {.no-number}
+<!-- Bloque 8 -->
+
+[**Índice** · Bloque 8 de 8]{.kicker}
+
+::: {.index current="8"}
+1. Chats y agentes
+2. Productos, modelos y cuánto cuestan
+3. Práctica 1: tu primera web con un agente
+4. Más listos, más rápidos y más baratos
+5. Práctica 2: prepara tu proyecto para la IA
+6. Vibe coding frente a spec-driven
+7. Pasado, presente y futuro
+8. Desarrollo multiagente
+:::
+
+::: notes
+Bloque 8: en lugar de un solo agente que lo hace todo, varios agentes con papeles distintos que se reparten el trabajo. Veremos por qué se hace, los patrones de coordinación, los roles más habituales y recomendaciones para usarlos.
+:::
+
+## De un agente a varios
+
+[**Bloque 8** · Desarrollo multiagente]{.kicker}
+
+::: lead
+Un **subagente** es un agente que el agente principal lanza con un **encargo concreto**: tiene su propio contexto, sus propias herramientas y, a veces, otro modelo. Al terminar, devuelve **solo el resultado**.
+:::
+
+::: {.cards .cols-3}
+::: {.card .plain}
+[Contexto limpio]{.title}
+
+El subagente lee cien ficheros y devuelve un resumen: el contexto del principal no se llena
+:::
+
+::: {.card .plain}
+[Especialización]{.title}
+
+Cada agente tiene sus instrucciones, sus herramientas y sus permisos
+:::
+
+::: {.card .plain}
+[Paralelismo]{.title}
+
+Las tareas independientes avanzan a la vez
+:::
+:::
+
+::: {.note .dark}
+[]{.icon .i-verified} No sale gratis: en el sistema de investigación de Anthropic, varios agentes gastan unas **15 veces más tokens** que un chat. Solo compensa en tareas grandes y que se pueden repartir.
+:::
+
+::: sources
+Fuente: [Anthropic: How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) (junio de 2025)
+:::
+
+::: notes
+Hasta ahora hemos trabajado con un agente que lo hace todo: lee el código, planifica, programa, prueba y se revisa a sí mismo. El desarrollo multiagente reparte ese trabajo. El agente principal lanza subagentes con un encargo concreto; cada uno trabaja con su propio contexto, sus herramientas y, si se quiere, otro modelo, y al terminar devuelve solo el resultado. Tres ventajas: el contexto del principal no se llena con todo lo que lee el subagente, cada agente se especializa y las tareas independientes van en paralelo. El inconveniente es el coste: Anthropic contó que, en su sistema de investigación, un agente gasta unas cuatro veces más tokens que un chat, y varios agentes, unas quince veces más. Por eso solo compensa cuando la tarea es grande y se puede repartir.
+:::
+
+## Patrones de coordinación
+
+[**Bloque 8** · Desarrollo multiagente]{.kicker}
+
+::: {.cards .cols-2}
+::: {.card .plain}
+[Cadena]{.title}
+
+Un agente detrás de otro, y cada uno trabaja sobre lo que deja el anterior: plan → código → pruebas → revisión
+:::
+
+::: {.card .plain}
+[Orquestador y trabajadores]{.title}
+
+El agente principal divide la tarea, reparte las partes entre subagentes y junta los resultados
+:::
+
+::: {.card .plain}
+[En paralelo]{.title}
+
+Varios agentes hacen partes independientes, o la misma tarea de formas distintas para quedarse con la mejor
+:::
+
+::: {.card .plain}
+[Generador y revisor]{.title}
+
+Uno propone y otro evalúa con criterios explícitos; se repite hasta que el revisor lo aprueba
+:::
+:::
+
+::: sources
+Fuente: [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (diciembre de 2024)
+:::
+
+::: notes
+Hay cuatro formas de coordinar varios agentes que aparecen una y otra vez. En cadena: cada agente trabaja sobre lo que deja el anterior, por ejemplo plan, código, pruebas y revisión. Orquestador y trabajadores: el agente principal decide cómo dividir la tarea, la reparte y junta los resultados; es lo que hacen Claude Code o Codex cuando lanzan subagentes. En paralelo: varios agentes hacen partes independientes, o la misma tarea de formas distintas para quedarse con la mejor. Y generador y revisor: uno propone y otro evalúa con criterios explícitos, en bucle, hasta que el revisor lo aprueba. Se pueden combinar: un orquestador que lanza implementadores en paralelo y un revisor al final.
+:::
+
+## Los roles más habituales
+
+[**Bloque 8** · Desarrollo multiagente]{.kicker}
+
+::: {.cards .cols-4 .facts}
+::: {.card .boxed}
+[Planificador]{.title}
+
+Divide el encargo en tareas pequeñas y comprobables. **Solo lee**
+:::
+
+::: {.card .boxed}
+[Arquitecto]{.title}
+
+Decide la estructura, las interfaces y las tecnologías, y deja las decisiones por escrito. **Solo lee**
+:::
+
+::: {.card .boxed .accent}
+[Implementador]{.title}
+
+Escribe el código de una tarea, con sus pruebas. **Escribe**
+:::
+
+::: {.card .boxed}
+[Tester]{.title}
+
+Escribe y ejecuta pruebas, sobre todo las que el implementador no pensó. **Escribe pruebas**
+:::
+
+::: {.card .boxed .accent}
+[Revisor]{.title}
+
+Revisa el diff: errores, casos sin probar, legibilidad y normas del proyecto. **Solo lee**
+:::
+
+::: {.card .boxed}
+[Seguridad]{.title}
+
+Busca secretos, entradas sin validar y dependencias vulnerables. **Solo lee**
+:::
+
+::: {.card .boxed}
+[Explorador]{.title}
+
+Busca en el código o en la documentación y devuelve un resumen. **Solo lee**
+:::
+
+::: {.card .boxed}
+[Documentador]{.title}
+
+Actualiza el README, la documentación de la API y el registro de cambios. **Escribe docs**
+:::
+:::
+
+::: notes
+Estos son los roles que más se repiten en las herramientas y en los equipos que trabajan así; frameworks como BMAD, que vimos en el bloque 6, ya traen varios definidos. El planificador divide el encargo en tareas pequeñas y comprobables. El arquitecto decide la estructura, las interfaces y las tecnologías, y deja las decisiones por escrito. El implementador escribe el código de una tarea con sus pruebas. El tester escribe y ejecuta pruebas, sobre todo las que el implementador no pensó. El revisor revisa el diff buscando errores, casos sin probar y que se cumplan las normas del proyecto. El de seguridad busca secretos, entradas sin validar y dependencias vulnerables. El explorador busca en el código o en la documentación y devuelve un resumen, para no llenar el contexto del principal. Y el documentador mantiene al día el README y la documentación. Fijaos en los permisos: la mayoría solo necesita leer. Solo escriben el implementador, el tester y el documentador. No hace falta usarlos todos: los imprescindibles son el planificador, el implementador y el revisor.
+:::
+
+## Un flujo típico
+
+[**Bloque 8** · Desarrollo multiagente]{.kicker}
+
+::: {.flow .red}
+::: {.box .dark}
+Planificador
+:::
+
+::: {.box .dark}
+Arquitecto
+:::
+
+::: {.box .red}
+Implementadores en paralelo
+:::
+
+::: box
+Tester
+:::
+
+::: box
+Revisor
+:::
+
+::: {.box .accent}
+Tú
+:::
+:::
+
+::: {.cards .cols-3}
+::: {.card .plain}
+[Antes de programar]{.label .d-label-ink}
+
+Un **plan.md** con las tareas y las decisiones de arquitectura. Tú lo apruebas
+:::
+
+::: {.card .plain}
+[Mientras se programa]{.label .d-label-ink}
+
+Cada implementador en **su rama** (o su *git worktree*), con sus pruebas
+:::
+
+::: {.card .plain}
+[Al terminar]{.label .red}
+
+Pruebas en verde, informe del revisor y un **pull request** que revisas y aceptas tú
+:::
+:::
+
+::: notes
+Un flujo típico, que combina los patrones anteriores. El planificador y el arquitecto producen un plan.md con las tareas y las decisiones, y tú lo apruebas antes de que se escriba una línea: es el spec-driven del bloque 6. Después, los implementadores trabajan en paralelo, cada uno en su rama o en su git worktree, que es una copia de trabajo del repositorio en otra carpeta, para que no se pisen. El tester comprueba el conjunto y el revisor revisa el diff con los criterios del proyecto. Al final llega un pull request, y lo revisas y lo aceptas tú. Las personas deciden en dos puntos: al aprobar el plan y al aceptar el pull request.
+:::
+
+## Cómo se define un agente
+
+[**Bloque 8** · Desarrollo multiagente]{.kicker}
+
+:::: d-split
+::: d-file
+``` {.text code-line-numbers="false" filename=".claude/agents/revisor.md"}
+---
+name: revisor
+description: Revisa los cambios antes de abrir
+  un pull request. Úsalo al terminar una tarea.
+tools: Read, Grep, Glob, Bash
+model: sonnet
+---
+Eres un revisor de código. No modificas ficheros.
+
+1. Lee el diff (git diff main...HEAD) y el AGENTS.md.
+2. Busca errores, casos sin probar, problemas de
+   seguridad y código duplicado.
+3. Ejecuta los tests y el linter.
+4. Devuelve una lista ordenada: bloqueante,
+   importante y sugerencia, con fichero y línea.
+```
+:::
+
+::: d-steps
+1. Un **fichero Markdown** por agente: una cabecera y sus instrucciones
+2. La **description** decide cuándo lo usa el agente principal: que sea concreta
+3. **tools**: solo las herramientas que necesita. El revisor no puede editar
+4. **model**: un modelo más barato para tareas mecánicas, el mejor para planificar
+5. Se versiona con el proyecto, como el AGENTS.md: todo el equipo usa los mismos agentes
+:::
+::::
+
+::: sources
+Claude Code: `.claude/agents/`. OpenCode: `.opencode/agent/`. GitHub Copilot: `.github/agents/`. Fuentes: [Claude Code: subagentes](https://code.claude.com/docs/en/sub-agents) · [OpenCode: agents](https://opencode.ai/docs/agents/)
+:::
+
+::: notes
+Así se define un agente en Claude Code: un fichero Markdown en .claude/agents con una cabecera y las instrucciones. OpenCode y GitHub Copilot usan ficheros muy parecidos en sus carpetas. La description es lo más importante: el agente principal la lee para decidir cuándo delegar, así que tiene que decir para qué sirve y cuándo usarlo. En tools se limitan las herramientas: este revisor puede leer, buscar y ejecutar los tests, pero no editar. En model se elige el modelo: uno barato para tareas mecánicas y el mejor para planificar o revisar. Y como está en el repositorio, todo el equipo trabaja con los mismos agentes.
+:::
+
+## Recomendaciones (I)
+
+[**Bloque 8** · Desarrollo multiagente]{.kicker}
+
+::: {.cards .cols-3 .facts}
+::: {.card .boxed}
+[Empieza con uno]{.title}
+
+Añade agentes solo cuando uno no da abasto: contexto lleno o tareas independientes
+:::
+
+::: {.card .boxed}
+[Un rol, una responsabilidad]{.title}
+
+Instrucciones cortas y una descripción concreta de cuándo usarlo
+:::
+
+::: {.card .boxed}
+[Permisos mínimos]{.title}
+
+Planificador, arquitecto y revisor solo leen. Nadie hace push ni despliega
+:::
+
+::: {.card .boxed}
+[Todo en ficheros]{.title}
+
+Plan, decisiones e informes en el repositorio, no en el chat: el siguiente agente los lee
+:::
+
+::: {.card .boxed .accent}
+[Que revise otro]{.title}
+
+Nunca el agente que escribió el código: contexto limpio, criterios explícitos y, si se puede, otro modelo
+:::
+
+::: {.card .boxed .accent}
+[Lo que se comprueba, decide]{.title}
+
+Tests, linter y CI. La opinión de un agente sobre su propio trabajo no basta
+:::
+:::
+
+::: notes
+Primeras recomendaciones. Empieza con un agente y añade otro solo cuando haga falta: cuando el contexto se llena o cuando hay tareas independientes. Cada agente con un solo rol, instrucciones cortas y una descripción concreta. Permisos mínimos: los que analizan solo leen, y ningún agente hace push a la rama principal ni despliega. Todo lo importante en ficheros del repositorio, porque los agentes no comparten la memoria del chat. Que revise otro agente, nunca el que escribió el código: un agente que se revisa a sí mismo tiende a darse la razón. Y lo que decide es lo que se puede comprobar: las pruebas, el linter y la integración continua.
+:::
+
+## Recomendaciones (II)
+
+[**Bloque 8** · Desarrollo multiagente]{.kicker}
+
+::: {.cards .cols-2 .facts}
+::: {.card .boxed}
+[Paraleliza solo lo independiente]{.title}
+
+Cada implementador en su rama o en su *git worktree*. Si dos tocan los mismos ficheros, mejor en serie
+:::
+
+::: {.card .boxed}
+[Decisiones compartidas]{.title}
+
+AGENTS.md y la especificación son comunes a todos: sin ellos, cada agente decide por su cuenta y las piezas no encajan
+:::
+
+::: {.card .boxed}
+[Vigila el coste]{.title}
+
+Limita cuántos agentes y cuántas vueltas. Modelos baratos para explorar, resumir y tareas mecánicas
+:::
+
+::: {.card .boxed .accent}
+[Tú decides en los puntos clave]{.title}
+
+Apruebas el plan y aceptas el pull request. El código que entra lo firmas tú
+:::
+:::
+
+::: {.note .dark}
+[]{.icon .i-verified} Más agentes no es mejor: con roles mal definidos se multiplican los errores y los tokens.
+:::
+
+::: sources
+Fuentes: [Cognition: Don't build multi-agents](https://cognition.ai/blog/dont-build-multi-agents) (junio de 2025) · [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+:::
+
+::: notes
+Más recomendaciones. Paraleliza solo lo que es independiente: cada implementador en su rama o en su git worktree, y si dos tareas tocan los mismos ficheros, mejor una detrás de otra. Las decisiones tienen que ser comunes: Cognition, la empresa de Devin, avisa de que el gran fallo de los sistemas multiagente es que cada agente decide sin saber lo que han decidido los demás, y las piezas no encajan; el AGENTS.md y la especificación evitan ese problema. Vigila el coste: limita cuántos agentes y cuántas vueltas, y usa modelos baratos para las tareas mecánicas. Y tú decides en los puntos clave: el plan y el pull request. Más agentes no es mejor: con roles mal definidos se multiplican los errores y los tokens.
+:::
+
+## Conclusiones
+<!-- Slide 78 -->
+
+[¿Cómo se desarrolla software con IA en octubre de 2026?]{.kicker .d-kicker-red}
+
+::: d-statement
+El agente genera código, pero hay que especificar la funcionalidad y revisar el código generado
+:::
+
+::: d-conclusions
+1. Agente de desarrollo = modelo + harness usando herramientas en bucle
+2. Web vs Local: El acceso al disco marca la diferencia
+3. El contexto es dinero: AGENTS.md, MCPs y skills lo ahorran
+4. Especificar antes de generar.\
+   Vibecoding vs Spec Driven
+5. Revisar lo generado: Es tu responsabilidad
+:::
+
+::: notes
+Cinco ideas para llevarse: un agente es un modelo más un harness; el acceso al disco marca la diferencia; el contexto es dinero, y AGENTS.md y las skills lo ahorran; especificar antes de generar; y elegir plan y modelo según la tarea, porque lo gratuito sirve para probar, no para trabajar. Cierra con el siguiente paso del curso: aprender JavaScript sigue siendo necesario para entender y revisar lo que hace el agente. Para aprender con IA y no solo producir: pedirle que explique el código, no delegar lo que estás aprendiendo y respetar las normas de la asignatura sobre su uso. Y el código generado lo firmas tú: cuidado con las licencias de las imágenes y librerías que añada.
+:::
+
+## ¿Cómo se desarrolla software con IA en octubre de 2026? {.cover .no-number}
+<!-- Slide 79 -->
+
+::: subtitle
+¡Mañana podría ser diferente!
+:::
+
+::: logos
+![Claude Code](images/claude-code-b4634278.svg)
+![Codex](images/codex-353a1d39.svg)
+![Antigravity](images/antigravity-27bc956a.svg)
+![OpenCode](images/opencode-ecb00718.svg)
+:::
+
+::: author
+![](images/universidad-rey-juan-carlos-ff6bc589.png){.urjc fig-alt="Universidad Rey Juan Carlos"}
+[**Micael Gallego** micael.gallego@urjc.es]{.who}
+[**Francisco Gortázar** francisco.gortazar@urjc.es]{.who}
+![](images/codeurjc-6c193f67.png){.codeurjc fig-alt="CodeURJC"}
+:::
+
+::: notes
+Antes de empezar, una pregunta a la clase: ¿quién ha usado ChatGPT, Claude o Gemini para hacer HTML o CSS? ¿Y cómo lo hizo? Casi seguro que copiando y pegando. Hoy veremos que la IA ya no solo sugiere código: trabaja dentro de tu proyecto. Y veremos cuánto cuesta. El asterisco va en serio: todo lo que cuento es de octubre de 2026 y cambia cada semana.
+:::

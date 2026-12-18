@@ -20,6 +20,7 @@ Las transparencias, ejemplos y ejercicios del tema 1.3 pueden encontrarse en [Pa
 
 ### Tema 2. Desarrollo de aplicaciones y servicios web
 
+* Tema 2.0: Desarrollo software con IA ([transparencias](https://github.com/codeurjc/dad/tree/main/parte_2/tema_2.0_ia))
 * Tema 2.1: Spring y Maven
 * Tema 2.2: Aplicaciones Web con Spring
 * Tema 2.3: APIs REST con Spring
@@ -118,6 +119,8 @@ También ese día, el contenido del tema 1.5 (fundamentos: fallos, relojes, cons
 Después, el tema 1.4 (microservicios) también pasó a [material complementario](material_complementario/microservicios): quedan 24 presentaciones en el temario. Su tabla va al apartado del material complementario. Los dos conceptos que 1.1 y 1.2 tomaban de él como tema posterior (Kubernetes y CI/CD) constan ahora como del material complementario; Kubernetes, además, se explica en el 4.4. Otros temas lo usaban como tema anterior: Idempotencia (3.1), Proyecciones CQRS (3.2), Kubernetes (4.1), Contenedor (4.3), Clúster y operador de Kubernetes y pipeline CI/CD (4.4), Métricas (5.2), y Service mesh, Kubernetes y HPA y réplicas de lectura (5.5). Parte de esos conceptos se explica también en otro tema del temario (Kubernetes en 4.4, los contenedores en 4.2 y la idempotencia en 3.2); el resto queda solo en el material complementario. El informe no se ha rehecho para esos casos, pero el diagrama de dependencias conserva los enlaces.
 
 El 17 de diciembre de 2026 se renumeraron las partes 4 y 5. Kubernetes pasó del 4.4 al 4.5. En la parte 5, el balanceo de carga salió del 5.2 (lo que el 5.5 no tenía se llevó allí), la replicación de bases de datos salió del 5.2 a un tema nuevo, el 5.3, el balanceo pasó al 5.4 y las bases de datos distribuidas al 5.5: quedan 25 presentaciones en el temario. El 18 de diciembre, observabilidad pasó del 5.8 al 5.6, y la parte de fundamentos del 1.1 (de «Modelos de fallo y de red» al final, con sus ejemplos y su ejercicio) pasó al final del 5.5. Los conceptos de esa parte que se usaban antes de definirse se cuentan ahora en el 5.5; los que el 5.5 ya define antes (ACID) o que se definen en temas anteriores (transacción, etcd, hash consistente, Maven, Kubernetes, replicación asíncrona) dejan de ser casos. Los párrafos anteriores conservan la numeración de su fecha.
+
+El tema 2.0 (desarrollo software con IA), añadido el 18 de diciembre de 2026, no está incluido en esta revisión ni en el diagrama de dependencias.
 
 ### Cómo se ha hecho
 

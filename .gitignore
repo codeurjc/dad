@@ -48,3 +48,6 @@ parte_5/tema_5.4_balanceo/ejem4-haproxy/mydomain.csr
 
 /.quarto/
 **/*.quarto_ipynb
+
+# Tema 2.0: originales exportados (HTML y PDF) y herramientas de conversion
+parte_2/tema_2.0_ia/original/
