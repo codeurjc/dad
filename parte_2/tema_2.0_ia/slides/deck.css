@@ -1,0 +1,18 @@
+/* Rules with URLs relative to this folder (see theme.scss for the rest). */
+
+/* Icon font of the original deck (outline icons in the private use area). */
+@font-face {
+  font-family: mc-anthropicons;
+  src: url("fonts/mc-anthropicons.woff2") format("woff2");
+  font-display: block;
+}
+
+/* Red top bar and CodeURJC logo on every slide. */
+.reveal .slides > section {
+  background:
+    linear-gradient(#cb0017, #cb0017) top left / 100% 20px no-repeat,
+    url("images/codeurjc-6740d91d.png") right 48px top 48px / 134px 80px no-repeat;
+}
+.reveal .slides > section.cover {
+  background: linear-gradient(#cb0017, #cb0017) top left / 100% 24px no-repeat;
+}

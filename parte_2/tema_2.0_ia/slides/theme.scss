@@ -1,0 +1,2322 @@
+/*-- scss:defaults --*/
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap");
+
+$red: #c4161c;
+$red-bright: #cb0017;
+$red-dark: #8f0f14;
+$pink: #fdecec;
+$pink-token: #fadadb;
+$ink: #1a1a1a;
+$ink-2: #333333;
+$gray-1: #4c4c4c;
+$gray-2: #6b6b6b;
+$gray-3: #bfbfbf;
+$gray-line: #dddddd;
+$surface: #f4f4f4;
+$surface-2: #e9e9e9;
+
+$font-family-sans-serif: unquote('"Source Sans 3", Arial, ui-sans-serif, system-ui, sans-serif');
+$font-family-monospace: unquote('"JetBrains Mono", ui-monospace, monospace');
+$presentation-font-size-root: 30px;
+$presentation-line-height: 1.35;
+$body-bg: #ffffff;
+$body-color: $ink;
+$link-color: $gray-2;
+$presentation-heading-font: $font-family-sans-serif;
+$presentation-heading-color: $red;
+$presentation-heading-line-height: 1.1;
+$presentation-heading-font-weight: 700;
+$presentation-heading-text-transform: none;
+$presentation-h2-font-size: 72px;
+$presentation-h3-font-size: 34px;
+$presentation-h4-font-size: 28px;
+$code-block-font-size: 24px;
+
+/*-- scss:rules --*/
+
+/* The icon font and the slide background (which use relative URLs) live in
+   deck.css, because this file is compiled into another folder. */
+
+/* ------------------------------------------------------------------------
+   Slide frame: red top bar, CodeURJC logo, kicker, title and page number
+   ------------------------------------------------------------------------ */
+
+.reveal .slides > section {
+  box-sizing: border-box;
+  height: 1080px;
+  padding: 96px 128px 0 !important;
+}
+
+.reveal .slides section,
+.reveal .slides section p,
+.reveal .slides section li {
+  text-align: left;
+}
+
+.reveal p { margin: 0; }
+.reveal strong, .reveal b { font-weight: 700; }
+.reveal a { color: inherit; text-decoration: underline; }
+.reveal img { margin: 0; max-width: 100%; max-height: none; vertical-align: middle; }
+
+/* Vertical rhythm between the top-level blocks of a slide. */
+.reveal .slides > section > * + * { margin-top: 36px; }
+.reveal .slides > section > :is(.kicker, .sources, .pageno) { margin-top: 0; }
+.reveal .slides > section > .kicker + * { margin-top: 0; }
+
+.reveal .slides section h2 {
+  margin: 61px 0 0;
+  letter-spacing: normal;
+}
+.reveal .slides section h2 img { height: 76px; width: 76px; margin-right: 28px; vertical-align: -10px; }
+
+.reveal .slides section h3,
+.reveal .slides section h4 {
+  margin: 0;
+  color: $ink;
+  letter-spacing: normal;
+  line-height: 1.15;
+}
+
+.reveal .kicker {
+  position: absolute;
+  top: 96px;
+  left: 128px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: $gray-2;
+}
+.reveal .kicker strong { color: $red; }
+
+.reveal .pageno {
+  position: absolute;
+  right: 128px;
+  bottom: 64px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: $gray-2;
+}
+
+.reveal .sources {
+  position: absolute;
+  left: 128px;
+  right: 340px;
+  bottom: 64px;
+  font-size: 24px;
+  line-height: 1.4;
+  color: $gray-2;
+}
+
+/* ------------------------------------------------------------------------
+   Text
+   ------------------------------------------------------------------------ */
+
+.reveal .lead {
+  font-size: 38px;
+  line-height: 1.35;
+  color: $gray-1;
+  max-width: 1600px;
+}
+
+.reveal .muted { color: $gray-2; }
+.reveal span.red { color: $red; }
+.reveal .small { font-size: 24px; }
+.reveal .mono, .reveal code { font-family: $font-family-monospace; }
+.reveal code { color: inherit; background: none; padding: 0; font-size: 0.85em; }
+
+/* Small uppercase label used above groups ("DÓNDE CORRE", "QUÉ HACE"...). */
+.reveal .label {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $gray-2;
+}
+.reveal .label.red { color: $red; }
+
+/* Mono step label of the flow boxes ("1 · TÚ"). */
+.reveal .step {
+  display: block;
+  font-family: $font-family-monospace;
+  font-size: 24px;
+  color: $red;
+  margin-bottom: 6px;
+}
+
+.reveal ul, .reveal ol { margin: 0; padding-left: 1.1em; }
+.reveal li + li { margin-top: 6px; }
+.reveal .slides > section > ul > li { font-size: 38px; color: $gray-1; }
+
+/* ------------------------------------------------------------------------
+   Icons: []{.icon .i-NAME}
+   ------------------------------------------------------------------------ */
+
+.reveal .icon {
+  display: inline-block;
+  font-family: mc-anthropicons;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  width: 1.1em;
+  text-align: center;
+  vertical-align: -0.12em;
+}
+
+$icons: (
+  warning: "\f105", verified: "\f107", users: "\f108", toolbox: "\f10e",
+  star: "\f124", gear: "\f12d", search: "\f12e", send: "\f13d",
+  lock: "\f149", bolt: "\f14f", bulb: "\f150", key: "\f154",
+  home: "\f158", globe: "\f15c", database: "\f171", code: "\f17b",
+  cloud: "\f17c", clock: "\f17d", check-circle: "\f183", check: "\f184",
+  chat: "\f188", book: "\f199"
+);
+@each $name, $glyph in $icons {
+  .reveal .i-#{$name}::before { content: $glyph; }
+}
+
+/* Logo + name chips: [![](images/x.svg) ChatGPT]{.chip} */
+.reveal .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 28px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.reveal .chip img { width: 1.25em; height: 1.25em; object-fit: contain; }
+.reveal .chips { display: flex; flex-wrap: wrap; row-gap: 12px; }
+
+/* ------------------------------------------------------------------------
+   Cards: ::: {.cards} with ::: card children
+   ------------------------------------------------------------------------ */
+
+.reveal .cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 28px;
+}
+.reveal .cards.cols-2 { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); }
+.reveal .cards.cols-3 { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
+.reveal .cards.cols-4 { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); }
+.reveal .cards.cols-5 { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); }
+.reveal .cards.cols-6 { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); }
+
+.reveal .card {
+  background: $surface;
+  padding: 28px 30px;
+  border-left: 8px solid $ink;
+  font-size: 28px;
+  line-height: 1.35;
+  color: $ink-2;
+}
+.reveal .card > * + * { margin-top: 12px; }
+.reveal .title {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: $ink;
+}
+.reveal .title .icon { margin-right: 6px; }
+
+.reveal .card.accent { background: $pink; border-left-color: $red-bright; }
+.reveal .card.accent .title { color: $red; }
+.reveal .card.plain { border-left: 0; border-radius: 12px; }
+.reveal .card.boxed { border: 3px solid $ink; border-radius: 12px; }
+.reveal .card.boxed.accent { background: $pink; }
+.reveal .card.white { background: #fff; }
+.reveal .card.red-left { border-left-color: $red-bright; }
+.reveal .card.dark { background: $ink; border-left: 0; border-radius: 16px; color: #d9d9d9; }
+.reveal .card.dark .title { color: #fff; }
+
+/* ------------------------------------------------------------------------
+   Callouts: ::: note  /  ::: {.note .dark}  /  ::: {.note .red}
+   ------------------------------------------------------------------------ */
+
+.reveal .note {
+  background: $pink;
+  border-radius: 12px;
+  padding: 18px 28px;
+  font-size: 29px;
+  line-height: 1.35;
+  color: $ink;
+}
+.reveal .note .icon { color: $red; margin-right: 14px; }
+.reveal .note > * + * { margin-top: 8px; }
+.reveal .note.dark { background: $ink; color: #d9d9d9; border-radius: 16px; padding: 28px 36px; }
+.reveal .note.dark .title { color: #fff; font-size: 34px; line-height: 1.4; }
+.reveal .note.dark strong { color: #fff; }
+.reveal .note.dark .icon { color: #ff5a5f; }
+.reveal .note.red { background: $red-bright; color: #fff; border-radius: 16px; padding: 28px 36px; }
+.reveal .note.red .icon { color: #fff; }
+
+/* ------------------------------------------------------------------------
+   Tables (pipe tables)
+   ------------------------------------------------------------------------ */
+
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 3px solid $red;
+  font-size: 29px;
+  line-height: 1.3;
+  margin: 0;
+}
+.reveal table th {
+  background: $surface;
+  color: $red;
+  font-weight: 700;
+  padding: 7px 20px;
+  border: 0;
+  text-align: left;
+}
+.reveal table td {
+  padding: 7px 20px;
+  border: 0;
+  border-bottom: 1px solid $gray-line;
+  vertical-align: middle;
+}
+.reveal table td:first-child { font-weight: 600; }
+.reveal table td img { height: 40px; width: auto; }
+.reveal table td .muted { font-size: 0.86em; display: block; }
+.reveal table tr.highlight td, .reveal table td .highlight { background: $pink; }
+.reveal table thead { border-bottom: 0; }
+
+/* ------------------------------------------------------------------------
+   Flow diagrams: ::: flow with ::: box children, arrows drawn between boxes
+   ------------------------------------------------------------------------ */
+
+.reveal .flow {
+  display: flex;
+  align-items: stretch;
+  gap: 64px;
+}
+.reveal .flow > .box { flex: 1 1 0; position: relative; }
+.reveal .flow > .box + .box::before {
+  content: "";
+  position: absolute;
+  left: -58px;
+  top: 50%;
+  width: 52px;
+  height: 16px;
+  transform: translateY(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 16'%3E%3Cpath d='M0 8h44' stroke='%231a1a1a' stroke-width='2.5'/%3E%3Cpath d='M42 2l10 6-10 6z' fill='%231a1a1a'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.reveal .flow.red > .box + .box::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 16'%3E%3Cpath d='M0 8h44' stroke='%23cb0017' stroke-width='3.5'/%3E%3Cpath d='M40 1l12 7-12 7z' fill='%23cb0017'/%3E%3C/svg%3E");
+}
+
+.reveal .box {
+  background: $surface;
+  border: 2px solid $ink;
+  border-radius: 8px;
+  padding: 16px 18px;
+  font-size: 28px;
+  line-height: 1.3;
+}
+.reveal .box.dark { background: $ink; color: #fff; }
+.reveal .box.dark .step { color: $surface-2; }
+.reveal .box.accent { background: $pink; }
+.reveal .box.red { background: $red-bright; border-color: $red-bright; color: #fff; }
+.reveal .box.red .step { color: #fff; }
+
+/* ------------------------------------------------------------------------
+   Code panels
+   ------------------------------------------------------------------------ */
+
+.reveal pre {
+  margin: 0;
+  width: 100%;
+  box-shadow: none;
+  font-size: 24px;
+  line-height: 1.5;
+}
+.reveal div.sourceCode, .reveal pre code {
+  background: $ink !important;
+  color: #e9e9e9;
+  border: 0;
+  border-radius: 12px;
+}
+.reveal pre code { padding: 20px 26px; max-height: none; white-space: pre-wrap; }
+.reveal div.sourceCode { margin: 0; }
+
+/* Inline command chip: `npx skills add`{.cmd} */
+.reveal code.cmd, .reveal .cmd code {
+  display: inline-block;
+  background: $ink;
+  color: #fff;
+  border-radius: 6px;
+  padding: 4px 14px;
+  font-size: 24px;
+}
+
+/* ------------------------------------------------------------------------
+   Block index (agenda) slides: ::: {.index current="2"} + ordered list
+   ------------------------------------------------------------------------ */
+
+.reveal .index {
+  position: absolute;
+  left: 128px;
+  right: 128px;
+  top: 336px;
+}
+.reveal .index ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  counter-reset: block;
+}
+.reveal .index li {
+  counter-increment: block;
+  position: relative;
+  margin: 0 !important;
+  background: $surface;
+  border-left: 8px solid $red-bright;
+  padding: 28px;
+  box-sizing: border-box;
+  min-height: 204px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $ink-2;
+  opacity: 0.4;
+}
+.reveal .index li::before {
+  content: counter(block);
+  display: block;
+  font-size: 56px;
+  line-height: 1;
+  color: $red;
+  margin-bottom: 12px;
+}
+@for $current from 1 through 8 {
+  .reveal .index[data-current="#{$current}"] li:nth-child(#{$current}) {
+    opacity: 1;
+    background: $red-bright;
+    border-left-color: $red-dark;
+    color: #fff;
+  }
+  .reveal .index[data-current="#{$current}"] li:nth-child(#{$current})::before { color: #fff; }
+  @if $current > 1 {
+    .reveal .index[data-current="#{$current}"] li:nth-child(-n + #{$current - 1})::after {
+      content: "\f184";
+      font-family: mc-anthropicons;
+      font-weight: 400;
+      position: absolute;
+      top: 32px;
+      right: 28px;
+      font-size: 40px;
+      color: $ink;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Token chips: [Haz]{.tok}[me]{.tok}...
+   ------------------------------------------------------------------------ */
+
+.reveal .tokens { display: flex; flex-wrap: wrap; gap: 6px; }
+.reveal .tok {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: $surface-2;
+}
+.reveal .tok:nth-child(even) { background: $pink-token; }
+.reveal .tokens.mono .tok { font-family: $font-family-monospace; }
+
+/* ------------------------------------------------------------------------
+   Special slide layouts
+   ------------------------------------------------------------------------ */
+
+/* Cover: ## {.cover} */
+.reveal .slides > section.cover {
+  padding: 258px 300px 0 !important;
+  background: linear-gradient($red-bright, $red-bright) top left / 100% 24px no-repeat;
+}
+.reveal .slides > section.cover h2 {
+  margin: 0;
+  font-size: 100px;
+  line-height: 1.12;
+  text-align: center;
+}
+.reveal .slides > section.cover .subtitle {
+  margin-top: 14px;
+  font-size: 56px;
+  line-height: 1.4;
+  color: $red;
+  text-align: center;
+}
+.reveal .slides > section.cover .logos {
+  display: flex;
+  justify-content: center;
+  gap: 98px;
+  margin-top: 26px;
+}
+.reveal .slides > section.cover .logos img { width: 137px; height: 137px; }
+.reveal .slides > section.cover .author {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 190px;
+  padding: 0 128px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.reveal .slides > section.cover .author p { text-align: center; color: #d9d9d9; font-size: 28px; line-height: 1.4; }
+.reveal .slides > section.cover .author strong { display: block; color: #fff; font-size: 36px; }
+.reveal .slides > section.cover .author img.urjc { width: 260px; height: 100px; object-fit: contain; }
+.reveal .slides > section.cover .author img.codeurjc { width: 180px; height: 108px; object-fit: contain; }
+
+/* Screenshot slides: ## Title {.shot} + images placed with {.absolute ...} */
+.reveal .slides > section.shot { padding: 0 !important; }
+.reveal .slides > section.shot h2 {
+  position: absolute;
+  top: 67px;
+  left: 54px;
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.4;
+}
+.reveal .slides > section.shot img.absolute { object-fit: contain; }
+
+/* ------------------------------------------------------------------------
+   Layout helpers
+   ------------------------------------------------------------------------ */
+
+/* Block pinned to the bottom of the content area. */
+.reveal .bottom {
+  position: absolute;
+  left: 128px;
+  right: 128px;
+  bottom: 168px;
+}
+.reveal .bottom > * + * { margin-top: 20px; }
+.reveal .slides > section > .tight { margin-top: 20px; }
+.reveal .muted-text { font-size: 31px; color: $gray-1; }
+
+/* Group heading inside a slide ("Qué hace"). */
+.reveal .slides section h3.group { font-size: 40px; color: $gray-2; line-height: 1.4; }
+.reveal .slides > section > h3.group + * { margin-top: 16px; }
+
+/* Label column + content rows. */
+.reveal .labeled {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 24px 32px;
+  align-items: center;
+}
+.reveal .labeled > .label { font-size: 22px; line-height: 1.45; }
+
+/* Chips shown as light tiles. */
+.reveal .chips.tiles { gap: 22px; flex-wrap: nowrap; }
+.reveal .chips.tiles .chip {
+  flex: 1 1 0;
+  margin: 0;
+  padding: 18px 24px;
+  background: $surface;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  font-size: 28px;
+}
+.reveal .chips.tiles .chip img { width: 48px; height: 48px; }
+.reveal .chips.tiles.large .chip { font-size: 32px; padding: 20px 24px; }
+.reveal .chips.tiles.large .chip img { width: 60px; height: 60px; }
+.reveal .chip .sub { display: block; font-size: 24px; font-weight: 400; color: $gray-2; }
+
+/* Card variants used in this deck. */
+.reveal .card.red-left { border-left-color: $red-bright; }
+.reveal .card.red-left .title { font-size: 44px; }
+.reveal .card.red-left > p:not(.chips) { color: $gray-1; font-size: 30px; }
+.reveal .card .chips .chip { font-size: 26px; margin-right: 22px; }
+.reveal .card .chips .chip img { width: 32px; height: 32px; }
+
+/* Cards made of label/value pairs. */
+.reveal .cards.facts { gap: 24px; }
+.reveal .cards.facts .card { padding: 24px; font-size: 30px; color: $ink; }
+.reveal .cards.facts .card .title { font-size: 37px; margin-bottom: 10px; }
+.reveal .cards.facts .card.boxed.accent .title { color: $ink; }
+.reveal .cards.facts .card p { margin-top: 18px; }
+.reveal .cards.facts .label { font-size: 28px; margin-bottom: 8px; }
+.reveal .prompt {
+  display: inline-block;
+  background: $ink;
+  color: #fff;
+  font-family: $font-family-monospace;
+  font-size: 32px;
+  line-height: 1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  margin-right: 8px;
+}
+
+/* Callout sizes. */
+.reveal .note.big { font-size: 32px; padding: 30px 40px; }
+.reveal .note.tight { margin-top: 20px; }
+
+/* Row of tools with icons. */
+.reveal .tools { font-size: 30px; }
+.reveal .tools strong { color: $gray-2; font-size: 28px; margin-right: 18px; }
+.reveal .tools .icon { margin: 0 8px 0 24px; }
+
+/* Flow tweaks */
+.reveal .box.plain { border: 0; border-radius: 12px; padding: 24px; }
+.reveal .box.white { background: #fff; }
+.reveal .box.center { text-align: center; }
+.reveal .box .big { display: block; font-size: 64px; font-weight: 700; line-height: 1.1; text-align: center; }
+.reveal .box.dark .big + p, .reveal .box.dark p + p { color: $gray-3; font-size: 24px; text-align: center; }
+.reveal .flow > .box > p + p { margin-top: 10px; }
+
+/* Slide 3: input → LLM → output */
+.reveal .flow.llm { align-items: center; gap: 110px; }
+.reveal .flow.llm > .box + .box::before { left: -82px; width: 52px; }
+.reveal .flow.llm > .box:nth-child(1) { flex: 0 0 420px; }
+.reveal .flow.llm > .box:nth-child(2) { flex: 0 0 300px; padding: 30px 20px; }
+.reveal .flow.llm .label { margin-bottom: 8px; }
+
+/* Return arrow under a flow of equal boxes. */
+.reveal .loopback {
+  margin: 0 140px !important;
+  height: 36px;
+  border: 2px dashed $red-bright;
+  border-top: 0;
+  position: relative;
+  font-size: 28px;
+  color: $red;
+  text-align: center;
+}
+.reveal .loopback p { position: absolute; left: 0; right: 0; top: 46px; text-align: center; }
+.reveal .loopback::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: -12px;
+  border: 7px solid transparent;
+  border-bottom: 12px solid $red-bright;
+  border-top: 0;
+}
+.reveal .slides > section > .loopback + * { margin-top: 110px; }
+.reveal .flow.steps .box { min-height: 200px; }
+
+/* Slide 8: the agentic loop */
+.reveal .flow.agent { align-items: center; gap: 60px; margin-top: 32px; }
+.reveal .flow.agent > .box { flex: 0 0 260px; padding: 20px 24px; font-size: 30px; }
+.reveal .flow.agent > .box + .loop::before,
+.reveal .flow.agent > .loop + .box::before {
+  content: "";
+  position: absolute;
+  left: -55px;
+  top: 50%;
+  width: 48px;
+  height: 16px;
+  transform: translateY(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 16'%3E%3Cpath d='M0 8h44' stroke='%231a1a1a' stroke-width='2.5'/%3E%3Cpath d='M42 2l10 6-10 6z' fill='%231a1a1a'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.reveal .loop {
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 76px 216px;
+  padding: 64px 36px 36px;
+  background: $pink;
+  border: 3px dashed $ink;
+  border-radius: 16px;
+}
+.reveal .loop > .label { position: absolute; top: 18px; left: 24px; color: $ink; }
+.reveal .loop > .box { font-size: 30px; padding: 18px 24px; border-radius: 10px; }
+.reveal .loop > .box.dark, .reveal .loop > .box.red { border-color: transparent; }
+.reveal .loop > .loop-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  text-align: center;
+  font-size: 34px;
+  font-weight: 700;
+  color: $red;
+}
+.reveal .loop > .box::after {
+  content: "";
+  position: absolute;
+  background: $red-bright;
+}
+/* arrows: 1 → 2 (right), 2 ↓ 3, 3 → 4 (left), 4 ↑ 1 */
+.reveal .loop > .box:nth-of-type(1)::after { left: 100%; top: 50%; width: 216px; height: 3px; }
+.reveal .loop > .box:nth-of-type(2)::after { top: 100%; left: 50%; width: 3px; height: 76px; }
+.reveal .loop > .box:nth-of-type(4)::after { right: 100%; top: 50%; width: 216px; height: 3px; }
+.reveal .loop > .box:nth-of-type(3)::after { bottom: 100%; left: 50%; width: 3px; height: 76px; }
+
+/* Index of blocks pushes to the same place as in the original. */
+.reveal .chips.tiles .chip > span { line-height: 1.2; }
+
+/* ------------------------------------------------------------------------
+   Fixes: Pandoc wraps the inline content of fenced divs in <p>
+   ------------------------------------------------------------------------ */
+.reveal .chips > p { display: contents; }
+.reveal .slides > section.cover .logos > p { display: contents; }
+.reveal .slides > section.cover .logos { gap: 98px; margin-top: 26px; }
+.reveal .slides > section.cover .subtitle { margin-top: 14px; }
+.reveal .slides > section.cover .author > p { display: contents; }
+.reveal .slides > section.cover .author { flex-direction: row; }
+.reveal .slides > section.cover .author .who {
+  text-align: center; color: #d9d9d9; font-size: 28px; line-height: 1.4;
+}
+.reveal .slides > section.cover .author .who strong { display: block; color: #fff; font-size: 36px; }
+
+.reveal .slides section .loopback p { text-align: center; }
+.reveal .loopback { height: 60px; }
+.reveal .slides > section > .loopback + * { margin-top: 80px; }
+.reveal .flow.steps .box { min-height: 180px; }
+
+.reveal .statement { font-size: 36px; }
+
+.reveal .loop > p { position: absolute; margin: 0; }
+.reveal .loop > p:first-child { top: 18px; left: 24px; }
+.reveal .loop > p:last-child {
+  left: 0; right: 0; top: 50%; transform: translateY(-50%);
+  text-align: center !important; font-size: 34px; font-weight: 700; color: $red;
+}
+
+.reveal .loop > .box { position: relative; }
+.reveal .loopback p { top: 72px; }
+.reveal .slides > section.cover .subtitle p { text-align: center; }
+.reveal .slides > section.cover .logos img { width: 137px; height: 137px; }
+.reveal .slides > section.cover .logos { margin-top: 30px; }
+.reveal .labeled { grid-template-columns: 300px 1fr; }
+.reveal table td { vertical-align: top; }
+.reveal .lead { max-width: 1640px; }
+
+/* Reveal gives slides with a background colour .has-light-background, which
+   recolours headings, text and links; keep the deck colours. */
+.reveal .slides section.has-light-background { color: $ink; }
+.reveal .slides section.has-light-background h2 { color: $red; }
+.reveal .slides section.has-light-background h3 { color: $ink; }
+.reveal .slides section.has-light-background a { color: inherit; }
+
+/* ------------------------------------------------------------------------
+   Slide-specific rules (a-)
+   ------------------------------------------------------------------------ */
+/* ---- Slides 13–31 (helper A) ---------------------------------------- */
+
+/* Lead sizes that differ from the default */
+.reveal .a-lead-22 { font-size: 42px; margin-top: 44px !important; }
+.reveal .a-lead-23 { font-size: 43px; margin-top: 44px !important; }
+.reveal .a-lead-24 { font-size: 42px; }
+.reveal .a-lead-25 { font-size: 40px; }
+.reveal .a-lead-29 { font-size: 38px; }
+.reveal .a-lead-30 { font-size: 45px; margin-top: 44px !important; }
+
+/* Slide 13: mock chat input */
+.reveal .a-chat {
+  position: absolute;
+  left: 210px;
+  width: 1500px;
+  top: 50%;
+  transform: translateY(calc(-50% - 16px));
+}
+.reveal .a-chat > * + * { margin-top: 18px; }
+.reveal .a-chat-logo { display: block; text-align: right; padding: 0 40px; }
+.reveal .a-chat-logo img { width: 80px; height: 80px; display: inline-block; }
+.reveal .a-chat-box {
+  background: #fff;
+  border: 2px solid #d9d9d9;
+  border-radius: 36px;
+  box-shadow: rgba(0, 0, 0, 0.06) 0 6px 24px 0;
+  padding: 36px 40px 32px;
+}
+.reveal .a-chat-box p { display: flex; align-items: flex-end; gap: 28px; }
+.reveal .a-chat-box img { width: 44px; height: 44px; flex: none; }
+.reveal .a-chat-box img:first-child { width: 40px; height: 40px; }
+.reveal .a-chat-text { flex: 1 1 0; font-size: 42px; line-height: 1.4; color: $ink; }
+.reveal .a-chat-bar p {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 0 28px;
+  font-size: 32px;
+  line-height: 1.4;
+}
+.reveal .a-chat-bar p > span { display: inline-flex; align-items: center; gap: 12px; }
+.reveal .a-chat-bar img { width: 40px; height: 40px; }
+.reveal .a-chat-bar strong { font-weight: 600; }
+.reveal .a-spacer { flex: 1 1 0; }
+.reveal .a-ring {
+  width: 36px;
+  height: 36px;
+  border: 5px solid rgb(59, 130, 246);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+/* Slide 20: two panels of icon + title + description items */
+.reveal .a-lead-20 { font-size: 38.7px; max-width: 1560px; }
+.reveal .cards.a-items { gap: 28px; }
+.reveal .cards.a-items .card {
+  border: 1px solid #e6e6e6;
+  padding: 26px 22px;
+}
+.reveal .cards.a-items .card > * + * { margin-top: 20px; }
+.reveal .cards.a-items .label { font-size: 26px; margin-bottom: 4px; }
+.reveal .a-label-dark { color: $ink !important; }
+.reveal .cards.a-items .card > p:not(:first-child) {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  font-size: 26px;
+  line-height: 1.35;
+  color: $gray-1;
+}
+.reveal .cards.a-items .card > p .icon { font-size: 32px; width: 44px; flex: none; color: $ink; margin-top: 4px; }
+.reveal .cards.a-items .card > p .icon.red { color: $red; }
+.reveal .cards.a-items .card > p > img { width: 44px; height: 44px; flex: none; }
+.reveal .cards.a-items .card > p strong { display: block; font-size: 29.6px; color: $ink; }
+
+/* Slide 22: companies, agents and models */
+.reveal .a-t22 table { font-size: 34px; }
+.reveal .a-t22 th { font-size: 31px; padding: 14px 20px; }
+.reveal .a-t22 td { padding: 14px 20px; vertical-align: middle; font-weight: 400 !important; }
+.reveal .a-t22 td img { height: 40px; width: 40px; margin-right: 10px; vertical-align: -8px; }
+.reveal .a-t22 td img.a-wordmark { height: 40px; width: 220px; object-fit: contain; object-position: left; }
+.reveal .a-t22 td .a-small { font-size: 29px; }
+.reveal .a-t22 td .a-small .muted { display: block; font-size: 25px; }
+.reveal .a-wrap { display: inline-block; vertical-align: middle; width: 250px; }
+
+/* Slide 23: surfaces of each agent */
+.reveal .a-t23 table { font-size: 29px; }
+.reveal .a-t23 th { font-size: 31px; padding: 12px 20px; }
+.reveal .a-t23 th img { width: 40px; height: 40px; margin-right: 6px; vertical-align: -8px; }
+.reveal .a-t23 td { padding: 10px 20px; }
+.reveal .a-t23 td img { width: 40px; height: 40px; vertical-align: middle; margin-right: 4px; }
+.reveal .a-t23 td:not(:first-child) { font-weight: 400; }
+
+/* Slide 24: frontier vs open weights */
+.reveal .a-t24 table { font-size: 32px; }
+.reveal .a-t24 th { font-size: 40px; padding: 12px 20px; }
+.reveal .a-t24 td { padding: 12px 20px; }
+.reveal .a-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-right: 22px;
+  font-size: 24px;
+  font-weight: 700;
+}
+.reveal .a-logo img { width: 48px; height: 48px; }
+
+/* Slide 25: faces of intelligence */
+.reveal .a-faces ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.reveal .a-faces li {
+  margin: 0;
+  background: $surface;
+  padding: 22px 28px;
+  font-size: 38px;
+  font-weight: 700;
+  color: $ink;
+  line-height: 1.2;
+}
+.reveal .a-faces li .icon { color: $red; font-size: 30px; margin-right: 18px; vertical-align: 0; }
+.reveal .a-caveats ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.reveal .a-caveats li {
+  margin: 0;
+  border-left: 8px solid $red-bright;
+  padding: 4px 0 4px 28px;
+  font-size: 30px;
+  line-height: 1.35;
+  color: $gray-1;
+}
+.reveal .a-caveats li strong { font-size: 36px; color: $ink; }
+.reveal .a-advice { font-size: 34px; margin-top: 28px !important; }
+
+/* Slide 26: model families */
+.reveal .a-t26 table { font-size: 32px; }
+.reveal .a-t26 th { font-size: 30px; padding: 10px 20px; vertical-align: middle; line-height: 1.15; }
+.reveal .a-t26 th img { width: 40px; height: 40px; margin-right: 10px; vertical-align: middle; }
+.reveal .a-t26 th > span { display: inline-block; vertical-align: middle; }
+.reveal .a-t26 th .sub { display: block; font-size: 26px; color: $gray-1; font-weight: 600; }
+.reveal .a-t26 td { padding: 14px 20px; vertical-align: middle; font-weight: 400; line-height: 1.5; }
+.reveal .a-t26 td:first-child { font-weight: 700; line-height: 1.3; }
+.reveal .a-t26 td .sub { display: block; font-size: 24px; font-weight: 400; color: $gray-2; line-height: 1.3; }
+.reveal .a-t26 td:first-child .sub { font-size: 26px; }
+.reveal .a-t26 td:last-child { background: $pink; }
+
+/* Slide 27: API vs subscription */
+.reveal .cards.a-pay { margin-top: 44px !important; }
+.reveal .cards.a-pay .card {
+  border: 1px solid #e6e6e6;
+  border-radius: 16px;
+  padding: 36px 40px;
+  font-size: 32px;
+  color: $ink;
+}
+.reveal .cards.a-pay .card > * + * { margin-top: 20px; }
+.reveal .cards.a-pay .title { font-size: 51px; margin-bottom: 24px; }
+.reveal .cards.a-pay .title .icon { font-size: 40px; margin-right: 16px; }
+.reveal .note.a-cost { padding: 28px 40px; margin-top: 44px !important; }
+.reveal .note.a-cost p { display: flex; align-items: center; gap: 40px; }
+.reveal .a-stat { font-size: 28px; color: $gray-3; line-height: 1.3; }
+.reveal .a-num { display: block; font-size: 74px; font-weight: 700; color: #fff; line-height: 1.1; }
+.reveal .a-num.a-hot { color: #ff5a5f; }
+.reveal .a-mid { font-size: 34px; font-weight: 700; color: #fff; }
+.reveal .a-sep { border-left: 2px solid #4c4c4c; padding-left: 40px; }
+.reveal .a-aside { flex: 1 1 0; text-align: right; font-size: 26px; color: $gray-3; line-height: 1.3; }
+
+/* Slide 28: subscription prices */
+.reveal .a-t28 table { font-size: 29px; }
+.reveal .a-t28 th { font-size: 25px; padding: 12px 20px; }
+.reveal .a-t28 td { padding: 16px 20px; vertical-align: middle; font-weight: 400 !important; }
+.reveal .a-t28 td img { width: 44px; height: 44px; margin-right: 12px; vertical-align: middle; }
+.reveal .a-t28 td > span { display: inline-block; vertical-align: middle; }
+.reveal .a-t28 td .sub { display: block; font-size: 25px; color: $gray-2; }
+.reveal .a-footnote { text-align: right; font-size: 29px; margin-top: 16px !important; }
+.reveal .slides section .a-footnote p { text-align: right; }
+
+/* Slide 29: icon before the title */
+.reveal .slides > section:has(.a-title-icon) h2 { padding-left: 104px; }
+
+/* Slide 30: tokens */
+.reveal .tokens.a-tokens p { display: flex; gap: 8px; font-size: 55px; line-height: 1.3; }
+.reveal .tokens.a-tokens .tok { padding: 2px 8px; border-radius: 4px; }
+.reveal .tokens.a-tokens { margin-top: 40px !important; }
+.reveal .a-tokens-caption { font-size: 30px; color: $gray-2; margin-top: 8px !important; }
+.reveal .cards.a-io { margin-top: 44px !important; width: 1680px; }
+.reveal .cards.a-io .card { border: 1px solid #e6e6e6; padding: 24px 36px; font-size: 33px; color: $gray-1; }
+.reveal .cards.a-io .title { font-size: 45px; font-weight: 600; margin-bottom: 14px; }
+.reveal .cards.a-io .a-out .title { color: $red; }
+
+/* Slide 31: price per model with bars */
+.reveal .a-t31 table { font-size: 30px; }
+.reveal .a-t31 th { font-size: 30px; padding: 6px 20px; }
+.reveal .a-t31 th:nth-child(2), .reveal .a-t31 th:nth-child(3) { text-align: right; }
+.reveal .a-t31 td { padding: 2px 20px; vertical-align: middle; }
+.reveal .a-t31 td:not(:first-child) { font-weight: 400; }
+.reveal .a-t31 td:first-child { font-weight: 600; }
+.reveal .a-bar {
+  display: block;
+  width: calc(var(--w) * 0.95);
+  min-width: 4px;
+  height: 14px;
+  background: $ink;
+}
+
+/* Slides whose original header was scaled down */
+.reveal .slides > section:has(.a-items) .kicker { font-size: 30.3px; }
+.reveal .slides > section:has(.a-items) h2 { font-size: 67.7px; margin-top: 58px; }
+.reveal .slides > section:has(.a-t22) .kicker { font-size: 28.9px; }
+.reveal .slides > section:has(.a-t22) h2 { font-size: 63.9px; margin-top: 56px; }
+.reveal .a-t24 td { padding: 16px 20px; }
+.reveal .a-faces li .icon { font-size: 36px; }
+.reveal .cards.a-pay .title { font-weight: 400; }
+.reveal .note.a-cost { padding: 36px 40px; }
+.reveal .a-t28 td { padding: 10px 20px; }
+.reveal .a-footnote { margin-top: 30px !important; }
+.reveal .tokens.a-tokens p { gap: 10px; }
+.reveal .tokens.a-tokens .tok { padding: 4px 10px; }
+.reveal .tokens.a-tokens { margin-top: 56px !important; }
+.reveal .a-tokens-caption { margin-top: 14px !important; }
+.reveal .cards.a-io { margin-top: 64px !important; }
+.reveal .a-t31 td { padding: 5px 20px; }
+.reveal .cards.a-io { margin-top: 76px !important; margin-left: 6px; }
+
+/* ------------------------------------------------------------------------
+   Slide-specific rules (b-)
+   ------------------------------------------------------------------------ */
+
+/* ---- Slide 32: weekly usage chart ---- */
+
+.reveal .slides > section:has(.b-week) > ul { margin-top: 24px; }
+.reveal .slides > section:has(.b-week) > ul li { margin-top: 0; line-height: 1.35; font-size: 38.5px; }
+.reveal .slides > section > ul + .b-week { margin-top: 24px; }
+.reveal .b-week {
+  display: grid;
+  grid-template-columns: 218px repeat(7, 1fr);
+  align-items: center;
+  row-gap: 14px;
+}
+.reveal .b-week > p { display: contents; }
+.reveal .b-day {
+  font-family: $font-family-monospace;
+  font-size: 28px;
+  color: $gray-2;
+  text-align: center;
+}
+.reveal .b-rowlabel { font-size: 28px; font-weight: 700; line-height: 1.3; color: $ink; }
+.reveal .b-rowlabel.red { color: $red; }
+.reveal .b-cell { display: flex; justify-content: center; gap: 12px; }
+.reveal .b-w {
+  display: inline-block;
+  width: 84px;
+  height: 56px;
+  border-radius: 6px;
+  background: $ink;
+}
+.reveal .b-w.b-half {
+  border: 3px solid $ink;
+  background: linear-gradient(90deg, $ink 50%, #fff 50%);
+}
+.reveal .b-stop {
+  grid-column: span 2;
+  border: 2px dashed $gray-2;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 26px;
+  line-height: 1.25;
+  color: $gray-2;
+  margin-left: -40px;
+}
+.reveal .b-bar {
+  grid-column: 2 / -1;
+  height: 52px;
+  margin-top: 40px;
+  border-radius: 4px;
+  background: $surface-2;
+  overflow: hidden;
+}
+.reveal .b-week .b-rowlabel.red { margin-top: 40px; }
+.reveal .b-fill { display: block; width: 61%; height: 100%; background: $red-bright; }
+.reveal .b-cap {
+  grid-column: 2 / -1;
+  font-size: 28px;
+  font-weight: 700;
+  color: $red;
+  padding-left: 46%;
+}
+.reveal .b-facts .chip { font-weight: 400; font-size: 28px; padding: 24px; }
+.reveal .b-facts .chip img { width: 40px; height: 40px; }
+.reveal .b-facts { bottom: 158px; }
+
+/* ---- Slide 34: free accounts ---- */
+.reveal .cards.b-free { gap: 24px; }
+.reveal .b-free .card {
+  min-height: 290px;
+  border: 1px solid #e6e6e6;
+  padding: 28px;
+  font-size: 30px;
+  color: $gray-1;
+}
+.reveal .b-free .title { font-size: 35px; margin-top: 18px; }
+.reveal .b-logo { width: 56px; height: 56px; }
+.reveal .b-off .b-logo { opacity: 0.35; }
+.reveal .b-off .title { color: $gray-2; }
+.reveal .b-off strong { color: $red; }
+.reveal .b-x {
+  display: inline-block;
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin-left: 50px;
+  vertical-align: -12px;
+}
+.reveal .b-x::before, .reveal .b-x::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: $red-bright;
+  transform: rotate(45deg);
+}
+.reveal .b-x::after { transform: rotate(-45deg); }
+.reveal .note.b-price {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 20px 32px;
+  font-size: 33px;
+  line-height: 1.35;
+}
+.reveal .note.b-price > * + * { margin-top: 0; }
+.reveal .b-big { font-size: 83px; font-weight: 700; white-space: nowrap; line-height: 1.2; }
+.reveal .slides > section > .cards.b-free + .b-price { margin-top: 42px; }
+
+/* ---- Slide 35: running models locally ---- */
+.reveal .slides > section > .b-lead-tight { margin-top: 12px; font-size: 40px; }
+.reveal .b-local { margin-top: 24px !important; }
+.reveal .b-local table { font-size: 32px; }
+.reveal .b-local table th { font-size: 30px; }
+.reveal .b-local table td { vertical-align: middle; padding: 10px 20px; }
+.reveal .b-local table td .muted { font-size: 26px; font-weight: 400; line-height: 1.3; }
+.reveal .b-device { display: inline-flex; align-items: center; gap: 22px; font-weight: 700; }
+.reveal .b-device img { width: 52px !important; height: 40px !important; object-fit: contain; }
+.reveal .b-dot { font-weight: 700; }
+.reveal .b-dot::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2e8b3a;
+  margin-right: 14px;
+}
+.reveal .b-dot.b-slow::before { background: #f29900; }
+.reveal .note.b-versus { padding: 20px 32px; font-size: 26px; color: #bfbfbf; margin-top: 28px; }
+.reveal .note.b-versus p:first-child { font-size: 32px; color: #fff; }
+.reveal .note.b-versus p:first-child strong:first-child { font-size: 30px; color: #d9d9d9; margin-right: 22px; }
+.reveal .note.b-versus .icon { margin: 0 10px 0 22px; }
+
+/* ---- Slide 37: options table ---- */
+.reveal .b-options table { font-size: 31px; }
+.reveal .b-options table td { vertical-align: middle; padding: 12px 20px; }
+.reveal .b-options table td:first-child { font-weight: 700; font-size: 34px; }
+.reveal .b-options tr:has(.b-badge) td { background: $pink; }
+.reveal .b-opt { display: inline-flex; align-items: center; gap: 20px; }
+.reveal .b-opt img { width: 52px !important; height: 52px !important; }
+.reveal .b-opt > span { display: flex; flex-direction: column; align-items: flex-start; }
+.reveal .b-opt .b-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: $ink;
+  color: #fff;
+  font-size: 29px;
+  line-height: 1.4;
+}
+
+/* ---- Slides 38–41: installing the VS Code extensions ---- */
+.reveal .slides > section:has(.b-title-icon) h2 { padding-left: 102px; }
+.reveal .b-title-icon { object-fit: contain; }
+.reveal .slides > section > .b-setup { margin-top: 28px; }
+.reveal .b-setup {
+  display: grid;
+  grid-template-columns: 540px 1fr;
+  gap: 32px;
+  height: 604px;
+}
+.reveal .b-needs {
+  background: #fff;
+  border-top: 6px solid $red-bright;
+  padding: 26px 32px;
+  font-size: 34px;
+  line-height: 1.35;
+}
+.reveal .b-needs > p + p { margin-top: 12px; }
+.reveal .b-needs .icon { color: $red; font-size: 24px; margin-right: 14px; }
+.reveal .b-needs-title { font-size: 30px; font-weight: 700; color: $red; }
+.reveal .b-needs > p:first-child { margin-bottom: 18px; }
+.reveal .b-steps { background: #fff; padding: 34px 40px; }
+.reveal .b-step { position: relative; padding-left: 80px; font-size: 33px; color: $gray-1; }
+.reveal .b-step + .b-step { margin-top: 48px; }
+.reveal .b-step > p + p { margin-top: 12px; }
+.reveal .b-num {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: $red-bright;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 64px;
+  text-align: center;
+}
+.reveal .b-step-title { font-size: 40px; font-weight: 700; color: $ink; line-height: 1.3; }
+.reveal .b-step strong { color: $ink; }
+.reveal .b-ico {
+  width: 60px !important;
+  height: 60px !important;
+  padding: 6px;
+  margin-right: 18px;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  background: #fafafa;
+  object-fit: contain;
+}
+.reveal .b-step > p:last-child:has(.b-search) { display: flex; gap: 20px; margin-top: 18px; }
+.reveal .b-search {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border: 3px solid $red-bright;
+  border-radius: 6px;
+  padding: 8px 18px;
+  background: #fff;
+  font-size: 31px;
+  color: $gray-2;
+}
+.reveal .b-search strong { font-size: 37px; color: $ink; }
+.reveal .b-search .icon { color: $gray-2; font-size: 28px; }
+.reveal .b-install {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 22px;
+  border-radius: 6px;
+  background: $red-bright;
+  color: #fff;
+  font-size: 33px;
+  font-weight: 700;
+}
+.reveal .b-paid {
+  position: absolute;
+  left: 1004px;
+  top: 172px;
+  padding: 2px 20px;
+  border-radius: 999px;
+  background: $ink;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+}
+.reveal .slides > section > .b-paid + * { margin-top: 28px; }
+
+/* Slide 40 (OpenCode) */
+.reveal .slides > section > .b-needs-row { margin-top: 18px; font-size: 30px; }
+.reveal .b-needs-row strong { color: $red; margin-right: 12px; }
+.reveal .b-needs-row .icon { color: $red; font-size: 24px; margin: 0 10px 0 22px; }
+.reveal .slides > section > .b-oc { margin-top: 20px; }
+.reveal .b-oc { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; height: 560px; }
+.reveal .b-oc-col { background: #fff; border-top: 6px solid $red-bright; padding: 20px 30px; }
+.reveal .b-oc-title { font-size: 32px; font-weight: 700; color: $red; }
+.reveal .b-oc-title .icon { font-size: 26px; margin-right: 8px; }
+.reveal .b-ocstep { position: relative; padding-left: 70px; margin-top: 14px; font-size: 31px; }
+.reveal .b-ocstep .b-num { width: 48px; height: 48px; line-height: 48px; font-size: 30px; }
+.reveal .b-ocstep > p + p { margin-top: 6px; }
+.reveal code.b-cmd {
+  display: inline-block;
+  background: $ink;
+  color: #fff;
+  border-radius: 4px;
+  padding: 4px 12px;
+  font-size: 28px;
+  line-height: 1.3;
+}
+.reveal .b-ocstep > p > code.b-cmd:only-child { display: block; }
+.reveal code.b-cmd.b-light { background: #fff; color: $ink; border: 2px solid $ink; }
+.reveal .b-ocstep .b-search { display: inline-flex; width: 620px; padding: 4px 16px; vertical-align: middle; }
+.reveal .b-ocstep .b-search strong { font-size: 29px; }
+.reveal .b-ocstep .b-ico { width: 48px !important; height: 48px !important; margin-right: 10px; }
+.reveal .b-hint { font-size: 26px; color: $gray-1; }
+
+/* ---- Slide 42: prompt checklist ---- */
+.reveal .cards.b-prompt { gap: 26px; }
+.reveal .b-prompt .card { min-height: 230px; padding: 28px; font-size: 30px; color: $gray-1; }
+.reveal .b-prompt .card .icon { font-size: 32px; color: $ink; }
+.reveal .b-prompt .card .title { font-size: 35px; }
+
+/* ---- Slide 43: assignment ---- */
+.reveal .b-time {
+  position: absolute;
+  right: 128px;
+  top: 160px;
+  padding: 6px 30px;
+  border-radius: 999px;
+  background: $ink;
+  color: #fff;
+  font-size: 41px;
+  font-weight: 700;
+}
+.reveal .b-time .icon { color: #ff5a5f; font-size: 30px; margin-right: 10px; }
+.reveal .slides > section > .b-time + .b-task { margin-top: 44px; }
+.reveal .b-task { display: grid; grid-template-columns: 1080px 1fr; gap: 44px; align-items: start; }
+.reveal .b-request {
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px 44px;
+  min-height: 570px;
+  font-size: 46px;
+  line-height: 1.45;
+}
+.reveal .b-request .label { font-size: 35px; margin-bottom: 20px; }
+.reveal .b-checks { font-size: 38px; line-height: 1.35; }
+.reveal .b-checks > p { position: relative; padding-left: 52px; }
+.reveal .b-checks > p + p { margin-top: 24px; }
+.reveal .b-checks .icon { position: absolute; left: 0; top: 0.2em; font-size: 30px; color: $gray-1; }
+.reveal .b-checks .icon.red { color: $red; }
+
+/* ---- Slide 45: context ---- */
+.reveal .slides > section > .b-context { margin-top: 44px; }
+.reveal .b-context { display: grid; grid-template-columns: 718px 1fr; gap: 82px; }
+.reveal .b-ctx-box {
+  background: $surface;
+  border: 2px solid #e2e2e2;
+  border-radius: 12px;
+  padding: 20px 24px 24px;
+}
+.reveal .b-ctx-box > p + p { margin-top: 12px; }
+.reveal .b-ctx-label { font-family: $font-family-monospace; font-size: 35px; color: $red; }
+.reveal .b-ctx {
+  display: block;
+  padding: 14px 24px;
+  border-radius: 6px;
+  font-size: 41px;
+  line-height: 1.35;
+}
+.reveal .b-ctx-1 { background: $ink; color: #fff; }
+.reveal .b-ctx-2 { background: #f2b3b6; }
+.reveal .b-ctx-3 { background: $pink-token; }
+.reveal .b-ctx-4 { background: $surface-2; }
+.reveal .b-ctx-text { font-size: 45px; line-height: 1.4; color: $gray-1; }
+.reveal .b-ctx-main { font-size: 52px; color: $ink; }
+.reveal .b-ctx-text > * + * { margin-top: 36px; }
+.reveal .note.b-ctx-note { font-size: 46px; color: #fff; padding: 24px 40px; position: relative; padding-left: 96px; }
+.reveal .note.b-ctx-note .icon { position: absolute; left: 36px; top: 34px; font-size: 36px; }
+
+/* ---- Slide 46: memory between sessions ---- */
+.reveal .slides > section > .b-mem { margin-top: 40px; }
+.reveal .b-mem {
+  display: grid;
+  grid-template-columns: 400px 1fr 450px 1fr 400px;
+  align-items: stretch;
+  height: 300px;
+}
+.reveal .b-mem-day {
+  background: $surface;
+  border-top: 6px solid $red-bright;
+  padding: 26px 32px;
+  font-size: 31px;
+  line-height: 1.35;
+  color: $gray-1;
+}
+.reveal .b-mem-day .label, .reveal .b-mem-disk .label { font-size: 26px; }
+.reveal .b-mem-day .title, .reveal .b-mem-disk .title { font-size: 38px; margin: 10px 0 18px; }
+.reveal .b-mem-disk {
+  background: $ink;
+  border-radius: 12px;
+  padding: 26px 32px;
+  font-size: 30px;
+  line-height: 1.35;
+  color: #fff;
+}
+.reveal .b-mem-disk .label { color: #ff8a8a; }
+.reveal .b-mem-disk .title { color: #fff; }
+.reveal .b-mem-arrow {
+  align-self: center;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $red;
+  padding: 0 24px;
+}
+.reveal .slides section .b-mem-arrow p { text-align: center; }
+.reveal .b-mem-arrow img { display: block; width: 150px; height: 30px; margin: 8px auto 0; }
+.reveal .b-mem-input {
+  display: flex;
+  border: 2px solid $ink;
+  font-size: 22px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.reveal .b-mem-tag { background: $ink; color: #fff; font-weight: 700; padding: 0 16px; }
+.reveal .b-mem-prompt { color: $gray-2; padding: 0 12px; }
+.reveal .b-mem-day > p:last-child { font-size: 28px; }
+.reveal .slides > section > .b-mem-agents { margin-top: 30px; }
+.reveal .b-mem-agents {
+  background: #fff;
+  border: 2px solid #e2e2e2;
+  border-radius: 12px;
+  padding: 18px 32px 22px;
+}
+.reveal .b-mem-q { font-size: 28px; font-weight: 700; color: $red; }
+.reveal .b-mem-agents .chips { margin-top: 12px; display: grid; grid-template-columns: repeat(4, 1fr); }
+.reveal .b-mem-agents .chip { font-size: 28px; gap: 16px; align-items: center; }
+.reveal .b-mem-agents .chip img { width: 44px; height: 44px; }
+.reveal .b-mem-agents .chip .sub { font-size: 26px; color: $ink; }
+
+/* Tweaks after comparison */
+.reveal .b-setup { height: 640px; }
+.reveal .b-needs .icon { font-size: 26px; }
+.reveal .b-step > p:has(.b-ico) { display: flex; align-items: center; }
+.reveal .b-ocstep > p:has(.b-ico) { display: flex; align-items: center; }
+.reveal .b-ocstep .b-search { flex: 1; width: auto; }
+.reveal .b-request { min-height: 650px; }
+.reveal .b-task { grid-template-columns: 1060px 1fr; gap: 28px; }
+
+/* ------------------------------------------------------------------------
+   Slide-specific rules (c-)
+   ------------------------------------------------------------------------ */
+/* ------------------------------------------------------------------------
+   Helper C components (slides 47–60)
+   ------------------------------------------------------------------------ */
+
+/* Card variants: soft grey with thin border, pink with red outline,
+   white with red outline. */
+.reveal .card.c-soft {
+  background: $surface;
+  border: 1px solid $gray-line;
+  border-radius: 20px;
+  padding: 26px 30px;
+}
+.reveal .card.c-hot {
+  background: $pink;
+  border: 2px solid $red-bright;
+  border-radius: 20px;
+  padding: 26px 30px;
+}
+.reveal .card.c-whitehot {
+  background: #fff;
+  border: 2px solid $red-bright;
+  border-radius: 20px;
+  padding: 26px 30px;
+}
+.reveal .card .label + .title { margin-top: 14px; }
+
+/* Thin separator above the lower part of a card. */
+.reveal .c-divide {
+  border-top: 2px solid $gray-line;
+  padding-top: 14px;
+}
+.reveal .c-divide > * + * { margin-top: 10px; }
+
+/* Dark bar callout pinned at the bottom of many slides. */
+.reveal .note.dark.c-bar {
+  display: flex;
+  align-items: center;
+  border-radius: 20px;
+  padding: 18px 32px;
+  font-size: 29px;
+  color: #fff;
+}
+.reveal .note.dark.c-bar .icon { color: #ff5a5f; font-size: 1.3em; margin-right: 20px; }
+.reveal .note.dark.c-bar p { margin: 0; }
+
+/* Mono code panel built from line blocks, with coloured spans. */
+.reveal .c-code {
+  background: $ink;
+  border-radius: 24px;
+  padding: 28px 36px;
+  color: #d9d9d9;
+  font-family: $font-family-monospace;
+  font-size: 21px;
+  line-height: 1.45;
+}
+.reveal .c-code .line-block { margin: 0; white-space: nowrap; }
+.reveal .c-code .c-cap {
+  display: block;
+  font-family: $font-family-sans-serif;
+  font-size: 29px;
+  font-weight: 700;
+  color: #8c8c8c;
+  letter-spacing: 0.03em;
+  margin-bottom: 12px;
+}
+.reveal .c-h { color: #ff5a5f; }
+.reveal .c-g { color: #bfbfbf; }
+.reveal .c-dim { color: #8c8c8c; }
+
+/* Slide 47: capacity stats, effects */
+.reveal .c-cap-title { font-size: 30px; font-weight: 700; color: $red; line-height: 1.4; }
+.reveal .c-capacity > * + * { margin-top: 8px; }
+.reveal .c-stats { display: flex; border-top: 3px solid $red; }
+.reveal .c-stats > p { flex: 1 1 0; padding: 12px 24px; border-right: 1px solid $gray-line; }
+.reveal .c-stats > p:last-child { border-right: 0; }
+.reveal .c-stats span { display: block; }
+.reveal .c-k { font-size: 28px; font-weight: 600; line-height: 1.4; color: $gray-1; }
+.reveal .c-v { font-size: 44px; font-weight: 700; line-height: 1.1; color: $ink; }
+.reveal .c-s { font-size: 24px; line-height: 1.4; color: $gray-2; }
+.reveal .c-effects .card.c-soft { border-radius: 24px; padding: 20px 32px; }
+.reveal .c-effects .title { font-size: 46px; font-weight: 600; line-height: 1.4; display: flex; align-items: center; gap: 16px; }
+.reveal .c-effects .card > p:not(:first-child) { font-size: 31px; line-height: 1.3; color: $gray-1; margin-top: 10px; }
+.reveal .c-up, .reveal .c-down {
+  display: inline-block;
+  width: 36px;
+  height: 54px;
+  background: $red-bright;
+  clip-path: polygon(30% 100%, 30% 40%, 10% 40%, 50% 0, 90% 40%, 70% 40%, 70% 100%);
+}
+.reveal .c-down { background: $ink; transform: rotate(180deg); }
+.reveal .note.dark.c-bar.c-lg { font-size: 34px; }
+
+/* Slide 48: numbered habit rows */
+.reveal .c-rows ol { display: block; list-style: none; padding: 0; margin: 0; counter-reset: c-row; }
+.reveal .c-rows li {
+  counter-increment: c-row;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 0;
+  background: $surface;
+  border: 1px solid $gray-line;
+  border-radius: 18px;
+  padding: 22px 32px;
+  font-size: 38px;
+  line-height: 1.3;
+}
+.reveal .c-rows li + li { margin-top: 16px; }
+.reveal .c-rows li::before {
+  content: counter(c-row);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  color: $red;
+  width: 28px;
+}
+.reveal .c-rows li > :is(.c-meter, .icon) { margin-left: auto; }
+.reveal .c-rows li .icon { font-size: 34px; color: $ink; }
+.reveal .c-meter {
+  display: inline-block;
+  width: 220px;
+  height: 24px;
+  border-radius: 12px;
+  background: $surface-2;
+  overflow: hidden;
+}
+.reveal .c-meter .c-meter-fill {
+  display: block;
+  width: 150px;
+  height: 24px;
+  border-radius: 12px;
+  background: $red-bright;
+}
+.reveal code.c-cmd {
+  display: inline-block;
+  background: $ink;
+  color: #fff;
+  border-radius: 8px;
+  padding: 2px 14px;
+  font-size: 31px;
+  line-height: 1.4;
+}
+
+/* Slide 49: AGENTS.md */
+.reveal .c-big-bullets ul { padding-left: 1em; }
+.reveal .c-big-bullets li { font-size: 46px; line-height: 1.35; color: $gray-1; margin: 0; }
+.reveal .c-big-bullets.c-xl li { font-size: 49px; }
+.reveal .c-big-bullets.c-xl { max-width: 1560px; }
+.reveal .c-two { display: grid; grid-template-columns: 870px 1fr; gap: 48px; align-items: start; }
+.reveal .c-two > div > * + * { margin-top: 20px; }
+.reveal .c-two .card.c-soft { padding: 18px 28px; font-size: 31px; color: $gray-1; }
+.reveal .c-two .card.c-soft .title { font-size: 34px; margin-bottom: 12px; }
+.reveal .c-init { font-size: 31px; display: flex; align-items: center; gap: 16px; }
+.reveal .c-small-note { font-size: 31px; color: $gray-2; }
+.reveal .c-agents-md { padding: 28px 36px; }
+
+/* Slide 50: with / without AGENTS.md */
+.reveal .c-compare .card.c-soft { border-radius: 24px; padding: 32px 36px; font-size: 28px; color: $ink; }
+.reveal .c-compare .card > * + * { margin-top: 18px; }
+.reveal .c-compare .title { font-size: 40px; }
+.reveal .c-compare .card:first-child .title { color: $red; }
+.reveal .c-squares { display: flex; gap: 8px; }
+.reveal .c-sq { display: inline-block; width: 40px; height: 48px; border-radius: 6px; background: #f2b3b6; }
+.reveal .c-sq.c-black { background: $ink; }
+.reveal .c-sq.c-grey { background: $gray-3; }
+.reveal .c-compare .c-squares > p { display: contents; }
+
+/* Slide 51: skill loading */
+.reveal .c-skillrow { display: grid; grid-template-columns: 440px 1fr; gap: 48px; align-items: stretch; margin-top: 48px; }
+.reveal .c-skillrow .c-code { border-radius: 18px; padding: 28px 32px; font-size: 25px; display: flex; flex-direction: column; justify-content: center; }
+.reveal .c-skillrow .c-code .c-cap { font-size: 28px; }
+.reveal .c-skillflow { border-left: 2px solid $gray-line; padding-left: 48px; gap: 92px; color: $ink; }
+.reveal .c-skillflow > .box + .box::before { left: -82px; width: 64px; height: 22px; }
+.reveal .c-skillflow > .box { border-radius: 18px; padding: 26px 28px; font-size: 35px; line-height: 1.3; }
+.reveal .c-skillflow .step { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+
+/* Slide 52: SKILL.md file */
+.reveal .c-skillmd { display: grid; grid-template-columns: 1020px 1fr; gap: 28px; align-items: start; }
+.reveal .c-file {
+  background: $ink;
+  border-radius: 24px;
+  overflow: hidden;
+  font-family: $font-family-monospace;
+  font-size: 25px;
+  line-height: 1.45;
+}
+.reveal .c-file > p:first-child {
+  font-family: $font-family-sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #8c8c8c;
+  padding: 16px 32px 12px;
+}
+.reveal .c-file .line-block { margin: 0; white-space: nowrap; }
+.reveal .c-front { background: #2a2a2a; border-left: 10px solid $red-bright; padding: 12px 32px; color: #fff; }
+.reveal .c-body { border-left: 10px solid #8c8c8c; padding: 16px 32px 24px; color: #d9d9d9; }
+.reveal .c-side > * + * { margin-top: 20px; }
+.reveal .c-sidecard { border-left: 10px solid #8c8c8c; border-radius: 12px; padding: 20px 28px; background: $surface; font-size: 30px; line-height: 1.35; color: $gray-1; }
+.reveal .c-sidecard > * + * { margin-top: 8px; }
+.reveal .c-sidecard.c-red { background: $pink; border-left-color: $red-bright; }
+.reveal .c-sidecard.c-dark { background: $ink; border-left: 0; padding: 20px 28px; color: #fff; font-size: 28px; }
+.reveal .c-sidecard.c-dark .title { color: #ff5a5f; font-size: 30px; }
+
+/* Slide 53: origin of skills */
+.reveal .c-origins { display: grid; grid-template-columns: 560px 1fr; gap: 20px; }
+.reveal .c-origins .card { padding: 28px 32px; font-size: 30px; color: $gray-1; }
+.reveal .c-origins .card > * + * { margin-top: 14px; }
+.reveal .c-origins .title { font-size: 40px; }
+.reveal .c-origins .label { font-size: 26px; }
+.reveal .c-mono { display: block; font-family: $font-family-monospace; font-size: 28px; font-weight: 700; color: $ink; }
+.reveal .c-origins .c-repo { font-size: 27px; line-height: 1.3; }
+.reveal .c-origins .c-repo + .c-repo { margin-top: 10px; }
+
+/* Slide 54: screenshot that fills its box */
+.reveal .slides > section.shot img.absolute.c-cover { object-fit: cover; }
+
+/* Slide 55: install skills */
+.reveal .c-install .card { padding: 26px 28px; font-size: 29px; color: $gray-1; }
+.reveal .c-install .card > * + * { margin-top: 14px; }
+.reveal .c-install .c-head span { display: block; }
+.reveal .c-num { font-family: $font-family-monospace; font-size: 28px; font-weight: 700; color: $red; }
+.reveal .c-install .title { font-size: 38px; margin-top: 4px; }
+.reveal .c-sub { font-size: 28px; color: $gray-1; margin-top: 4px; }
+.reveal .c-install .label { margin-bottom: 6px; }
+.reveal code.c-line {
+  display: block;
+  background: $ink;
+  color: #fff;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 25px;
+  line-height: 1.4;
+  white-space: pre;
+}
+
+/* Slide 56: MCP cards, logo before the title */
+.reveal .slides > section:has(.c-title-logo) h2 { padding-left: 104px; }
+.reveal .c-mcp .card { font-size: 30px; color: $gray-1; }
+.reveal .c-mcp .card > * + * { margin-top: 14px; }
+.reveal .c-mcp .title { font-size: 40px; }
+.reveal .c-mcp .c-divide p { font-size: 28px; color: $ink; display: flex; align-items: center; gap: 14px; }
+.reveal .c-mcp .c-divide .icon { font-size: 30px; width: 40px; }
+.reveal .c-mcp .c-divide img { width: 40px; height: 40px; }
+
+/* Slide 57: MCP vs other interfaces */
+.reveal .c-vs table { font-size: 30px; }
+.reveal .c-vs th { font-size: 28px; }
+.reveal .c-vs td { padding: 14px 20px; }
+.reveal .c-vs td:first-child { font-weight: 700; }
+.reveal .c-vs td code { font-size: 26px; color: $ink; }
+.reveal .c-vs tr:last-child td { background: $pink; }
+
+/* Slide 58: search, install, run */
+.reveal .c-mcpgrid { display: grid; grid-template-columns: 600px 1fr; gap: 24px; align-items: stretch; }
+.reveal .c-mcpgrid .card { padding: 22px 30px; font-size: 27px; color: $gray-1; line-height: 1.3; }
+.reveal .c-mcpgrid .card > * + * { margin-top: 8px; }
+.reveal .c-mcpgrid .c-run { grid-column: 1 / -1; padding: 18px 30px; }
+.reveal .c-link a { font-family: $font-family-monospace; font-size: 26px; font-weight: 700; color: $red; }
+.reveal .c-link { display: block; }
+.reveal .c-mcpgrid .card a { color: $red; }
+.reveal .c-where strong { font-size: 30px; color: $ink; }
+.reveal .c-howrows > p {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid $gray-line;
+  font-size: 28px;
+  color: $ink;
+  margin: 0;
+}
+.reveal .c-howrows .chip { font-size: 29px; }
+.reveal .c-howrows .chip img { width: 40px; height: 40px; }
+.reveal .c-howrows code { font-size: 25px; color: $ink; }
+.reveal .c-runcols { display: grid; grid-template-columns: 1fr 1fr; }
+.reveal .c-runcols > div + div { border-left: 2px solid $gray-line; padding-left: 20px; }
+.reveal .c-runcols p { font-size: 27px; color: $gray-1; line-height: 1.4; }
+.reveal .c-runcols p:first-child { margin-bottom: 4px; }
+.reveal .c-runcols strong { font-size: 32px; color: $ink; margin-right: 8px; }
+.reveal .c-runcols .icon { color: $red; margin-right: 10px; }
+
+/* Slide 59: AGENTS.md, skills and MCPs */
+.reveal .c-pieces .c-piece {
+  background: $ink;
+  border-radius: 20px;
+  padding: 28px 32px;
+  font-size: 31px;
+  color: $gray-3;
+  line-height: 1.4;
+}
+.reveal .c-pieces .c-piece > * + * { margin-top: 10px; }
+.reveal .c-pieces .c-big { font-family: $font-family-monospace; font-size: 40px; font-weight: 700; color: #ff5a5f; }
+
+/* Slide 60: configuration paths */
+.reveal .c-paths th { font-size: 30px; padding: 14px 20px; }
+.reveal .c-paths td { padding: 24px 20px; vertical-align: middle; }
+.reveal .c-paths td:first-child { font-size: 32px; font-weight: 700; white-space: nowrap; }
+.reveal .c-paths td:first-child img { margin-right: 14px; vertical-align: -8px; }
+.reveal .c-paths td a { font-family: $font-family-monospace; font-size: 26px; color: $red; }
+.reveal .c-paths .c-also { display: block; font-size: 26px; color: $gray-2; margin-top: 4px; }
+.reveal .cards.c-pieces.bottom > * + * { margin-top: 0; }
+.reveal .c-paths .c-also { white-space: nowrap; }
+
+/* ------------------------------------------------------------------------
+   Slide-specific rules (d-)
+   ------------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------------
+   Part D: slides 62–79 (práctica 2, vibe coding vs spec-driven, futuro)
+   ------------------------------------------------------------------------ */
+
+/* Lead sizes used by these slides. */
+.reveal .lead.d-lead-34 { font-size: 34px; }
+.reveal .lead.d-lead-38 { font-size: 38px; }
+.reveal .lead.d-lead-40 { font-size: 40px; }
+.reveal .lead.d-lead-42 { font-size: 42px; }
+.reveal .lead.d-lead-43 { font-size: 43px; max-width: 1560px; }
+
+/* Pill at the right of the title ("20–25 min", "Node.js (LTS)"). */
+
+.reveal .d-badge {
+  position: absolute;
+  top: 164px;
+  right: 128px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  background: #fff;
+  border-radius: 999px;
+  padding: 11px 24px;
+  font-size: 30px;
+  line-height: 1.4;
+  color: $ink;
+}
+.reveal .d-badge img { width: 36px; height: 36px; }
+.reveal .d-badge.d-dark {
+  top: 160px;
+  background: $ink;
+  color: #fff;
+  font-size: 34px;
+  font-weight: 600;
+  padding: 12px 28px;
+}
+
+/* Slide 62: numbered white cards */
+.reveal .d-numcards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.reveal .d-numcards .card {
+  background: #fff;
+  border: 0;
+  border-radius: 20px;
+  padding: 26px;
+  font-size: 29px;
+  color: $ink;
+}
+.reveal .d-numcards .card > * + * { margin-top: 14px; }
+.reveal .d-num { font-size: 70px; font-weight: 600; line-height: 1; color: $red; }
+.reveal .d-hint { font-size: 31px; color: $gray-1; }
+.reveal .d-hint p { display: flex; align-items: center; gap: 16px; }
+.reveal .d-hint img { width: 48px; height: 48px; object-fit: contain; }
+.reveal .d-hint img.d-small { width: 40px; height: 40px; }
+
+/* File panels: code block with filename="..." inside ::: d-file */
+.reveal .d-file .code-with-filename {
+  background: #fff;
+  border: 2px solid $ink;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.reveal .d-file .code-with-filename-file {
+  background: $surface-2;
+  border-bottom: 1px solid $ink;
+  padding: 8px 20px;
+  margin: 0;
+}
+.reveal .d-file .code-with-filename-file pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  font-family: $font-family-monospace;
+  font-size: 22px;
+  line-height: 1.4;
+  color: $ink;
+}
+.reveal .d-file .code-with-filename-file pre strong { font-weight: 700; }
+.reveal .d-file div.sourceCode,
+.reveal .d-file pre code {
+  background: #fff !important;
+  color: $ink;
+  border-radius: 0;
+}
+.reveal .d-file pre code {
+  padding: 14px 20px;
+  font-size: 18px;
+  line-height: 1.38;
+}
+
+/* Slide 63: file + numbered steps */
+.reveal .d-split { display: grid; grid-template-columns: 1000px 1fr; gap: 40px; align-items: start; }
+.reveal .d-steps ol { list-style: none; padding: 0; counter-reset: dstep; }
+.reveal .d-steps li {
+  counter-increment: dstep;
+  position: relative;
+  padding-left: 58px;
+  font-size: 29px;
+  line-height: 1.35;
+  color: $ink;
+}
+.reveal .d-steps li + li { margin-top: 20px; }
+.reveal .d-steps li::before {
+  content: counter(dstep);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  color: $red;
+}
+.reveal .d-steps li > * + * { margin-top: 14px; }
+.reveal .d-split .d-steps { padding-top: 8px; }
+.reveal .d-split .d-steps li:has(.d-prompt) { padding-left: 58px; }
+.reveal .d-split .d-steps .d-prompt { margin-left: -58px; }
+
+.reveal .d-prompt {
+  background: #fff;
+  border-left: 6px solid $ink;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-family: $font-family-monospace;
+  font-size: 20px;
+  line-height: 1.4;
+  color: $ink;
+}
+
+/* Slides 64–65: label + command rows */
+.reveal .d-cmds {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 18px 24px;
+  align-items: center;
+}
+.reveal .d-cmds .chip { font-size: 30px; margin: 0; }
+.reveal .d-cmds .chip img { width: 36px; height: 36px; }
+.reveal .d-cmds code.cmd {
+  display: block;
+  font-size: 26px;
+  line-height: 1.35;
+  padding: 14px 20px;
+  border-radius: 10px;
+  white-space: pre;
+}
+.reveal .d-cmds.d-os { grid-template-columns: 200px 1fr; gap: 20px 24px; }
+.reveal .d-cmds.d-os > p { font-size: 30px; line-height: 1.4; }
+.reveal .d-cmds.d-os pre code {
+  font-size: 22px;
+  line-height: 1.4;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #fff;
+  white-space: pre;
+}
+.reveal .d-os-note { color: $gray-1; }
+
+.reveal .d-tips { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.reveal .d-tip {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px 28px;
+  font-size: 27px;
+  line-height: 1.35;
+  color: $ink;
+}
+.reveal .d-tip .icon { color: $red; margin-right: 8px; font-size: 0.8em; }
+.reveal .d-tips.d-tips-26 .d-tip { font-size: 26px; }
+
+/* Slide 66: four MCP configuration cards */
+.reveal .slides > section > .d-mcp { margin-top: 20px; }
+.reveal .d-mcp { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.reveal .d-mcp .d-tip { padding: 14px 22px; border-radius: 12px; font-size: 23px; color: $gray-1; }
+.reveal .d-mcp .d-tip > * + * { margin-top: 8px; }
+.reveal .d-mcp .chip { font-size: 28px; color: $ink; margin: 0; }
+.reveal .d-mcp .chip img { width: 34px; height: 34px; }
+.reveal .d-mcp .d-tip strong { color: $ink; }
+.reveal .d-mcp pre code {
+  font-size: 19px;
+  line-height: 1.38;
+  padding: 10px 14px;
+  border-radius: 8px;
+  white-space: pre;
+}
+.reveal .d-mcp .d-file .code-with-filename-file { padding: 4px 12px; }
+.reveal .d-mcp .d-file .code-with-filename-file pre { font-size: 19px; }
+.reveal .d-mcp .d-file pre code { font-size: 18px; padding: 8px 14px; border-radius: 0; }
+.reveal .d-mcp .d-file .code-with-filename { border-radius: 6px; border-width: 2px; }
+
+/* Slide 67: prompts + "¿Cómo sé que los usa?" */
+.reveal .d-split2 { display: grid; grid-template-columns: 1fr 518px; gap: 40px; align-items: start; }
+.reveal .d-split2 .d-steps li { padding-left: 50px; }
+.reveal .d-split2 .d-steps li + li { margin-top: 26px; }
+.reveal .d-split2 .d-steps li > * + * { margin-top: 10px; }
+.reveal .d-split2 .d-steps .d-prompt { font-size: 22px; border-left-width: 4px; border-radius: 6px; }
+.reveal .d-split2 .d-steps li > p { font-size: 24px; color: $gray-1; }
+.reveal .d-howto {
+  background: #fff;
+  border: 2px solid $red-bright;
+  border-radius: 12px;
+  padding: 22px 28px;
+  font-size: 25px;
+  line-height: 1.35;
+  color: $gray-1;
+}
+.reveal .d-howto .title { color: $red; font-size: 32px; margin-bottom: 18px; }
+.reveal .d-howto .title .icon { font-size: 0.8em; }
+.reveal .d-howto > * + * { margin-top: 8px; }
+.reveal .d-sub { display: block; font-size: 30px; font-weight: 700; color: $ink; }
+.reveal .d-howto p:has(> .d-sep) { border-top: 1px solid $gray-line; padding-top: 18px; margin-top: 18px; }
+
+/* Slides 69–70: flows of big boxes with a return arrow */
+.reveal .flow.d-flow3 { gap: 204px; }
+.reveal .flow.d-flow3 > .box,
+.reveal .flow.d-flow5 > .box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 10px;
+}
+.reveal .flow.d-flow3 > .box { min-height: 110px; font-size: 35px; }
+.reveal .flow.d-flow3 > .box + .box::before {
+  left: -204px;
+  width: 194px;
+  height: 2px;
+  background: $ink;
+}
+.reveal .flow.d-flow3 > .box + .box::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left: 12px solid $ink;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+}
+.reveal .loopback.d-loopback3 { margin: 0 209px !important; font-size: 31px; }
+.reveal .flow.d-flow5 > .box { min-height: 100px; font-size: 34px; }
+.reveal .loopback.d-loopback5 { font-size: 29px; }
+
+.reveal .cards.d-pros { gap: 18px; }
+.reveal .cards.d-pros.d-pros-wide { grid-auto-flow: row; grid-template-columns: 1fr 1.9fr; }
+.reveal .cards.d-pros .card {
+  border: 1px solid #e6e6e6;
+  padding: 24px 30px;
+  font-size: 31px;
+  color: $ink;
+}
+.reveal .cards.d-pros .card:nth-last-child(3),
+.reveal .cards.d-pros .card:nth-last-child(3) ~ .card { font-size: 29px; color: $gray-1; }
+.reveal .cards.d-pros .label { font-size: 26px; margin-bottom: 12px; }
+.reveal .label.d-label-ink { color: $ink; }
+.reveal .note.d-note-31 { font-size: 31px; color: #fff; padding: 22px 30px; }
+
+/* Slide 71: tools table, first three rows highlighted */
+.reveal .d-sdd table { font-size: 26px; }
+.reveal .d-sdd td { padding: 10px 16px; }
+.reveal .d-sdd th { padding: 10px 16px; }
+.reveal .d-sdd tbody tr:nth-child(-n + 3) td { background: $pink; }
+.reveal .d-sdd td:first-child { font-weight: 700; }
+.reveal .d-sdd td:first-child a { color: $ink; }
+.reveal .d-sdd td:last-child { color: $gray-1; }
+.reveal .d-legend { font-size: 26px; color: $gray-1; }
+.reveal .d-legend p::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 20px;
+  vertical-align: -4px;
+  background: $pink;
+  border: 1px solid #f4c9cb;
+}
+
+/* Slide 72: two approaches side by side */
+.reveal .d-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.reveal .d-col > p { margin: 0; }
+.reveal .d-col-label {
+  font-size: 29px;
+  border-bottom: 2px solid $red-bright;
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+}
+.reveal .d-ask {
+  display: block;
+  background: $surface;
+  border-radius: 10px;
+  padding: 16px 22px;
+  font-size: 36px;
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+.reveal .d-caption { display: block; font-size: 29px; line-height: 1.35; color: $gray-2; margin-top: 14px; }
+.reveal .d-spec {
+  background: $ink;
+  border: 2px solid $ink;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.reveal .d-spec > p { margin: 0; }
+.reveal .d-spec-name {
+  display: block;
+  background: $surface-2;
+  font-family: $font-family-monospace;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 6px 14px;
+}
+.reveal .d-spec .line-block {
+  font-family: $font-family-monospace;
+  font-size: 25px;
+  line-height: 1.45;
+  color: #d9d9d9;
+  padding: 14px 18px;
+  margin: 0;
+}
+.reveal .d-spec-h1 { color: #ff5a5f; }
+.reveal .d-spec-h2 { color: $gray-3; }
+
+/* Slide 74: timeline with events above and below the line */
+.reveal .d-history {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  grid-template-rows: auto 70px auto;
+  column-gap: 18px;
+}
+.reveal .d-history::before {
+  content: "";
+  grid-row: 2;
+  grid-column: 1 / -1;
+  align-self: center;
+  height: 4px;
+  background: linear-gradient(to right, $gray-3 0 42%, $ink 42%);
+}
+@for $i from 1 through 12 {
+  .reveal .d-history > .d-event:nth-child(#{$i}) {
+    grid-column: #{$i} / span 2;
+    grid-row: if($i % 2 == 1, 1, 3);
+    align-self: if($i % 2 == 1, end, start);
+  }
+}
+.reveal .d-event {
+  position: relative;
+  background: $surface;
+  border: 2px solid $surface;
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-height: 196px;
+  font-size: 23px;
+  line-height: 1.3;
+  color: $ink;
+}
+.reveal .d-event > * + * { margin-top: 8px; }
+.reveal .d-event.d-new { background: #fff; border-color: $ink; }
+.reveal .d-date {
+  font-family: $font-family-monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: $gray-2;
+}
+.reveal .d-event.d-new .d-date { color: $red; }
+.reveal .d-event img.d-ev-icon,
+.reveal .d-event .icon {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  font-size: 30px;
+  line-height: 34px;
+  object-fit: contain;
+}
+.reveal .d-event.d-key { background: $red-bright; border-color: $red-bright; color: #fff; font-size: 25px; }
+.reveal .d-event.d-key .d-date { color: #fff; }
+.reveal .d-key-label {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffe3e3;
+}
+/* connector + dot on the line */
+.reveal .d-event::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 35px;
+  background: $gray-2;
+}
+.reveal .d-event::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: $gray-2;
+}
+.reveal .d-event.d-new::before, .reveal .d-event.d-new::after { background: $red-bright; }
+.reveal .d-event.d-key::after { width: 22px; height: 22px; left: calc(50% - 11px); }
+@for $i from 1 through 12 {
+  @if $i % 2 == 1 {
+    .reveal .d-history > .d-event:nth-child(#{$i})::before { top: 100%; margin-top: 2px; }
+    .reveal .d-history > .d-event:nth-child(#{$i})::after { top: calc(100% + 30px); }
+  } @else {
+    .reveal .d-history > .d-event:nth-child(#{$i})::before { bottom: 100%; margin-bottom: 2px; }
+    .reveal .d-history > .d-event:nth-child(#{$i})::after { bottom: calc(100% + 30px); }
+  }
+}
+.reveal .d-history > .d-event.d-key:nth-child(10)::after { bottom: calc(100% + 26px); }
+.reveal .d-quote { font-size: 26px; }
+.reveal .d-quote .icon { color: $red; margin-right: 10px; }
+.reveal .d-quote .muted a { color: $gray-2; }
+
+/* Slide 75: when each technique appeared and became popular */
+.reveal .d-chart ul { list-style: none; padding: 0; margin: 0; }
+.reveal .d-chart li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  min-height: 42.6px;
+}
+.reveal .d-chart li + li { margin-top: 0; }
+.reveal .d-chart li:nth-child(even) { background: $surface; }
+.reveal .d-tech {
+  flex: 0 0 380px;
+  padding: 0 12px;
+  font-size: 26px;
+  line-height: 1.4;
+  color: $ink;
+}
+.reveal .d-span {
+  --x1: calc((var(--from) - 2019) * 160.5px);
+  --x2: calc((var(--to) - 2019) * 160.5px);
+  position: relative;
+  flex: 0 0 1284px;
+  height: 34px;
+  background: linear-gradient(#f2b3b6, #f2b3b6) no-repeat;
+  background-position: var(--x1) 14px;
+  background-size: calc(var(--x2) - var(--x1)) 6px;
+}
+.reveal .d-span::before,
+.reveal .d-span::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border-radius: 50%;
+}
+.reveal .d-span::before { left: calc(var(--x1) - 10px); background: #fff; border: 3px solid $ink; }
+.reveal .d-span::after { left: calc(var(--x2) - 10px); background: $red-bright; }
+.reveal .d-span.d-pending {
+  text-align: right;
+  padding-right: 8px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 34px;
+  color: $red;
+  background: repeating-linear-gradient(to right, $ink 0 6px, transparent 6px 10px) no-repeat;
+  background-position: calc(var(--x1) + 10px) 16px;
+  background-size: calc(1284px - var(--x1) - 108px) 2px;
+}
+.reveal .d-span.d-pending::after { display: none; }
+.reveal .d-legend-open, .reveal .d-legend-closed { font-size: 26px; color: $gray-1; margin-right: 20px; }
+.reveal .d-legend-open::before, .reveal .d-legend-closed::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  margin-right: 12px;
+  vertical-align: -2px;
+}
+.reveal .d-legend-open::before { border: 3px solid $ink; }
+.reveal .d-legend-closed::before { background: $red-bright; }
+.reveal .d-years {
+  position: relative;
+  flex: 0 0 1284px;
+  height: 36px;
+  font-family: $font-family-monospace;
+  font-size: 26px;
+  line-height: 1.4;
+  color: $gray-2;
+}
+.reveal .d-years > span { position: absolute; top: 0; width: 80px; text-align: center; }
+.reveal .d-years > span:first-child {
+  left: 0;
+  text-align: left;
+  font-family: $font-family-sans-serif;
+  font-weight: 700;
+}
+@for $i from 2 through 8 {
+  .reveal .d-years > span:nth-child(#{$i}) { left: #{($i - 1) * 160.5 - 40}px; }
+}
+
+/* Slide 76: the five levels as a staircase */
+.reveal .d-levels { display: grid; grid-template-columns: repeat(6, 1fr); }
+.reveal .d-level > p:first-child {
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 16px 10px 0;
+  border-bottom: 2px solid $ink;
+  margin-bottom: 18px;
+}
+.reveal .d-step {
+  align-self: stretch;
+  display: block;
+  padding: 6px 14px;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+}
+.reveal .d-level:nth-child(1) .d-step { height: 56px; background: $surface-2; color: $ink; font-size: 42px; }
+.reveal .d-level:nth-child(2) .d-step { height: 68px; background: $surface-2; color: $ink; }
+.reveal .d-level:nth-child(3) .d-step { height: 100px; background: $red-bright; }
+.reveal .d-level:nth-child(4) .d-step { height: 130px; background: $red-bright; }
+.reveal .d-level:nth-child(5) .d-step { height: 160px; background: $gray-2; }
+.reveal .d-level:nth-child(6) .d-step { height: 190px; background: $ink; }
+.reveal .d-pill {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 30px;
+  border: 2px solid $ink;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: $ink;
+}
+.reveal .d-pill.d-hot { background: $red; border-color: $red; color: #fff; }
+.reveal .d-level > p:last-child { padding-right: 16px; font-size: 25px; line-height: 1.3; color: $gray-1; }
+.reveal .d-name { display: block; font-size: 27px; font-weight: 700; color: $ink; margin-bottom: 4px; }
+.reveal .note.d-level4 {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  column-gap: 24px;
+  align-items: center;
+  padding: 18px 28px;
+  font-size: 26px;
+  line-height: 1.35;
+  color: #fff;
+}
+.reveal .note.d-level4 > p { margin: 0; }
+.reveal .d-badge4 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: $gray-2;
+  font-size: 32px;
+  font-weight: 700;
+}
+.reveal .d-level4-label {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ff8a8a;
+}
+
+/* Slide 77: the dark factory */
+.reveal .cards.d-factory { gap: 24px; }
+.reveal .cards.d-factory .card { border-radius: 12px; padding: 26px 28px; font-size: 27px; color: $gray-1; }
+.reveal .cards.d-factory .card.plain { border: 1px solid #e6e6e6; }
+.reveal .cards.d-factory .card.dark { color: #d9d9d9; }
+.reveal .cards.d-factory .card.d-clash { background: $pink; border: 2px solid $red-bright; }
+.reveal .cards.d-factory .title { font-size: 35px; }
+.reveal .cards.d-factory .title img { width: 36px; height: 36px; margin-right: 8px; vertical-align: -6px; }
+.reveal .d-when {
+  display: block;
+  font-family: $font-family-monospace;
+  font-size: 27px;
+  line-height: 1.4;
+  color: $ink;
+}
+.reveal .card.dark .d-when { color: #ff5a5f; }
+.reveal .card.d-clash .d-when { color: $red; }
+.reveal .note.d-trend { font-size: 33px; color: #fff; padding: 22px 30px; }
+
+/* Slide 78: conclusions */
+.reveal .kicker.d-kicker-red { color: $red; font-size: 31.7px; }
+.reveal .d-statement {
+  font-size: 55.65px;
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: 1620px;
+  color: $ink;
+}
+.reveal .slides > section > .d-conclusions { margin-top: 80px; }
+.reveal .d-conclusions ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  counter-reset: dconc;
+}
+.reveal .d-conclusions li {
+  counter-increment: dconc;
+  margin: 0;
+  min-height: 414px;
+  padding: 24px 16px;
+  background: $surface;
+  border-left: 8px solid $red-bright;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: $ink-2;
+}
+.reveal .d-conclusions li::before {
+  content: counter(dconc);
+  display: block;
+  font-size: 72px;
+  line-height: 1;
+  color: $red;
+  margin-bottom: 12px;
+}
+
+
+/* Badge paragraph must not create a containing block nor take space. */
+.reveal .slides > section > p:has(> .d-badge) { position: static; margin: 0; height: 0; }
+.reveal .d-cmds .cmd code {
+  display: block;
+  font-size: 26px;
+  line-height: 1.35;
+  padding: 14px 20px;
+  border-radius: 10px;
+  white-space: pre;
+}
+.reveal .d-cmds .cmd { display: block; }
+.reveal .slides > section > p:has(> .d-badge:not(.d-dark)) + .lead { margin-top: 62px; }
+.reveal .d-cmds.d-os { row-gap: 36px; }
+.reveal .slides > section > .d-cmds.d-os + .d-tips { margin-top: 56px; }
+.reveal .d-split2 .d-steps li { font-size: 24px; color: $gray-1; }
+.reveal .flow.d-flow3 > .box { padding: 0 18px; }
+.reveal .flow.d-flow5 > .box { padding: 0 18px; }
+.reveal .d-sdd td:first-child a { font-weight: 700; }
+.reveal .d-sdd td, .reveal .d-sdd th { padding-top: 12px; padding-bottom: 12px; }
+.reveal .d-ask { padding: 24px 22px; }
+.reveal .d-event { min-height: 176px; }
+.reveal .d-chart li { height: 42.6px; min-height: 0; line-height: 1; }
+.reveal .d-tech { box-sizing: border-box; }
+.reveal .d-level > p:first-child { height: 212px; box-sizing: border-box; }
+.reveal .slides > section > .d-conclusions { margin-top: 55px; }
+.reveal .d-conclusions ol { gap: 24px; }
+.reveal .d-conclusions li { min-height: 366px; }
+.reveal .slides section .d-chart ul > li { margin: 0; }
