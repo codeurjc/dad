@@ -1,6 +1,6 @@
 title: codeurjc
 author: Patxi Gortázar
-version: 1.1.0
+version: 1.2.0
 quarto-required: ">=1.4.0"
 contributes:
   formats:
@@ -10,8 +10,10 @@ contributes:
         - codeurjc.scss
       logo: code-urjc.png
       slide-number: true
-      width: 1050
-      height: 700
+      # 16:9. Un mazo puede cambiar el tamano, pero no la proporcion:
+      # proporcion.lua corta el render si `width` y `height` no dan 16:9.
+      width: 1280
+      height: 720
       incremental: false
       highlight-style: github
       history: false
@@ -30,11 +32,13 @@ contributes:
       wrap-code: true
       # Encaja el contenido que se sale por abajo reduciendo esa diapositiva.
       include-after-body: ajuste.html
+      # `proporcion` exige 16:9 (ver arriba).
       # `license` pone tras la portada una diapositiva con la licencia, sacada
       # de los campos `license` y `copyright` de la cabecera. `title-slides`
       # repone el titulo en las diapositivas que empiezan con `---`;
       # `show-index` pone un indice antes de cada seccion `#`.
       filters:
+        - proporcion.lua
         - license.lua
         - code-wrap.lua
         - title-slides.lua
