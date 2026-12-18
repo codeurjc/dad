@@ -235,7 +235,7 @@ ejem1
 
 - **Ejecución de la applicación**
 
-![](images/10000000000001A4000000EB0227541E7A788921.png){width=63%}
+![](images/10000000000001A4000000EB0227541E7A788921.png){width=52%}
 
 ```html
 <html>
@@ -323,23 +323,23 @@ ejem2
 
 - Con **SpringMVC** pueden usarse diversas tecnologías de generación de páginas HTML
 
-![](images/10000000000002F80000012CA482B2D0E160F4C0.jpg){width=22%}
+![](images/10000000000002F80000012CA482B2D0E160F4C0.jpg){width=18%}
 
-![](images/10000001000000A50000001A64B084A387ABFF68.png){width=35%}
+![](images/10000001000000A50000001A64B084A387ABFF68.png){width=29%}
 
 [http://freemarker.org/](http://freemarker.org/) 
 
 [http://www.oracle.com/technetwork/java/javaee/jsp/](http://www.oracle.com/technetwork/java/javaee/jsp/) 
 
-![](images/10000001000003370000009621833DF96B2B7488.png){width=39%}
+![](images/10000001000003370000009621833DF96B2B7488.png){width=32%}
 
-![](images/1000000000000219000000338678241DF8AFC5A1.png){width=39%}
+![](images/1000000000000219000000338678241DF8AFC5A1.png){width=32%}
 
 [http://velocity.apache.org/](http://velocity.apache.org/) 
 
 [http://www.thymeleaf.org/](http://www.thymeleaf.org/) 
 
-![](images/100000000000010F00000077BFAE38D104A73FF2.png){width=21%}
+![](images/100000000000010F00000077BFAE38D104A73FF2.png){width=17%}
 
 [http://mustache.github.io/](http://mustache.github.io/) 
 
@@ -881,9 +881,9 @@ ejem3
 
 - **Acceso a los datos desde el controlador**
 
-![](images/10000000000001AE000000D34F6E0FE4A24CE294.png){width=45%}
+![](images/10000000000001AE000000D34F6E0FE4A24CE294.png){width=37%}
 
-![](images/100000000000021C000000BB481B35B7F0A2ACE7.png){width=56%}
+![](images/100000000000021C000000BB481B35B7F0A2ACE7.png){width=46%}
 
 ## Ejercicio 1
 

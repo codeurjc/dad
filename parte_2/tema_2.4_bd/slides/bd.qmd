@@ -250,27 +250,27 @@ WHERE Libros.idLibro = RelacionLibroAutor.idLibro
 
 ::: {.columns}
 ::: {.column width="33%"}
-![](images/1000000000000130000000D37476A8FC3A826CF4.jpg){width=67%}
+![](images/1000000000000130000000D37476A8FC3A826CF4.jpg){width=55%}
 :::
 ::: {.column width="67%"}
-![](images/100000010000026200000118176E83CEF6B71B44.png){width=59%}
+![](images/100000010000026200000118176E83CEF6B71B44.png){width=48%}
 
-![](images/10000001000001120000009613E63767D0D22556.png){width=28%}
+![](images/10000001000001120000009613E63767D0D22556.png){width=23%}
 :::
 :::
 
 ::: {.columns}
 ::: {.column width="53%"}
-![](images/100000000000061F0000023F17E77E569D885F5A.png){width=77%}
+![](images/100000000000061F0000023F17E77E569D885F5A.png){width=63%}
 :::
 ::: {.column width="47%"}
-![](images/1000000000000398000001F410F0D8A0AB6C6561.png){width=61%}
+![](images/1000000000000398000001F410F0D8A0AB6C6561.png){width=50%}
 :::
 :::
 
 ## MySQL
 
-![](images/1000000000000130000000D37476A8FC3A826CF4.jpg){width=24%}
+![](images/1000000000000130000000D37476A8FC3A826CF4.jpg){width=20%}
 
 - [http://www.mysql.org/](http://www.mysql.org/)
 - Sistema gestor de base de datos multiplataforma
@@ -279,7 +279,7 @@ WHERE Libros.idLibro = RelacionLibroAutor.idLibro
 - Herramienta interactiva para hacer consultas y crear bases de datos
 - Desarrollado por 
 
-![](images/1000000100000500000000B5C28C79B60EFF3439.png){width=44%}
+![](images/1000000100000500000000B5C28C79B60EFF3439.png){width=36%}
 
 ## H2 Database
 
@@ -319,25 +319,25 @@ WHERE Libros.idLibro = RelacionLibroAutor.idLibro
 
 ::: {.columns}
 ::: {.column width="54%"}
-![](images/10000001000008B2000002593535BCDB8D8B05D1.png){width=84%}
+![](images/10000001000008B2000002593535BCDB8D8B05D1.png){width=69%}
 :::
 ::: {.column width="46%"}
-![](images/100000000000031F000000BF14232559AD291BC5.png){width=89%}
+![](images/100000000000031F000000BF14232559AD291BC5.png){width=73%}
 :::
 :::
 
 ::: {.columns}
 ::: {.column width="49%"}
-![](images/10000001000003E80000013232345532955BC8F8.png){width=74%}
+![](images/10000001000003E80000013232345532955BC8F8.png){width=61%}
 :::
 ::: {.column width="51%"}
-![](images/10000000000001F40000006492C27EC522872EA8.png){width=90%}
+![](images/10000000000001F40000006492C27EC522872EA8.png){width=74%}
 :::
 :::
 
-![](images/10000000000004B000000186C109F5E4F9B21740.png){width=42%}
+![](images/10000000000004B000000186C109F5E4F9B21740.png){width=34%}
 
-![](images/10000000000001180000006AC6CAEBE02FF051FE.png){width=24%}
+![](images/10000000000001180000006AC6CAEBE02FF051FE.png){width=20%}
 
 ---
 

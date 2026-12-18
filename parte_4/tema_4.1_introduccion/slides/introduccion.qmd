@@ -130,24 +130,24 @@ date-format: "MM-YYYY"
 
 ::: {.columns}
 ::: {.column width="69%"}
-![](images/10000001000000C8000000531C433551.png){width=35%}
+![](images/10000001000000C8000000531C433551.png){width=29%}
 
-![](images/1000000100000320000000FF79589849.png){width=41%}
+![](images/1000000100000320000000FF79589849.png){width=34%}
 
-![](images/100000010000018F0000007E13CD905D.png){width=36%}
+![](images/100000010000018F0000007E13CD905D.png){width=30%}
 :::
 ::: {.column width="31%"}
-![](images/10000000000002BC000001A0A3D3A97E.jpg){width=68%}
+![](images/10000000000002BC000001A0A3D3A97E.jpg){width=56%}
 :::
 :::
 
-![](images/10000001000001E00000007B478EA340.png){width=39%}
+![](images/10000001000001E00000007B478EA340.png){width=32%}
 
-![](images/1000000000000360000000906A2DD264.png){width=39%}
+![](images/1000000000000360000000906A2DD264.png){width=32%}
 
-![](images/10000001000002EE000000CED421084E.png){width=30%}
+![](images/10000001000002EE000000CED421084E.png){width=25%}
 
-![](images/10000001000000C30000001CC8444914.png){width=34%}
+![](images/10000001000000C30000001CC8444914.png){width=28%}
 
 # Computación en la nube
 
@@ -193,16 +193,16 @@ date-format: "MM-YYYY"
 
 - Cuando los proveedores utilizan la palabra **cloud** generalmente se refieren a la posibilidad de **configurar** y **redimensionar los recursos** que se usan de forma rápida y sencilla, o manualmente **vía web** o usando **APIs REST**
 
-![](images/10000001000003250000022481B35281.png){width=43%}
+![](images/10000001000003250000022481B35281.png){width=35%}
 
-![](images/1000000100000124000000A4A05D8551.png){width=30%}
+![](images/1000000100000124000000A4A05D8551.png){width=25%}
 
 ## Elasticidad en la nube
 
 - La diferencia con los alojamientos tradicionales consiste en la **elasticidad** de los recursos
 - El software es verdaderamente **escalable.** Si necesita más recursos hardware, los puede conseguir de forma **automática**
 
-![](images/1000000100000118000000BB4C0CC104.png){width=55%}
+![](images/1000000100000118000000BB4C0CC104.png){width=45%}
 
 Actual usage
 
@@ -212,7 +212,7 @@ Planned capacity
 
 - Como el uso de recursos es tan dinámico, se suele cobrar por tiempo de uso de los recursos (**horas o minutos**), sin tener que hacer un contrato previo con un tiempo de permanencia determinado.
 
-![](images/10000001000004D4000001DDBA63EEA6.png){width=87%}
+![](images/10000001000004D4000001DDBA63EEA6.png){width=71%}
 
 https://www.rightscale.com/blog/cloud-cost-analysis/comparing-cloud-instance-pricing-aws-vs-azure-vs-google-vs-ibm
 
@@ -289,11 +289,11 @@ Datacenters de Google en Iowa y Georgia www.google.com/about/datacenters
 
 - Proveedores más conocidos
 
-![](images/100000010000050000000172C49C1CBA.png){width=43%}
+![](images/100000010000050000000172C49C1CBA.png){width=35%}
 
-![](images/10000001000007D0000004AD09DBC7C5.png){width=25%}
+![](images/10000001000007D0000004AD09DBC7C5.png){width=21%}
 
-![](images/100000010000023B00000058047D49C8.png){width=52%}
+![](images/100000010000023B00000058047D49C8.png){width=43%}
 
 ---
 
@@ -351,7 +351,7 @@ Datacenters de Google en Iowa y Georgia www.google.com/about/datacenters
 
 ---
 
-![](images/10000001000005170000031712D7B1E7.png){width=79%}
+![](images/10000001000005170000031712D7B1E7.png){width=65%}
 
 [http://www.placerdome.com/hybrid-cloud-an-innovative-service-that-is-taking-the-industry-by-storm/](http://www.placerdome.com/hybrid-cloud-an-innovative-service-that-is-taking-the-industry-by-storm/) 
 
@@ -363,9 +363,9 @@ Datacenters de Google en Iowa y Georgia www.google.com/about/datacenters
 
 ---
 
-![](images/10000001000002760000013BC64FF698.png){width=66%}
+![](images/10000001000002760000013BC64FF698.png){width=54%}
 
-![](images/10000001000002EC000001360F5E26CA.png){width=78%}
+![](images/10000001000002EC000001360F5E26CA.png){width=64%}
 
 ---
 
@@ -426,7 +426,7 @@ Datacenters de Google en Iowa y Georgia www.google.com/about/datacenters
 
 - **Formato de distribución y ejecución de servicios**
 
-![](images/1000000000000393000002B9CD6F5D05.png){width=58%}
+![](images/1000000000000393000002B9CD6F5D05.png){width=48%}
 
 ---
 
@@ -453,9 +453,9 @@ Datacenters de Google en Iowa y Georgia www.google.com/about/datacenters
   - **OpenVZ**
     - [https://openvz.org](https://openvz.org/) 
 
-![](images/100000010000013E0000012572E5C911.png){width=16%}
+![](images/100000010000013E0000012572E5C911.png){width=13%}
 
-![](images/1000000100000096000000933C283306.png){width=16%}
+![](images/1000000100000096000000933C283306.png){width=13%}
 
 ## Despliegue de contenedores
 

@@ -673,7 +673,7 @@ El método **map(...)** permite guardar el newPost y devolverlo si hay post
 
 - **JPA (****Java Persistence API****)**
 
-![](images/100000000000011800000190AD550E5F.png){width=22%}
+![](images/100000000000011800000190AD550E5F.png){width=18%}
 
 - **Pro JPA 2 in Java EE 8**
 - By Mike Keith , Merrick Schincariol, Massimo Nardone
@@ -2517,7 +2517,7 @@ ejem20
 - **Instalación en ubuntu**
 - **Servidor**
 
-![](images/1000000000000100000001004814869A.png){width=16%}
+![](images/1000000000000100000001004814869A.png){width=13%}
 
 ```
 $ sudo apt-get install mysql-server
@@ -2694,7 +2694,7 @@ by Scott W. Ambler and Pramod J. Sadalage
 
 Addison Wesley Professional  (2006)
 
-![](images/10000000000001F40000029573F8C77A.jpg){width=27%}
+![](images/10000000000001F40000029573F8C77A.jpg){width=22%}
 
 [http://www.ambysoft.com/books/refactoringDatabases.html](http://www.ambysoft.com/books/refactoringDatabases.html) 
 
@@ -2702,7 +2702,7 @@ Addison Wesley Professional  (2006)
 
 - Existen dos herramientas externas que facilitan la evolución del esquema:
 
-![](images/10000001000001BC0000012C083F218B.png){width=22%}
+![](images/10000001000001BC0000012C083F218B.png){width=18%}
 
 [**http://flywaydb.org/**](http://flywaydb.org/)
 
@@ -2716,7 +2716,7 @@ Gestiona la migración con sentencias SQL específicas de la BBDD
 
 Gestiona la migración con XML genérico independiente de la de la BBDD
 
-![](images/100000010000015600000040EA14D4E1.gif){width=31%}
+![](images/100000010000015600000040EA14D4E1.gif){width=25%}
 
 ---
 

@@ -261,7 +261,7 @@ sum by (payment, result) (rate(shop_orders_total[1m]))
 
 ## Media vs percentiles
 
-![](images/percentiles.svg){fig-align="center" width="95%"}
+![](images/percentiles.svg){fig-align="center" width="78%"}
 
 * La **media** mezcla lo rápido y lo lento y no describe la experiencia de nadie
 * El **p99** es lo que sufre 1 de cada 100 peticiones... y un usuario hace muchas peticiones

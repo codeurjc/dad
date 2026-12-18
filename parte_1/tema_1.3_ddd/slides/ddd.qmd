@@ -308,7 +308,7 @@ Regla práctica: **prefiere value objects**. Son más fáciles de probar, de com
 
 > Un **agregado** es un grupo de entidades y *value objects* que se tratan como **una unidad de consistencia**. Se accede a él siempre a través de su **raíz**.
 
-![](images/agregado.svg){fig-align="center" width="85%"}
+![](images/agregado.svg){fig-align="center" width="70%"}
 
 ## Reglas de diseño de agregados
 
@@ -547,7 +547,7 @@ void confirmarGeneraElEventoOrderPlaced() {
 * Una pared larga, *post-its* de colores y una línea temporal
 * Se empieza por los **eventos de dominio** (naranja) y se va enriqueciendo
 
-![](images/event-storming.svg){fig-align="center" width="88%"}
+![](images/event-storming.svg){fig-align="center" width="72%"}
 
 ## *Event Storming*: del taller al diseño
 

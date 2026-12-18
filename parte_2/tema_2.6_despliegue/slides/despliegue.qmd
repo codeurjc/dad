@@ -68,11 +68,11 @@ date-format: "MM-YYYY"
 - Incluye un servidor web integrado (**Tomcat**, **Jetty**, **Undertow**, **Netty**…)
 - Facilita la evolución de la aplicación (al no estar limitada por el servidor en el que se despliegan los .war)
 
-![](images/10000000000001020000008C078E09134A8B238B.jpg){width=27%}
+![](images/10000000000001020000008C078E09134A8B238B.jpg){width=22%}
 
-![](images/10000001000002580000012D7AB8190F22A0F1EC.png){width=25%}
+![](images/10000001000002580000012D7AB8190F22A0F1EC.png){width=21%}
 
-![](images/100000000000014D000000976BAC91D10801A0A4.png){width=26%}
+![](images/100000000000014D000000976BAC91D10801A0A4.png){width=21%}
 
 ## Jar con Spring Boot
 

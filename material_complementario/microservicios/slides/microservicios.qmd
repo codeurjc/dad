@@ -321,7 +321,7 @@ X-Request-Id: 3f9c…
 
 Las instancias aparecen y desaparecen (escalado, fallos, despliegues): ¿cómo encuentra Pedidos al Catálogo?
 
-![](images/descubrimiento.svg){fig-align="center" width="92%"}
+![](images/descubrimiento.svg){fig-align="center" width="75%"}
 
 - Con Docker Compose o Kubernetes, el **DNS interno** (`http://catalogo:8081`) ya resuelve este problema
 
@@ -470,7 +470,7 @@ curl localhost:8082/resilience      # tras varios fallos: {"circuitBreaker":"OPE
 
 ## *Strangler fig*
 
-![](images/strangler-fig.svg){fig-align="center" width="95%"}
+![](images/strangler-fig.svg){fig-align="center" width="78%"}
 
 - Se pone una **fachada** (proxy, gateway) delante del monolito
 - Se extrae una funcionalidad a un servicio y la fachada le envía sus rutas

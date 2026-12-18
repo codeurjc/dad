@@ -549,7 +549,7 @@ calculo   Deployment/calculo   cpu: 71%/60%   1         3         3
 
 ## Kustomize: un YAML por entorno
 
-![](images/kustomize.svg){fig-align="center" width="80%"}
+![](images/kustomize.svg){fig-align="center" width="66%"}
 
 ```yaml
 # overlays/prod/kustomization.yaml

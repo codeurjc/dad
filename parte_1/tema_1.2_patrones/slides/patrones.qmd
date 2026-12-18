@@ -455,7 +455,7 @@ date-format: "MM-YYYY"
 
 ## Microservicios
 
-![](images/10000000000002A60000033FF55FD24C94BEB150.png){width=35%}
+![](images/10000000000002A60000033FF55FD24C94BEB150.png){width=29%}
 
 [https://github.com/microservices-patterns/ftgo-application](https://github.com/microservices-patterns/ftgo-application)
 

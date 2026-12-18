@@ -21,7 +21,7 @@ date-format: "MM-YYYY"
 - Soportada por **Oracle**, **IBM**, **RedHat**, etc..
 - Este estándar ha evolucionado mucho en los últimos años y actualmente se desarrolla bajo la fundación Eclipse y se llama **Jackarta EE**
 
-![](images/p003-out-3_2.jpg){width=66%}
+![](images/p003-out-3_2.jpg){width=54%}
 
 [https://jakarta.ee/](https://jakarta.ee/)
 
@@ -172,13 +172,13 @@ Para implementar la **aplicación web** se pueden usar librerías de **Java SE**
 
 - **pom.xml:** Configuración del proyecto
 
-![](images/p015-out-15_2.png){width=73%}
+![](images/p015-out-15_2.png){width=60%}
 
 ---
 
 - **pom.xml:** Configuración del proyecto
 
-![](images/p016-out-16_2.png){width=73%}
+![](images/p016-out-16_2.png){width=60%}
 
 Poner la vista de código fuente
 
@@ -266,7 +266,7 @@ Poner la vista de código fuente
 
 - **Eclipse STS**
 
-![](images/p023-out-23_2.jpg){width=57%}
+![](images/p023-out-23_2.jpg){width=47%}
 
 ---
 
@@ -278,7 +278,7 @@ Poner la vista de código fuente
 
 - **Desde la web**
 
-![](images/p025-out-25_2.jpg){width=69%}
+![](images/p025-out-25_2.jpg){width=57%}
 
 [https://start.spring.io](https://start.spring.io/)
 
@@ -315,7 +315,7 @@ Instalamos las extensiones de Spring en nuestro VSCode
 - **Visual Studio Code**
   - Nos permite, además, seleccionar las dependencias básicas
 
-![](images/p029-out-29_2.jpg){width=50%}
+![](images/p029-out-29_2.jpg){width=41%}
 
 Tras crear el proyecto, podremos añadir nuevas
 

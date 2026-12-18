@@ -63,15 +63,15 @@ date-format: "MM-YYYY"
 
 - **Con** **broker** **o sin** **broker**
 
-![](images/100000000000056C0000035DA12A6DD6.png){width=78%}
+![](images/100000000000056C0000035DA12A6DD6.png){width=64%}
 
-![](images/1000000100000154000000D8E6F58CB1.png){width=13%}
+![](images/1000000100000154000000D8E6F58CB1.png){width=11%}
 
-![](images/1000000100000500000000C97A55C618.png){width=14%}
+![](images/1000000100000500000000C97A55C618.png){width=11%}
 
-![](images/1000000000000190000000D26BCD71EA.png){width=15%}
+![](images/1000000000000190000000D26BCD71EA.png){width=12%}
 
-![](images/100000010000017D0000007700CB320D.png){width=9%}
+![](images/100000010000017D0000007700CB320D.png){width=7%}
 
 [https://zeromq.org/](https://zeromq.org/)
 
@@ -92,7 +92,7 @@ date-format: "MM-YYYY"
 
 - **Comparación de canales de mensajes entre** **brokers**
 
-![](images/10000000000005A7000002041DAB9D2B.png){width=93%}
+![](images/10000000000005A7000002041DAB9D2B.png){width=76%}
 
 AWS SNS
 

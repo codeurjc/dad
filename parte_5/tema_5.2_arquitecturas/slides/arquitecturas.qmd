@@ -246,23 +246,23 @@ digraph cache {
 
 - La caché puede ser un **servicio autónomo**, incluso corriendo en su propia máquina
 
-![](images/100000010000012C000000FD938085DD.png){width=19%}
+![](images/100000010000012C000000FD938085DD.png){width=16%}
 
-![](images/100000000000038400000258F8B7B179.png){width=26%}
+![](images/100000000000038400000258F8B7B179.png){width=21%}
 
 - También puede ser un servicio ejecutado por la **propia aplicación**
 
-![](images/100000000000020900000061053D9AC5.png){width=36%}
+![](images/100000000000020900000061053D9AC5.png){width=30%}
 
-![](images/1000000100000CC4000001924A042BEC.png){width=39%}
+![](images/1000000100000CC4000001924A042BEC.png){width=32%}
 
 ---
 
 - El **servidor web** también puede, con limitaciones, usarse como caché
 
-![](images/1000000100000BB8000007D0353C42AD.png){width=43%}
+![](images/1000000100000BB8000007D0353C42AD.png){width=35%}
 
-![](images/100000010000078100000285521ED7DC.png){width=42%}
+![](images/100000010000078100000285521ED7DC.png){width=34%}
 
 ---
 

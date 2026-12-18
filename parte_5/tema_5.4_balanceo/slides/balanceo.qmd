@@ -77,7 +77,7 @@ En el tema 5.2 la topología con balanceador aparece como un paso más en la evo
 
 ## Niveles de balanceo
 
-![](images/donde-balancear.svg){fig-align="center" width="92%"}
+![](images/donde-balancear.svg){fig-align="center" width="75%"}
 
 * **1. DNS**: el nombre resuelve a varias IPs. Simple pero lento de reaccionar (cachés, TTL) y sin comprobación de salud real
 * **2 y 3. Balanceador dedicado** (capa 4 o 7): el caso más habitual
@@ -510,7 +510,7 @@ $ curl -k https://localhost:8443/          # compara la respuesta en cada modo
 
 ## El balanceador no puede ser el punto único de fallo
 
-![](images/ha-balanceador.svg){fig-align="center" width="92%"}
+![](images/ha-balanceador.svg){fig-align="center" width="75%"}
 
 * En la nube: balanceadores gestionados (AWS ELB, Google Cloud Load Balancing...) ya replicados
 * Varios balanceadores **activos** a la vez: DNS con varias IPs o *anycast*

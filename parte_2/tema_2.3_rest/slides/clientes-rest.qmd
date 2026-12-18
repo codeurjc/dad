@@ -27,11 +27,11 @@ date-format: "MM-YYYY"
   - Retrofit 
   - Feign
 
-![](images/10000000000004060000016863C10A34.png){width=27%}
+![](images/10000000000004060000016863C10A34.png){width=22%}
 
-![](images/10000001000000CA0000006E1E1C32F2.png){width=21%}
+![](images/10000001000000CA0000006E1E1C32F2.png){width=17%}
 
-![](images/10000001000000FA000000FA2EC121A0.png){width=29%}
+![](images/10000001000000FA000000FA2EC121A0.png){width=24%}
 
 ---
 

@@ -53,7 +53,7 @@ date-format: "MM-YYYY"
 - Percentiles
   - Permiten estudiar la latencia en base a la experiencia de los usuarios
 
-![](images/100000010000092E0000041784CB6628.png){width=100%}
+![](images/100000010000092E0000041784CB6628.png){width=82%}
 
 ---
 
@@ -78,7 +78,7 @@ date-format: "MM-YYYY"
   - Si cualquier medida de latencia supera la distancia de seis desviaciones estándar desde la media, hay valores atípicos
   - Probabilidad de ocurrencia por azar: \< 1 entre 500 millones
 
-![](images/10000001000007F900000337B5D44AEB.png){width=100%}
+![](images/10000001000007F900000337B5D44AEB.png){width=82%}
 
 ---
 
@@ -94,41 +94,41 @@ date-format: "MM-YYYY"
 - La ilusión de la curva de campana
   - El rendimiento nunca sigue una distribución normal (simétrica)
 
-![](images/10000001000009BD00000406C570B504.png){width=100%}
+![](images/10000001000009BD00000406C570B504.png){width=82%}
 
 ---
 
 - La fragilidad del promedio
   - Un solo valor atípico destruye la precisión matemática de la media
 
-![](images/10000001000009DB0000047048C9ADA6.png){width=100%}
+![](images/10000001000009DB0000047048C9ADA6.png){width=82%}
 
 ---
 
 - La mediana (p50) ignora la magnitud extrema
   - Los extremos pierden su poder de distorsión
 
-![](images/10000001000009E3000003F4D35B2D40.png){width=100%}
+![](images/10000001000009E3000003F4D35B2D40.png){width=82%}
 
 ---
 
 - Los percentiles nos permiten auditar porciones exactas de nuestra base de 10.000 usuarios
 - Podemos actuar en consecuencia con información no distorsionada
 
-![](images/10000001000009D8000003EA9BABDDEB.png){width=100%}
+![](images/10000001000009D8000003EA9BABDDEB.png){width=82%}
 
 ---
 
 - En el software, la realidad a veces es multimodal 
   - Hay dos distribuciones (o más) en una
 
-![](images/10000001000004DE00000404803860F8.png){width=56%}
+![](images/10000001000004DE00000404803860F8.png){width=46%}
 
 ---
 
 - Identificación de outliers vs multimodal
 
-![](images/10000001000009AB0000048E6442C094.png){width=100%}
+![](images/10000001000009AB0000048E6442C094.png){width=82%}
 
 ---
 

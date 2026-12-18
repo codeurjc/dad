@@ -73,11 +73,11 @@ Google Maps
   - **Otros servidores:** El backend de una aplicación web puede usar APIs REST además de sus bases de datos para ofrecer sus servicios
     - Ejemplo: El Aula Virtual de la URJC podría usar la API REST de Google Calendar para publicar eventos
 
-![](images/10000000000000F9000000FA5E31627F.png){width=15%}
+![](images/10000000000000F9000000FA5E31627F.png){width=12%}
 
-![](images/10000000000000F9000000FA5E31627F.png){width=15%}
+![](images/10000000000000F9000000FA5E31627F.png){width=12%}
 
-![](images/1000000100000190000001904EC29967.png){width=14%}
+![](images/1000000100000190000001904EC29967.png){width=11%}
 
 API REST
 
@@ -495,9 +495,9 @@ ejem1
 
 - **GET /posts/**
 
-![](images/1000000000000373000000B9A3CFA36C.png){width=80%}
+![](images/1000000000000373000000B9A3CFA36C.png){width=66%}
 
-![](images/1000000000000374000001B2CE557DAC.png){width=58%}
+![](images/1000000000000374000001B2CE557DAC.png){width=48%}
 
 Status de la petición 
 
@@ -552,11 +552,11 @@ Para POST y PUT es necesario especificar que el cuerpo (**body**) es de tipo **r
 
 - **POST /posts/**
 
-![](images/10000000000003E300000197033C7351.png){width=65%}
+![](images/10000000000003E300000197033C7351.png){width=53%}
 
 Es status code es **201**
 
-![](images/10000000000003E300000110B4335E1A.png){width=65%}
+![](images/10000000000003E300000110B4335E1A.png){width=53%}
 
 ---
 
@@ -710,7 +710,7 @@ ejem1
 - **Estructura de la aplicación**
 :::
 ::: {.column width="64%"}
-![](images/1000000000000106000000E7696CFEA5.png){width=77%}
+![](images/1000000000000106000000E7696CFEA5.png){width=63%}
 :::
 :::
 
