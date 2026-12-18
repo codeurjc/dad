@@ -55,7 +55,7 @@ Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 4](https://
 * Tema 5.3: Replicación de bases de datos
 * Tema 5.4: Balanceo de carga y elasticidad ([transparencias, ejemplos y ejercicios](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.4_balanceo))
 * Tema 5.5: Bases de datos distribuidas
-* Tema 5.8: Observabilidad en sistemas distribuidos ([transparencias, ejemplos y ejercicios](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.8_observabilidad))
+* Tema 5.6: Observabilidad en sistemas distribuidos ([transparencias, ejemplos y ejercicios](https://github.com/codeurjc/dad/tree/main/parte_5/tema_5.6_observabilidad))
 
 Los ejemplos y ejercicios de esta parte pueden encontrarse en [Parte 5](https://github.com/codeurjc/dad2425/tree/main/parte_5)
 
@@ -117,11 +117,11 @@ También ese día, el contenido del tema 1.5 (fundamentos: fallos, relojes, cons
 
 Después, el tema 1.4 (microservicios) también pasó a [material complementario](material_complementario/microservicios): quedan 24 presentaciones en el temario. Su tabla va al apartado del material complementario. Los dos conceptos que 1.1 y 1.2 tomaban de él como tema posterior (Kubernetes y CI/CD) constan ahora como del material complementario; Kubernetes, además, se explica en el 4.4. Otros temas lo usaban como tema anterior: Idempotencia (3.1), Proyecciones CQRS (3.2), Kubernetes (4.1), Contenedor (4.3), Clúster y operador de Kubernetes y pipeline CI/CD (4.4), Métricas (5.2), y Service mesh, Kubernetes y HPA y réplicas de lectura (5.5). Parte de esos conceptos se explica también en otro tema del temario (Kubernetes en 4.4, los contenedores en 4.2 y la idempotencia en 3.2); el resto queda solo en el material complementario. El informe no se ha rehecho para esos casos, pero el diagrama de dependencias conserva los enlaces.
 
-El 17 de diciembre de 2026 se renumeraron las partes 4 y 5. Kubernetes pasó del 4.4 al 4.5. En la parte 5, el balanceo de carga salió del 5.2 (lo que el 5.5 no tenía se llevó allí), la replicación de bases de datos salió del 5.2 a un tema nuevo, el 5.3, el balanceo pasó al 5.4 y las bases de datos distribuidas al 5.5: quedan 25 presentaciones en el temario. Los párrafos anteriores conservan la numeración de su fecha.
+El 17 de diciembre de 2026 se renumeraron las partes 4 y 5. Kubernetes pasó del 4.4 al 4.5. En la parte 5, el balanceo de carga salió del 5.2 (lo que el 5.5 no tenía se llevó allí), la replicación de bases de datos salió del 5.2 a un tema nuevo, el 5.3, el balanceo pasó al 5.4 y las bases de datos distribuidas al 5.5: quedan 25 presentaciones en el temario. El 18 de diciembre, observabilidad pasó del 5.8 al 5.6. Los párrafos anteriores conservan la numeración de su fecha.
 
 ### Cómo se ha hecho
 
-* **Orden del curso**: el de la numeración de los temas (1.1, 1.2... 5.8). El material complementario queda fuera de ese orden.
+* **Orden del curso**: el de la numeración de los temas (1.1, 1.2... 5.6). El material complementario queda fuera de ese orden.
 * **Lo que se da por sabido**: Java y orientación a objetos, estructuras de datos, redes básicas (IP, TCP, UDP, puertos, cliente/servidor, DNS), terminal de Linux, git y vocabulario general de sistemas (proceso, hilo, memoria...). Todo lo demás cuenta si se usa sin explicar.
 * **Proceso**: primero se extrajo, mazo a mazo, qué conceptos define cada uno y cuáles usa sin definir. Después se cruzó todo en el orden del curso: un concepto sin definir no se anota si un tema anterior ya lo explica. Por último, se revisaron a mano los cruces dudosos y los términos clave se comprobaron en el texto de las diapositivas.
 * **Límites**: el texto de los diagramas SVG sí cuenta, pero el de las imágenes PNG no. Algún concepto puede estar explicado dentro de una imagen, sobre todo en los mazos que vienen de Impress. Además, decidir si una frase "define" un concepto es una cuestión de criterio, así que el informe es una guía para revisar, no una lista cerrada.
@@ -509,7 +509,7 @@ Sin casos: los conceptos que usa se explican en el propio mazo o en temas anteri
 | Conflictos escritura-escritura | Consistencia basada en el cliente | en ningún tema |
 
 
-#### Tema 5.8 · [`observabilidad.qmd`](parte_5/tema_5.8_observabilidad/slides/observabilidad.qmd)
+#### Tema 5.6 · [`observabilidad.qmd`](parte_5/tema_5.6_observabilidad/slides/observabilidad.qmd)
 
 | Concepto | Primera diapositiva que lo usa | Dónde se define |
 |---|---|---|
@@ -662,7 +662,7 @@ digraph dependencias {
     m20 [label=<<b>Tema 5.3 · replicacion.qmd</b><br/>salientes: 2 · entrantes: 1>, fillcolor="#0a7f1d"];
     m21 [label=<<b>Tema 5.4 · balanceo.qmd</b><br/>salientes: 6 · entrantes: 12>, fillcolor="#8e1424"];
     m22 [label=<<b>Tema 5.5 · bd-distribuidas.qmd</b><br/>salientes: 2 · entrantes: 2>, fillcolor="#285ca3"];
-    m23 [label=<<b>Tema 5.8 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0>, fillcolor="#5d7f0a"];
+    m23 [label=<<b>Tema 5.6 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0>, fillcolor="#5d7f0a"];
     m24 [label=<<b>Material complementario · seguridad.qmd</b><br/>salientes: 11 · entrantes: 1>, fillcolor="#8e148e"];
     m25 [label=<<b>Material complementario · microservicios.qmd</b><br/>salientes: 24 · entrantes: 15>, fillcolor="#28a37f"];
   m0 -> m22 [label="ACID · diap. 47", color="#8e1414", fontcolor="#8e1414"];
@@ -910,7 +910,7 @@ flowchart LR
     m20["<b>Tema 5.3 · replicacion.qmd</b><br/>salientes: 2 · entrantes: 1"]
     m21["<b>Tema 5.4 · balanceo.qmd</b><br/>salientes: 6 · entrantes: 12"]
     m22["<b>Tema 5.5 · bd-distribuidas.qmd</b><br/>salientes: 2 · entrantes: 2"]
-    m23["<b>Tema 5.8 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0"]
+    m23["<b>Tema 5.6 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0"]
     m24["<b>Material complementario · seguridad.qmd</b><br/>salientes: 11 · entrantes: 1"]
     m25["<b>Material complementario · microservicios.qmd</b><br/>salientes: 24 · entrantes: 15"]
     m0 -->|"ACID · diap. 47"| m22

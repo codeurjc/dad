@@ -732,7 +732,7 @@ work  cpu: 58%/60%  2       10      9
 * **Pruebas de carga** (JMeter, Gatling, k6) para validar la configuración antes de producción
 
 ::: {.aviso}
-La elasticidad no es gratis: **instancias sin estado**, buenas **métricas** (tema 5.8, observabilidad) y **pruebas de carga** para ajustar umbrales.
+La elasticidad no es gratis: **instancias sin estado**, buenas **métricas** (tema 5.6, observabilidad) y **pruebas de carga** para ajustar umbrales.
 :::
 
 ## Resumen

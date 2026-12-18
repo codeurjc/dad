@@ -25,7 +25,7 @@ digraph dependencias {
     m20 [label=<<b>Tema 5.3 · replicacion.qmd</b><br/>salientes: 2 · entrantes: 1>, fillcolor="#0a7f1d"];
     m21 [label=<<b>Tema 5.4 · balanceo.qmd</b><br/>salientes: 6 · entrantes: 12>, fillcolor="#8e1424"];
     m22 [label=<<b>Tema 5.5 · bd-distribuidas.qmd</b><br/>salientes: 2 · entrantes: 2>, fillcolor="#285ca3"];
-    m23 [label=<<b>Tema 5.8 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0>, fillcolor="#5d7f0a"];
+    m23 [label=<<b>Tema 5.6 · observabilidad.qmd</b><br/>salientes: 1 · entrantes: 0>, fillcolor="#5d7f0a"];
     m24 [label=<<b>Material complementario · seguridad.qmd</b><br/>salientes: 11 · entrantes: 1>, fillcolor="#8e148e"];
     m25 [label=<<b>Material complementario · microservicios.qmd</b><br/>salientes: 24 · entrantes: 15>, fillcolor="#28a37f"];
   m0 -> m22 [label="ACID · diap. 47", color="#8e1414", fontcolor="#8e1414"];

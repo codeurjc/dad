@@ -471,7 +471,7 @@ Contraseñas de BD, secretos de clientes OAuth, claves de APIs, certificados...
 * **Errores** sin trazas ni detalles internos hacia fuera
 * **CORS** restringido a los orígenes conocidos; cabeceras de seguridad (HSTS, CSP...)
 * **Dependencias** actualizadas: Dependabot, `mvn dependency-check:check`, escaneo de imágenes Docker (Trivy)
-* **Logs y auditoría**: quién hizo qué (sin contraseñas ni tokens en los logs) y alertas ante patrones raros (tema 5.8)
+* **Logs y auditoría**: quién hizo qué (sin contraseñas ni tokens en los logs) y alertas ante patrones raros (tema 5.6)
 
 # Autorización a nivel de objeto
 

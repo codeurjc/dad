@@ -93,8 +93,8 @@
    "fichero": "parte_5/tema_5.5_bd_distribuidas/slides/bd-distribuidas.qmd"
   },
   {
-   "tema": "5.8",
-   "fichero": "parte_5/tema_5.8_observabilidad/slides/observabilidad.qmd"
+   "tema": "5.6",
+   "fichero": "parte_5/tema_5.6_observabilidad/slides/observabilidad.qmd"
   },
   {
    "tema": "Material complementario",
@@ -1325,7 +1325,7 @@
    "diapositiva": 54
   },
   {
-   "origen": "parte_5/tema_5.8_observabilidad/slides/observabilidad.qmd",
+   "origen": "parte_5/tema_5.6_observabilidad/slides/observabilidad.qmd",
    "destino": "parte_5/tema_5.1_pruebas_carga/slides/pruebas-carga.qmd",
    "concepto": "Percentiles p95/p99",
    "diapositiva": 14

@@ -83,7 +83,7 @@ Características:
 - **Sistema distribuido**: latencia, fallos parciales, red
 - **Consistencia eventual**: no hay transacciones entre servicios
 - **Operación**: muchos procesos, despliegues, configuraciones
-- **Observabilidad** imprescindible (tema 5.8)
+- **Observabilidad** imprescindible (tema 5.6)
 - **Pruebas de integración** más difíciles
 - Cambios que cruzan servicios = coordinar APIs
 :::
@@ -488,7 +488,7 @@ curl localhost:8082/resilience      # tras varios fallos: {"circuitBreaker":"OPE
 - ***Service mesh*** (Istio, Linkerd): TLS mutuo, reintentos, métricas y trazas en la red, sin tocar el código
 
 ::: callout-note
-Sin **automatización** (CI/CD) y **observabilidad** (logs, métricas, trazas: tema 5.8), los microservicios son inmanejables.
+Sin **automatización** (CI/CD) y **observabilidad** (logs, métricas, trazas: tema 5.6), los microservicios son inmanejables.
 :::
 
 ## Pruebas
