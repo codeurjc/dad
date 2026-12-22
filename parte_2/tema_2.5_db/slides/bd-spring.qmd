@@ -1658,13 +1658,23 @@ playerRepository.save(p2);
 - **Herencia entre clases**
   - Existen varias estrategias
 
-![](images/10000000000002820000012015F92E58.png){width=30%}
+::: {.columns style="display: flex; align-items: center; justify-content: center; gap: 1.5em; text-align: center;"}
+::: {.column width="60%"}
+![](images/10000000000002CB000001CE737795D8.png){height="230px"}
+:::
+::: {.column width="40%"}
+![](images/10000000000000FB00000163CFAD6120.png){height="230px"}
+:::
+:::
 
-![](images/10000000000002CB000001CE737795D8.png){width=38%}
-
-![](images/10000000000000FB00000163CFAD6120.png){width=12%}
-
-![](images/10000000000003FE00000122BE0A2B48.png){width=48%}
+::: {.columns style="display: flex; align-items: center; justify-content: center; gap: 1.5em; text-align: center;"}
+::: {.column width="42%"}
+![](images/10000000000002820000012015F92E58.png){height="175px"}
+:::
+::: {.column width="58%"}
+![](images/10000000000003FE00000122BE0A2B48.png){height="175px"}
+:::
+:::
 
 ## Java Persistence API (JPA)
 
