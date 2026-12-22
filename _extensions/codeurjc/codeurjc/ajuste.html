@@ -41,25 +41,39 @@
   // <section> mide cero y daria un hueco absurdo.
   function fondo(seccion) {
     var pagina = seccion.closest ? seccion.closest('.pdf-page') : null;
-    return (pagina || seccion).getBoundingClientRect().bottom;
+    var limite = (pagina || seccion).getBoundingClientRect().bottom;
+    // El enlace al repositorio va anclado al pie: el contenido acaba encima.
+    var enlace = seccion.querySelector(':scope > .enlace-repo');
+    if (enlace) limite = Math.min(limite, enlace.getBoundingClientRect().top);
+    return limite;
   }
 
   function ajustar(seccion) {
     if (!seccion) return;
+    // Al imprimir, reveal coloca la diapositiva con un `top` dentro de su
+    // `.pdf-page`, pero le deja el alto de la pagina: acaba por debajo del
+    // papel y lo que va anclado a su pie (el enlace al repositorio) no sale.
+    // Se le da el alto de la diapositiva.
+    if (imprimiendo() && seccion.id !== 'title-slide' && Reveal.getConfig)
+      seccion.style.height = Reveal.getConfig().height + 'px';
     var cuerpo = envolver(seccion);
     if (!cuerpo) return;
 
     cuerpo.style.zoom = '';
 
     var escala = 1;
-    // Tres pasadas: al ensanchar el cuerpo el texto se reparte en menos
+    // Varias pasadas: al ensanchar el cuerpo el texto se reparte en menos
     // lineas, asi que la primera estimacion se queda corta y las siguientes
-    // afinan. Mas pasadas no cambian el resultado de forma apreciable.
-    for (var paso = 0; paso < 3; paso++) {
+    // afinan. Pero una imagen con tope de alto (max-height) no encoge con el
+    // texto y tres pasadas podian dejar el cuerpo unos pixeles por debajo de
+    // la pagina; al imprimir, Chromium pasa entonces a la pagina siguiente la
+    // linea que cruza el borde, y una imagen asi desaparece del PDF. Por eso,
+    // si tras tres pasadas aun no cabe, cada pasada aprieta un 3 % mas.
+    for (var paso = 0; paso < 12; paso++) {
       var hueco = fondo(seccion) - cuerpo.getBoundingClientRect().top;
       var alto = cuerpo.getBoundingClientRect().height;
       if (alto <= hueco + 1) break;
-      escala = Math.max(escala * (hueco / alto), MINIMO);
+      escala = Math.max(escala * (hueco / alto) * (paso < 3 ? 1 : 0.97), MINIMO);
       // `zoom` y no `transform: scale()`: escala la maqueta en vez de solo
       // el pintado, asi que el texto se reparte como si la diapositiva fuera
       // mas grande y no hay que compensar el ancho. Y, sobre todo, se
