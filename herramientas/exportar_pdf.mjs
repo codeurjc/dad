@@ -105,7 +105,8 @@ const REVISAR = String.raw`(async () => {
     for (const img of pag.querySelectorAll('img')) if (!oculto(img) && !img.naturalWidth) mal('imagen sin cargar ' + (img.getAttribute('src') || '').slice(0, 60));
     // Cajas de texto (una por línea) y de imagen, clasificadas.
     const tipo = el => el.closest('.slide-number, .slide-number-pdf') ? 'el número de página'
-      : el.closest('.slide-logo') ? 'el logotipo' : titulo && titulo.contains(el) ? 'el título'
+      : el.closest('.slide-logo') ? 'el logotipo' : el.closest('.enlace-repo') ? 'el enlace al repositorio'
+      : titulo && titulo.contains(el) ? 'el título'
       : el.closest('.kicker') ? 'el rótulo' : 'contenido';
     const cajas = [];
     const tw = document.createTreeWalker(pag, NodeFilter.SHOW_TEXT);
