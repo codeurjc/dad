@@ -55,17 +55,24 @@ http://www.miweb.com/users/34
   - **Otros clientes:** Apps móviles, TVs, consolas…
     - Ejemplo: La aplicación de **Google Maps** para Android es un cliente de la misma **API REST** de la web SPA
 
-![](images/1000000100000190000001904EC29967.png){width=17%}
-
-![](images/10000000000000F9000000FA5E31627F.png){width=24%}
-
-![](images/100000010000017F000001421A40AEEC.png){width=14%}
-
-![](images/10000001000001AC00000346B0347B39.png){width=12%}
+::: {.columns style="text-align: center;"}
+::: {.column width="25%"}
+![](images/1000000100000190000001904EC29967.png){width=80%}
+:::
+::: {.column width="25%"}
+![](images/10000000000000F9000000FA5E31627F.png){width=80%}
 
 API REST
+:::
+::: {.column width="25%"}
+![](images/100000010000017F000001421A40AEEC.png){width=90%}
+:::
+::: {.column width="25%"}
+![](images/10000001000001AC00000346B0347B39.png){width=45%}
 
 Google Maps
+:::
+:::
 
 ---
 

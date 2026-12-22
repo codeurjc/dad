@@ -1086,13 +1086,7 @@ public String ofertas(Model model, @PathVariable String poblacion) {
 
 ---
 
-![](images/100000000000056A00000712D615FC325E22EE39.png){width=12%}
-
-![](images/100000000000056A00000712D615FC325E22EE39.png){width=13%}
-
-![](images/100000000000056A00000712D615FC325E22EE39.png){width=20%}
-
-![](images/100000000000056A00000712D615FC325E22EE39.png){width=20%}
+![](images/100000000000056A00000712D615FC325E22EE39.png){fig-align="center" width=36%}
 
 # Inyección de dependencias
 
