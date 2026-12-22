@@ -101,15 +101,21 @@ Introducción a Docker
   - Es posible pero no está diseñado para ello
   - Alternativas en linux
 
-![](images/p014-out-14_4.jpg){width=33%}
-
-![](images/p014-out-14_3.jpg){width=39%}
-
-![](images/p014-out-14_2.jpg){width=15%}
-
-[https://snapcraft.io/](https://snapcraft.io/)
+::: {.columns style="display: flex; align-items: flex-end; justify-content: space-around; gap: 1.5em; text-align: center; margin-top: 1em;"}
+::: {.column width="30%"}
+![](images/p014-out-14_4.jpg){style="max-height: 170px; max-width: 100%; width: auto;"}
 
 [https://flatpak.org/](https://flatpak.org/)
+:::
+::: {.column width="30%"}
+![](images/p014-out-14_3.jpg){style="max-height: 90px; max-width: 100%; width: auto;"}
+
+[https://snapcraft.io/](https://snapcraft.io/)
+:::
+::: {.column width="30%"}
+![](images/p014-out-14_2.jpg){style="max-height: 170px; max-width: 100%; width: auto;"}
+:::
+:::
 
 ---
 
