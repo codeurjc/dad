@@ -96,7 +96,7 @@ format:
 - Clases magistrales
 - Proyecto con entrega
 - Prácticas:
-  - Todos los martes comenzando el 9 ó 16 de febrero 
+  - Todos los martes comenzando el 16 de febrero 
   - Clases de prácticas en el Laboratorios 2, aula S10
   - Un enunciado diferente cada día
   - Opcionales, sirven para fijar lo explicado en el aula de teoría
