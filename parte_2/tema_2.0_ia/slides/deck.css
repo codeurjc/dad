@@ -8,11 +8,11 @@
 }
 
 /* Red top bar and CodeURJC logo on every slide. */
-.reveal .slides > section {
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section {
   background:
     linear-gradient(#cb0017, #cb0017) top left / 100% 20px no-repeat,
     url("images/codeurjc-6740d91d.png") right 48px top 48px / 134px 80px no-repeat;
 }
-.reveal .slides > section.cover {
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover {
   background: linear-gradient(#cb0017, #cb0017) top left / 100% 24px no-repeat;
 }

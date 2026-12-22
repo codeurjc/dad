@@ -38,11 +38,20 @@ $code-block-font-size: 24px;
 /* The icon font and the slide background (which use relative URLs) live in
    deck.css, because this file is compiled into another folder. */
 
+/* Print (?print-pdf): reveal.js wraps each slide in a .pdf-page, so the rules
+   below also match «.slides > .pdf-page > section» (with :where, which keeps
+   their specificity). It also sets «html.reveal-print .reveal .slides section
+   { padding: 0 !important }»; the slide padding is restored here. Nothing of
+   this changes on screen, where there is no .pdf-page. */
+html.reveal-print .reveal .slides .pdf-page > section { padding: 96px 128px 0 !important; }
+html.reveal-print .reveal .slides .pdf-page > section.cover { padding: 258px 300px 0 !important; }
+html.reveal-print .reveal .slides .pdf-page > section.shot { padding: 0 !important; }
+
 /* ------------------------------------------------------------------------
    Slide frame: red top bar, CodeURJC logo, kicker, title and page number
    ------------------------------------------------------------------------ */
 
-.reveal .slides > section {
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section {
   box-sizing: border-box;
   height: 1080px;
   padding: 96px 128px 0 !important;
@@ -60,9 +69,9 @@ $code-block-font-size: 24px;
 .reveal img { margin: 0; max-width: 100%; max-height: none; vertical-align: middle; }
 
 /* Vertical rhythm between the top-level blocks of a slide. */
-.reveal .slides > section > * + * { margin-top: 36px; }
-.reveal .slides > section > :is(.kicker, .sources, .pageno) { margin-top: 0; }
-.reveal .slides > section > .kicker + * { margin-top: 0; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > * + * { margin-top: 36px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > :is(.kicker, .sources, .pageno) { margin-top: 0; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .kicker + * { margin-top: 0; }
 
 .reveal .slides section h2 {
   margin: 61px 0 0;
@@ -148,7 +157,7 @@ $code-block-font-size: 24px;
 
 .reveal ul, .reveal ol { margin: 0; padding-left: 1.1em; }
 .reveal li + li { margin-top: 6px; }
-.reveal .slides > section > ul > li { font-size: 38px; color: $gray-1; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > ul > li { font-size: 38px; color: $gray-1; }
 
 /* ------------------------------------------------------------------------
    Icons: []{.icon .i-NAME}
@@ -436,31 +445,31 @@ $icons: (
    ------------------------------------------------------------------------ */
 
 /* Cover: ## {.cover} */
-.reveal .slides > section.cover {
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover {
   padding: 258px 300px 0 !important;
   background: linear-gradient($red-bright, $red-bright) top left / 100% 24px no-repeat;
 }
-.reveal .slides > section.cover h2 {
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover h2 {
   margin: 0;
   font-size: 100px;
   line-height: 1.12;
   text-align: center;
 }
-.reveal .slides > section.cover .subtitle {
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .subtitle {
   margin-top: 14px;
   font-size: 56px;
   line-height: 1.4;
   color: $red;
   text-align: center;
 }
-.reveal .slides > section.cover .logos {
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .logos {
   display: flex;
   justify-content: center;
   gap: 98px;
   margin-top: 26px;
 }
-.reveal .slides > section.cover .logos img { width: 137px; height: 137px; }
-.reveal .slides > section.cover .author {
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .logos img { width: 137px; height: 137px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .author {
   position: absolute;
   left: 0;
   right: 0;
@@ -472,14 +481,14 @@ $icons: (
   align-items: center;
   justify-content: space-between;
 }
-.reveal .slides > section.cover .author p { text-align: center; color: #d9d9d9; font-size: 28px; line-height: 1.4; }
-.reveal .slides > section.cover .author strong { display: block; color: #fff; font-size: 36px; }
-.reveal .slides > section.cover .author img.urjc { width: 260px; height: 100px; object-fit: contain; }
-.reveal .slides > section.cover .author img.codeurjc { width: 180px; height: 108px; object-fit: contain; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .author p { text-align: center; color: #d9d9d9; font-size: 28px; line-height: 1.4; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .author strong { display: block; color: #fff; font-size: 36px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .author img.urjc { width: 260px; height: 100px; object-fit: contain; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .author img.codeurjc { width: 180px; height: 108px; object-fit: contain; }
 
 /* Screenshot slides: ## Title {.shot} + images placed with {.absolute ...} */
-.reveal .slides > section.shot { padding: 0 !important; }
-.reveal .slides > section.shot h2 {
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.shot { padding: 0 !important; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.shot h2 {
   position: absolute;
   top: 67px;
   left: 54px;
@@ -487,7 +496,7 @@ $icons: (
   font-size: 36px;
   line-height: 1.4;
 }
-.reveal .slides > section.shot img.absolute { object-fit: contain; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.shot img.absolute { object-fit: contain; }
 
 /* ------------------------------------------------------------------------
    Layout helpers
@@ -501,12 +510,12 @@ $icons: (
   bottom: 168px;
 }
 .reveal .bottom > * + * { margin-top: 20px; }
-.reveal .slides > section > .tight { margin-top: 20px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .tight { margin-top: 20px; }
 .reveal .muted-text { font-size: 31px; color: $gray-1; }
 
 /* Group heading inside a slide ("Qué hace"). */
 .reveal .slides section h3.group { font-size: 40px; color: $gray-2; line-height: 1.4; }
-.reveal .slides > section > h3.group + * { margin-top: 16px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > h3.group + * { margin-top: 16px; }
 
 /* Label column + content rows. */
 .reveal .labeled {
@@ -604,7 +613,7 @@ $icons: (
   border-bottom: 12px solid $red-bright;
   border-top: 0;
 }
-.reveal .slides > section > .loopback + * { margin-top: 110px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .loopback + * { margin-top: 110px; }
 .reveal .flow.steps .box { min-height: 200px; }
 
 /* Slide 8: the agentic loop */
@@ -663,19 +672,19 @@ $icons: (
    Fixes: Pandoc wraps the inline content of fenced divs in <p>
    ------------------------------------------------------------------------ */
 .reveal .chips > p { display: contents; }
-.reveal .slides > section.cover .logos > p { display: contents; }
-.reveal .slides > section.cover .logos { gap: 98px; margin-top: 26px; }
-.reveal .slides > section.cover .subtitle { margin-top: 14px; }
-.reveal .slides > section.cover .author > p { display: contents; }
-.reveal .slides > section.cover .author { flex-direction: row; }
-.reveal .slides > section.cover .author .who {
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .logos > p { display: contents; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .logos { gap: 98px; margin-top: 26px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .subtitle { margin-top: 14px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .author > p { display: contents; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .author { flex-direction: row; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .author .who {
   text-align: center; color: #d9d9d9; font-size: 28px; line-height: 1.4;
 }
-.reveal .slides > section.cover .author .who strong { display: block; color: #fff; font-size: 36px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .author .who strong { display: block; color: #fff; font-size: 36px; }
 
 .reveal .slides section .loopback p { text-align: center; }
 .reveal .loopback { height: 60px; }
-.reveal .slides > section > .loopback + * { margin-top: 80px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .loopback + * { margin-top: 80px; }
 .reveal .flow.steps .box { min-height: 180px; }
 
 .reveal .statement { font-size: 36px; }
@@ -689,9 +698,9 @@ $icons: (
 
 .reveal .loop > .box { position: relative; }
 .reveal .loopback p { top: 72px; }
-.reveal .slides > section.cover .subtitle p { text-align: center; }
-.reveal .slides > section.cover .logos img { width: 137px; height: 137px; }
-.reveal .slides > section.cover .logos { margin-top: 30px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .subtitle p { text-align: center; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .logos img { width: 137px; height: 137px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.cover .logos { margin-top: 30px; }
 .reveal .labeled { grid-template-columns: 300px 1fr; }
 .reveal table td { vertical-align: top; }
 .reveal .lead { max-width: 1640px; }
@@ -894,7 +903,7 @@ $icons: (
 .reveal .slides section .a-footnote p { text-align: right; }
 
 /* Slide 29: icon before the title */
-.reveal .slides > section:has(.a-title-icon) h2 { padding-left: 104px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section:has(.a-title-icon) h2 { padding-left: 104px; }
 
 /* Slide 30: tokens */
 .reveal .tokens.a-tokens p { display: flex; gap: 8px; font-size: 55px; line-height: 1.3; }
@@ -922,10 +931,10 @@ $icons: (
 }
 
 /* Slides whose original header was scaled down */
-.reveal .slides > section:has(.a-items) .kicker { font-size: 30.3px; }
-.reveal .slides > section:has(.a-items) h2 { font-size: 67.7px; margin-top: 58px; }
-.reveal .slides > section:has(.a-t22) .kicker { font-size: 28.9px; }
-.reveal .slides > section:has(.a-t22) h2 { font-size: 63.9px; margin-top: 56px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section:has(.a-items) .kicker { font-size: 30.3px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section:has(.a-items) h2 { font-size: 67.7px; margin-top: 58px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section:has(.a-t22) .kicker { font-size: 28.9px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section:has(.a-t22) h2 { font-size: 63.9px; margin-top: 56px; }
 .reveal .a-t24 td { padding: 16px 20px; }
 .reveal .a-faces li .icon { font-size: 36px; }
 .reveal .cards.a-pay .title { font-weight: 400; }
@@ -946,9 +955,9 @@ $icons: (
 
 /* ---- Slide 32: weekly usage chart ---- */
 
-.reveal .slides > section:has(.b-week) > ul { margin-top: 24px; }
-.reveal .slides > section:has(.b-week) > ul li { margin-top: 0; line-height: 1.35; font-size: 38.5px; }
-.reveal .slides > section > ul + .b-week { margin-top: 24px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section:has(.b-week) > ul { margin-top: 24px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section:has(.b-week) > ul li { margin-top: 0; line-height: 1.35; font-size: 38.5px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > ul + .b-week { margin-top: 24px; }
 .reveal .b-week {
   display: grid;
   grid-template-columns: 218px repeat(7, 1fr);
@@ -1050,10 +1059,10 @@ $icons: (
 }
 .reveal .note.b-price > * + * { margin-top: 0; }
 .reveal .b-big { font-size: 83px; font-weight: 700; white-space: nowrap; line-height: 1.2; }
-.reveal .slides > section > .cards.b-free + .b-price { margin-top: 42px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .cards.b-free + .b-price { margin-top: 42px; }
 
 /* ---- Slide 35: running models locally ---- */
-.reveal .slides > section > .b-lead-tight { margin-top: 12px; font-size: 40px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .b-lead-tight { margin-top: 12px; font-size: 40px; }
 .reveal .b-local { margin-top: 24px !important; }
 .reveal .b-local table { font-size: 32px; }
 .reveal .b-local table th { font-size: 30px; }
@@ -1097,9 +1106,9 @@ $icons: (
 }
 
 /* ---- Slides 38–41: installing the VS Code extensions ---- */
-.reveal .slides > section:has(.b-title-icon) h2 { padding-left: 102px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section:has(.b-title-icon) h2 { padding-left: 102px; }
 .reveal .b-title-icon { object-fit: contain; }
-.reveal .slides > section > .b-setup { margin-top: 28px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .b-setup { margin-top: 28px; }
 .reveal .b-setup {
   display: grid;
   grid-template-columns: 540px 1fr;
@@ -1183,13 +1192,13 @@ $icons: (
   font-size: 30px;
   font-weight: 700;
 }
-.reveal .slides > section > .b-paid + * { margin-top: 28px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .b-paid + * { margin-top: 28px; }
 
 /* Slide 40 (OpenCode) */
-.reveal .slides > section > .b-needs-row { margin-top: 18px; font-size: 30px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .b-needs-row { margin-top: 18px; font-size: 30px; }
 .reveal .b-needs-row strong { color: $red; margin-right: 12px; }
 .reveal .b-needs-row .icon { color: $red; font-size: 24px; margin: 0 10px 0 22px; }
-.reveal .slides > section > .b-oc { margin-top: 20px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .b-oc { margin-top: 20px; }
 .reveal .b-oc { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; height: 560px; }
 .reveal .b-oc-col { background: #fff; border-top: 6px solid $red-bright; padding: 20px 30px; }
 .reveal .b-oc-title { font-size: 32px; font-weight: 700; color: $red; }
@@ -1232,7 +1241,7 @@ $icons: (
   font-weight: 700;
 }
 .reveal .b-time .icon { color: #ff5a5f; font-size: 30px; margin-right: 10px; }
-.reveal .slides > section > .b-time + .b-task { margin-top: 44px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .b-time + .b-task { margin-top: 44px; }
 .reveal .b-task { display: grid; grid-template-columns: 1080px 1fr; gap: 44px; align-items: start; }
 .reveal .b-request {
   background: #fff;
@@ -1250,7 +1259,7 @@ $icons: (
 .reveal .b-checks .icon.red { color: $red; }
 
 /* ---- Slide 45: context ---- */
-.reveal .slides > section > .b-context { margin-top: 44px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .b-context { margin-top: 44px; }
 .reveal .b-context { display: grid; grid-template-columns: 718px 1fr; gap: 82px; }
 .reveal .b-ctx-box {
   background: $surface;
@@ -1278,7 +1287,7 @@ $icons: (
 .reveal .note.b-ctx-note .icon { position: absolute; left: 36px; top: 34px; font-size: 36px; }
 
 /* ---- Slide 46: memory between sessions ---- */
-.reveal .slides > section > .b-mem { margin-top: 40px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .b-mem { margin-top: 40px; }
 .reveal .b-mem {
   display: grid;
   grid-template-columns: 400px 1fr 450px 1fr 400px;
@@ -1326,7 +1335,7 @@ $icons: (
 .reveal .b-mem-tag { background: $ink; color: #fff; font-weight: 700; padding: 0 16px; }
 .reveal .b-mem-prompt { color: $gray-2; padding: 0 12px; }
 .reveal .b-mem-day > p:last-child { font-size: 28px; }
-.reveal .slides > section > .b-mem-agents { margin-top: 30px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .b-mem-agents { margin-top: 30px; }
 .reveal .b-mem-agents {
   background: #fff;
   border: 2px solid #e2e2e2;
@@ -1565,7 +1574,7 @@ $icons: (
 .reveal .c-origins .c-repo + .c-repo { margin-top: 10px; }
 
 /* Slide 54: screenshot that fills its box */
-.reveal .slides > section.shot img.absolute.c-cover { object-fit: cover; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section.shot img.absolute.c-cover { object-fit: cover; }
 
 /* Slide 55: install skills */
 .reveal .c-install .card { padding: 26px 28px; font-size: 29px; color: $gray-1; }
@@ -1587,7 +1596,7 @@ $icons: (
 }
 
 /* Slide 56: MCP cards, logo before the title */
-.reveal .slides > section:has(.c-title-logo) h2 { padding-left: 104px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section:has(.c-title-logo) h2 { padding-left: 104px; }
 .reveal .c-mcp .card { font-size: 30px; color: $gray-1; }
 .reveal .c-mcp .card > * + * { margin-top: 14px; }
 .reveal .c-mcp .title { font-size: 40px; }
@@ -1828,7 +1837,7 @@ $icons: (
 .reveal .d-tips.d-tips-26 .d-tip { font-size: 26px; }
 
 /* Slide 66: four MCP configuration cards */
-.reveal .slides > section > .d-mcp { margin-top: 20px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .d-mcp { margin-top: 20px; }
 .reveal .d-mcp { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .reveal .d-mcp .d-tip { padding: 14px 22px; border-radius: 12px; font-size: 23px; color: $gray-1; }
 .reveal .d-mcp .d-tip > * + * { margin-top: 8px; }
@@ -2261,7 +2270,7 @@ $icons: (
   max-width: 1620px;
   color: $ink;
 }
-.reveal .slides > section > .d-conclusions { margin-top: 80px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .d-conclusions { margin-top: 80px; }
 .reveal .d-conclusions ol {
   list-style: none;
   padding: 0;
@@ -2293,7 +2302,7 @@ $icons: (
 
 
 /* Badge paragraph must not create a containing block nor take space. */
-.reveal .slides > section > p:has(> .d-badge) { position: static; margin: 0; height: 0; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > p:has(> .d-badge) { position: static; margin: 0; height: 0; }
 .reveal .d-cmds .cmd code {
   display: block;
   font-size: 26px;
@@ -2303,9 +2312,9 @@ $icons: (
   white-space: pre;
 }
 .reveal .d-cmds .cmd { display: block; }
-.reveal .slides > section > p:has(> .d-badge:not(.d-dark)) + .lead { margin-top: 62px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > p:has(> .d-badge:not(.d-dark)) + .lead { margin-top: 62px; }
 .reveal .d-cmds.d-os { row-gap: 36px; }
-.reveal .slides > section > .d-cmds.d-os + .d-tips { margin-top: 56px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .d-cmds.d-os + .d-tips { margin-top: 56px; }
 .reveal .d-split2 .d-steps li { font-size: 24px; color: $gray-1; }
 .reveal .flow.d-flow3 > .box { padding: 0 18px; }
 .reveal .flow.d-flow5 > .box { padding: 0 18px; }
@@ -2316,7 +2325,7 @@ $icons: (
 .reveal .d-chart li { height: 42.6px; min-height: 0; line-height: 1; }
 .reveal .d-tech { box-sizing: border-box; }
 .reveal .d-level > p:first-child { height: 212px; box-sizing: border-box; }
-.reveal .slides > section > .d-conclusions { margin-top: 55px; }
+.reveal :is(.slides, :where(.slides > .pdf-page)) > section > .d-conclusions { margin-top: 55px; }
 .reveal .d-conclusions ol { gap: 24px; }
 .reveal .d-conclusions li { min-height: 366px; }
 .reveal .slides section .d-chart ul > li { margin: 0; }
