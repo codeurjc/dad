@@ -128,26 +128,35 @@ date-format: "MM-YYYY"
 
 ## Software de virtualización
 
-::: {.columns}
-::: {.column width="69%"}
-![](images/10000001000000C8000000531C433551.png){width=29%}
-
-![](images/1000000100000320000000FF79589849.png){width=34%}
-
-![](images/100000010000018F0000007E13CD905D.png){width=30%}
+::: {.columns style="display: flex; align-items: center; justify-content: space-around; gap: 1.5em; text-align: center; margin-top: 1.2em;"}
+::: {.column width="22%"}
+![](images/10000001000000C8000000531C433551.png){style="max-height: 120px; max-width: 100%; width: auto;"}
 :::
-::: {.column width="31%"}
-![](images/10000000000002BC000001A0A3D3A97E.jpg){width=56%}
+::: {.column width="22%"}
+![](images/1000000100000320000000FF79589849.png){style="max-height: 120px; max-width: 100%; width: auto;"}
+:::
+::: {.column width="22%"}
+![](images/100000010000018F0000007E13CD905D.png){style="max-height: 120px; max-width: 100%; width: auto;"}
+:::
+::: {.column width="22%"}
+![](images/10000000000002BC000001A0A3D3A97E.jpg){style="max-height: 120px; max-width: 100%; width: auto;"}
 :::
 :::
 
-![](images/10000001000001E00000007B478EA340.png){width=32%}
-
-![](images/1000000000000360000000906A2DD264.png){width=32%}
-
-![](images/10000001000002EE000000CED421084E.png){width=25%}
-
-![](images/10000001000000C30000001CC8444914.png){width=28%}
+::: {.columns style="display: flex; align-items: center; justify-content: space-around; gap: 1.5em; text-align: center; margin-top: 1.2em;"}
+::: {.column width="22%"}
+![](images/10000001000001E00000007B478EA340.png){style="max-height: 120px; max-width: 100%; width: auto;"}
+:::
+::: {.column width="22%"}
+![](images/1000000000000360000000906A2DD264.png){style="max-height: 120px; max-width: 100%; width: auto;"}
+:::
+::: {.column width="22%"}
+![](images/10000001000002EE000000CED421084E.png){style="max-height: 120px; max-width: 100%; width: auto;"}
+:::
+::: {.column width="22%"}
+![](images/10000001000000C30000001CC8444914.png){style="max-height: 120px; max-width: 100%; width: auto;"}
+:::
+:::
 
 # Computación en la nube
 
@@ -480,29 +489,34 @@ Datacenters de Google en Iowa y Georgia www.google.com/about/datacenters
 
 - Muchos proveedores **PaaS** están ofreciendo la posibilidad de ejecutar la app como un **contenedor docker**
 
+::: {.columns style="display: flex; align-items: flex-start; justify-content: center; gap: 3em; text-align: center;"}
+::: {.column width="45%"}
 **Basadas en kubernetes**
 
-**Orquestación propietaria**
-
-![](images/10000000000000BF000000B38132B633.png){width=8%}
+![](images/10000000000000BF000000B38132B633.png){style="max-height: 64px; max-width: 100%; width: auto;"}
 
 Google Container Engine (GKE)
 
-Amazon EC2 Container Service (ECS)
-
-![](images/100000010000032300000323D43D7531.png){width=8%}
-
-![](images/1000000100000300000000C62FDA500A.png){width=19%}
-
-![](images/100000010000012C0000003FE00AC913.png){width=24%}
-
-![](images/1000000000000208000000A3FDB13C4C.png){width=17%}
-
-![](images/10000001000000D4000000EE4872ED04.png){width=8%}
+![](images/10000001000000D4000000EE4872ED04.png){style="max-height: 64px; max-width: 100%; width: auto;"}
 
 Azure Container Service (AKS)
 
-![](images/10000001000004B000000258523101B6.png){width=19%}
+![](images/10000001000004B000000258523101B6.png){style="max-height: 110px; max-width: 100%; width: auto;"}
+
+![](images/1000000100000300000000C62FDA500A.png){style="max-height: 64px; max-width: 100%; width: auto;"}
+:::
+::: {.column width="45%"}
+**Orquestación propietaria**
+
+![](images/100000010000032300000323D43D7531.png){style="max-height: 64px; max-width: 100%; width: auto;"}
+
+Amazon EC2 Container Service (ECS)
+
+![](images/100000010000012C0000003FE00AC913.png){style="max-height: 64px; max-width: 100%; width: auto;"}
+
+![](images/1000000000000208000000A3FDB13C4C.png){style="max-height: 64px; max-width: 100%; width: auto;"}
+:::
+:::
 
 # Conclusiones
 
