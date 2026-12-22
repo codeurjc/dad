@@ -352,9 +352,14 @@ $code-block-font-size: 0.62em;
   // y, como el tema le da height:100%, se desborda por abajo y la banda de
   // autores -que va anclada a su borde inferior- cae fuera del papel. Sacada
   // del posicionamiento, la banda se ancla a la pagina y vuelve a su sitio.
+  //
+  // El `margin: 0 auto` la centra: reveal le deja al imprimir un margen
+  // izquierdo propio y, sin esto, la portada entera sale corrida a la
+  // izquierda en el PDF.
   .reveal #title-slide {
     position: static !important;
     height: auto !important;
+    margin: 0 auto !important;
     padding-top: 56px !important;   // deja sitio a la barra roja y a la fecha
   }
 
