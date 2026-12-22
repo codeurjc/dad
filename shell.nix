@@ -57,6 +57,8 @@ pkgs.mkShell {
     quarto             # el de arriba, con pandoc 3.8.3
     mermaid-cli
     graphviz
+    chromium           # herramientas/exportar_pdf.sh: imprime los PDF (con nodejs, más abajo)
+    poppler-utils      # pdfinfo: comprueba los PDF que salen
 
     # Contenedores y despliegue (temas 4 y 5)
     docker-client

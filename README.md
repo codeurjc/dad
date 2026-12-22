@@ -93,7 +93,17 @@ quarto preview parte_2/tema_2.6_despliegue/slides/despliegue.qmd # con recarga a
 
 Cada `.qmd` genera un `.html` a su lado, que se abre directamente en el navegador.
 
-Para obtener un PDF, una página por diapositiva: sirve el repositorio por HTTP (por ejemplo, con `python3 -m http.server`), abre la presentación añadiendo `?print-pdf` a la URL (`.../despliegue.html?print-pdf`) e imprímela a PDF desde el navegador, sin márgenes y con los gráficos de fondo activados.
+### Exportar a PDF
+
+```bash
+herramientas/exportar_pdf.sh
+```
+
+Renderiza todas las presentaciones y deja un PDF de cada una en `slides-pdfs/` (que no se versiona), con una página por diapositiva, en 16:9 y con el orden del curso en el nombre: `01-guia.pdf`, `02-tema1.1-introduccion.pdf`… `08-tema2.3.1-rest.pdf`… y al final el material complementario (`27-complementario-microservicios.pdf`). Hace falta Node 22 o posterior, Chromium (el del sistema, `chromium`, u otro con la variable `CHROME`) y `pdfinfo` (de poppler), que trae el `shell.nix`; los PDF los imprime [`herramientas/exportar_pdf.mjs`](herramientas/exportar_pdf.mjs), que maneja Chromium por DevTools sin dependencias.
+
+Antes de dar un PDF por bueno, el script comprueba en cada presentación que hay una página por diapositiva, que todas miden lo mismo y son 16:9, que las imágenes han cargado, que nada se sale de la página ni pisa el título, el logotipo o el número de página, y que el contenido que encoge el ajuste automático cabe en su página. Lo que falla lo dice con el número de página y, en ese caso, el script termina con error. Si un tema nuevo tiene varias presentaciones, su orden se indica en `SUBTEMA`, al principio de `exportar_pdf.sh`.
+
+Para una sola presentación, a mano: ábrela añadiendo `?print-pdf` a la URL (`.../despliegue.html?print-pdf`) e imprímela a PDF desde el navegador, sin márgenes y con los gráficos de fondo activados.
 
 ### Estilo común
 
